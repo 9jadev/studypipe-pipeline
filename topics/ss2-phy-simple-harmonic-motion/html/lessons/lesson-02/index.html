@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     /* ---- hero art (tokens only) ---- */
@@ -379,7 +380,7 @@
               </table>
             </div>
             <p>Okada (model, k = 3.16 × 10⁴ N m⁻¹): 200 kg → 20 bounces in 10.0 s; 250 kg → 11.2 s.</p>
-            <div class="eq light">F–x slope = 2.45 ÷ 0.100 = 24.5 N m⁻¹ · T²–m slope = 0.403 ÷ 0.250 = 1.61 s² kg⁻¹ <span class="st">k = 4π² ÷ 1.61 = 24.5 N m⁻¹: the two methods agree</span></div>
+            <div class="eq light" data-note="Graph Gradient Calculation: Subtract the two vertical coordinates (Δy) in the numerator, subtract the corresponding horizontal coordinates (Δx) in the denominator, and divide. (k = 4π² ÷ 1.61 = 24.5 N m⁻¹: the two methods agree)">F–x slope = 2.45 ÷ 0.100 = 24.5 N m⁻¹ · T²–m slope = 0.403 ÷ 0.250 = 1.61 s² kg⁻¹ <span class="st">k = 4π² ÷ 1.61 = 24.5 N m⁻¹: the two methods agree</span></div>
             <p class="sheet-note">T and T² are worked from the unrounded times, so squaring the displayed T can differ in the last digit: 0.2839 s gives T² = 0.0806 s², and 8.028 s gives T = 0.401 s. Either rounding is accepted.</p>
             <p><strong>Precautions:</strong> the pointer was read with the eye level with it to avoid parallax; the spring was not loaded beyond its elastic limit (it returned to its original reading when unloaded); the mass was pulled down only slightly so it moved vertically without swinging; timing started at the equilibrium position and was repeated.</p>
             <p><strong>Sources of error:</strong> the spring's own mass (makes T slightly longer than 2π√(m/k)); sideways swaying of the load; reaction time.</p>
@@ -441,10 +442,10 @@
 
         <h3>The equations</h3>
         <div id="eq-list">
-          <div class="eq" id="eq-hooke">F = kx · F = −kx</div>
-          <div class="eq" id="eq-shm">a = −(k/m)x · a = −ω²x <span class="st">so ω² = k/m</span></div>
-          <div class="eq" id="eq-period">T = 2π√(m/k) <span class="st">f = (1/2π)√(k/m)</span></div>
-          <div class="eq" id="eq-t2">T² = (4π²/k) m <span class="st">slope of T² against m = 4π²/k</span></div>
+          <div class="eq" id="eq-hooke" data-note="Hooke's law: within the elastic limit the stretching force is proportional to the extension, F = kx. The restoring force has the same size but points back towards equilibrium, which is the meaning of the minus sign.">F = kx · F = −kx</div>
+          <div class="eq" id="eq-shm" data-note="Spring as SHM: Newton's second law with F = −kx gives a = −(k/m)x. Matching this with a = −ω²x shows that ω² = k/m, so the loaded spring is simple harmonic. (so ω² = k/m)">a = −(k/m)x · a = −ω²x <span class="st">so ω² = k/m</span></div>
+          <div class="eq" id="eq-period" data-note="Period of a loaded spring: divide the mass by the spring constant, take the square root and multiply by 2π. More mass lengthens the period; a stiffer spring shortens it. (f = (1/2π)√(k/m))">T = 2π√(m/k) <span class="st">f = (1/2π)√(k/m)</span></div>
+          <div class="eq" id="eq-t2" data-note="Straight-line form: squaring the period formula gives T² = (4π²/k)m, so a graph of T² against m is a line through the origin. Its slope 4π²/k gives the spring constant k. (slope of T² against m = 4π²/k)">T² = (4π²/k) m <span class="st">slope of T² against m = 4π²/k</span></div>
         </div>
 
         <h3>What changes the period?</h3>
@@ -694,7 +695,7 @@
           <p>A 0.20 kg mass stretches a spring by 4.0 cm. A 0.50 kg mass is then hung on the same spring and set bouncing (g = 10 m s⁻²). Calculate (a) k; (b) the period with 0.50 kg; (c) its frequency; (d) the size of its acceleration 2.0 cm from equilibrium.</p>
           <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 4 answer"></textarea>
           <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
-            <p>(a) <code>k = 2.0 ÷ 0.040 = 50 N m⁻¹</code> (1) (b) <code>T = 2π√(0.50 ÷ 50) = 0.628 s</code> (1) (c) <code>f = 1 ÷ 0.628 = 1.59 Hz</code> (1) (d) <code>a = 100 × 0.020 = 2.0 m s⁻²</code>, towards equilibrium. (1)</p>
+            <p>(a) <code>k = 2.0 ÷ 0.040 = 50 N m⁻¹</code> (1) (b) <code>T = 2π√(0.50 ÷ 50) = 2π√0.010 = 2π × 0.10 = 0.628 s</code> (1) (c) <code>f = 1 ÷ 0.628 = 1.59 Hz</code> (1) (d) <code>a = 100 × 0.020 = 2.0 m s⁻²</code>, towards equilibrium. (1)</p>
             <p><small><strong>Mark scheme note:</strong> error carried forward from (a); using 0.20 kg in (b) gives 0.40 s and loses the mark; x left in cm loses that mark; units required.</small></p>
           </div></details>
         </div>
@@ -777,7 +778,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/video-embed.js"></script>
 </body>
 </html>

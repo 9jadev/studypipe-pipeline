@@ -120,7 +120,7 @@ window.LESSON_QUIZ = [
     q: "Two rectangular blocks P and Q of the exact same crown glass (n = 1.50) have thicknesses t_P = 4.0 cm and t_Q = 10.0 cm. If identical rays enter both blocks at i = 40°, what is the ratio of their lateral displacements d_P : d_Q?",
     opts: ["2 : 5", "5 : 2", "4 : 25", "1 : 1"],
     ans: 0,
-    exp: "At the same angle of incidence i and same refractive index n, the factor sin(i − r)/cos r is identical for both blocks. Thus d is directly proportional to thickness t: d_P / d_Q = t_P / t_Q = 4.0 / 10.0 = 2 : 5."
+    exp: "At the same angle of incidence i and same refractive index n, the factor sin(i − r)/cos r is identical for both blocks. Thus d is directly proportional to thickness t: d_P / d_Q = t_P / t_Q = 4.0 / 10.0 = 0.40, which is the ratio 2 : 5."
   },
   {
     q: "Inside a rectangular glass block of perpendicular width w = 5.0 cm, a refracted ray makes an angle r = 36.9° with the normal (tan 36.9° = 0.750). How far from the foot of the normal along the opposite face does the ray emerge?",

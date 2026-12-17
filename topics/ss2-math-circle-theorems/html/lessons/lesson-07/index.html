@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 7 · The "Which-Theorem-Applies" Solver &amp; Multi-Step Exam Clinic · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2): Master the 3-step Mark, Match, Move strategy, auxiliary-line triggers, and exact WAEC bracketed reasons on multi-theorem circle diagrams.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e5a93c' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%233ee6c4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .ct-hero-art { position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .18), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .ct-hero-art svg { width: 100%; height: auto; max-width: 300px; }
+    .ct-nav-links { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; }
+    .ct-nav-links a { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px;
+      border: 1px solid var(--line); color: var(--fg-soft); text-decoration: none; line-height: 1.2; }
+    .ct-nav-links a.now { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    @media (max-width: 480px) {
+      .ct-nav-links a { padding: 3px 4.5px; font-size: 10px; }
+      .l-nav .offline-pill { display: none; }
+    }
+    .ct-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .ct-timeline span { padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .ct-timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* Compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    /* Compact 2D Paper.js Solver Bench */
+    #bench-stage { margin-top: 12px; }
+    #bench-stage .stage-canvas { height: clamp(290px, 84vw, 390px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 12.5px; display: block; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+
+    .ct-controls { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 7px; }
+    .ct-givens { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); line-height: 1.35; }
+    .ct-grid-6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    @media (min-width: 560px) { .ct-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .ct-chip { min-height: 34px; padding: 4px 6px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+      background: transparent; color: var(--fg-soft); font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer; }
+    .ct-chip[aria-pressed="true"] { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    .ct-chip.done { border-color: var(--ok); }
+    .ct-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ct-row .ct-btn { flex: 1; min-width: 92px; min-height: 36px; padding: 6px 8px; border-radius: 9px;
+      border: 1.5px solid var(--line-strong); background: rgba(255,255,255,.05); color: var(--fg);
+      font-family: var(--font-body); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ct-row .ct-btn[aria-pressed="true"] { background: var(--teal); color: var(--ink-950); border-color: var(--teal); }
+    .ct-row .ct-btn.primary { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    .ct-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ct-pill { min-height: 32px; padding: 4px 9px; border-radius: 999px; border: 1.5px solid var(--line-strong);
+      background: transparent; color: var(--fg-soft); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .ct-pill[aria-pressed="true"] { background: var(--sky); color: var(--ink-950); border-color: var(--sky); }
+    .ct-pill.solved { background: rgba(var(--ok-rgb), .2); color: var(--ok); border-color: var(--ok); }
+    .ct-checker { display: grid; grid-template-columns: 76px 1fr; gap: 6px; }
+    .ct-input, .ct-select { min-height: 38px; padding: 6px 8px; border-radius: 9px; border: 1.5px solid var(--line-strong);
+      background: var(--ink-950); color: var(--fg); font-family: var(--font-mono); font-size: 12px; width: 100%; }
+    .ct-select { font-family: var(--font-body); }
+    .ct-fb { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); min-height: 18px; line-height: 1.35; }
+    .ct-fb.ok { color: var(--ok); }
+    .ct-fb.err { color: var(--crimson); }
+
+    /* Compact results table */
+    #results-table td .rc-sub { display: block; font-size: 11px; color: var(--paper-muted); margin-top: 2px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+    .sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr { display: grid; grid-template-columns: 0.7fr 0.85fr 0.7fr 1.8fr; padding: 6px 8px; background: rgba(var(--paper-ink-rgb), .03); gap: 6px; }
+      #results-table tbody tr { display: grid; grid-template-columns: 0.7fr 0.85fr 0.7fr 1.8fr; padding: 7px 8px; border-bottom: 1px solid var(--paper-line); gap: 6px; }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 12.5px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* Auxiliary-Line Explorer (#pos-explorer) */
+    .pos-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+    @media (min-width: 560px) { .pos-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink);
+      border-radius: calc(10px * var(--corner, 1)); min-height: 44px; padding: 6px 6px; font-weight: 700; font-size: 11.5px;
+      line-height: 1.25; cursor: pointer; font-family: var(--font-mono); }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius);
+      padding: 13px 15px; font-size: 14px; min-height: 86px; line-height: 1.5; }
+    .pos-info b { color: var(--crimson); }
+
+    /* Zoom stage */
+    #zoom-stage .stage-canvas { height: clamp(270px, 76vw, 350px); }
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    .ct-reason-bar { margin: 6px 10px 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04);
+      border: 1px solid var(--line); font-size: 12px; color: var(--fg-soft); line-height: 1.4; }
+    .ct-reason-bar strong { color: var(--ok); }
+    .ct-reason-bar s { color: var(--crimson); }
+
+    /* Bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(14px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 12px; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 14.5px; line-height: 1.35; }
+    .ct-bq .opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ct-bq .opts button { min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong);
+      background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12.5px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 7px 0 0; font-size: 12.5px; color: var(--fg-soft); display: none; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 14px; display: none; padding: 14px 16px; border-radius: var(--radius);
+      background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); font-size: 14px; }
+    .vt-verdict.on { display: block; }
+
+    /* Footer pager */
+    .ct-pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--paper-line); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l07">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <nav class="ct-nav-links" aria-label="Lessons">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a class="now" href="index.html" aria-current="page">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 07 · Interactive 2D Theorem Solver + WAEC/JAMB Exam Clinic · 80 minutes</span>
+        <h1 class="display reveal" data-hook>The “Which-Theorem-Applies” Solver &amp; <em>Multi-Step Exam Clinic</em></h1>
+        <p class="question reveal">When five lines crowd a single WAEC diagram, how do we spot which theorem unlocks the first angle — and pass the City Inspector’s final stage audit?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Apply the 3-step <strong>“Mark, Match, Move”</strong> diagnostic strategy on crowded multi-theorem diagrams without freezing.</span></li>
+          <li><b>02</b><span>Match visual shape cues (<em>arrowhead, bow-tie, cyclic 4-gon, 90° semicircle/tangent, alternate-segment wedge, twin-tangent kite</em>) instantaneously to the exact theorem.</span></li>
+          <li><b>03</b><span>Know when and how to add missing <strong>auxiliary lines</strong> (radii to centre O, common chord in intersecting circles, diameter from tangent contact point).</span></li>
+          <li><b>04</b><span>Write complete, well-ordered WAEC Paper 2 solutions with valid bracketed reasons at every step and zero O-vertex cyclic errors.</span></li>
+          <li><b>05</b><span>Complete the composite Oke-Ado Stage Inspection Audit and tackle timed WAEC/JAMB problems confidently.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="ct-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Solver Lab</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply &amp; Bridge</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="ct-hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 230" role="img">
+          <circle cx="150" cy="115" r="82" fill="none" stroke="rgba(var(--fg-rgb), .32)" stroke-width="2"/>
+          <line x1="79" y1="156" x2="221" y2="74" stroke="var(--amber)" stroke-width="2.4"/>
+          <polygon points="79,156 221,156 221,74 109,44" fill="rgba(var(--teal-rgb), .12)" stroke="var(--teal)" stroke-width="2"/>
+          <line x1="150" y1="115" x2="221" y2="156" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="56" y1="116" x2="114" y2="216" stroke="var(--crimson)" stroke-width="2.4"/>
+          <circle cx="150" cy="115" r="4" fill="var(--amber)"/>
+          <text x="150" y="218" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" text-anchor="middle">MARK · MATCH · MOVE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Diagnostic sort</a></li>
+        <li><a href="#practical">Theorem solver</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Auxiliary clinic</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">Final audit</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up all six theorems</em></h2>
+        <p class="intro">Four synoptic cards pulling together Lessons 1 to 6. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>Oke-Ado Stage: <em>the City Inspector’s final audit</em></h2>
+        <p class="intro">At noon, the City Structural Inspector arrives to sign off the Oke-Ado circular stage. Five angles on the composite blueprint must be verified — with complete geometric reasons.</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story at Oke-Ado stage courtyard and geometry studio with Engr. Olatunji, Bola, Kemi, and Uncle Musa."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story could not start on this device. Read the dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Engr. Olatunji:</strong> spreads the full composite blueprint (rim points A, B, C, D, diameter AC through peg O, tangent rail AT, given ∠OAB = 30° and ∠ACD = 45°). <em>“The City Structural Inspector arrives at noon. He needs five locked blueprint angles verified — with written geometric reasons — before signing off the Oke-Ado stage.”</em></p>
+            <p><strong>Scene 2 · Bola:</strong> stares at the crisscrossing lines and drops his pencil. <em>“Sir, there are triangles inside circles, a tangent on the corner, and a diameter across the middle! How do you even know which theorem to try first?”</em></p>
+            <p><strong>Scene 3 · Kemi:</strong> pulls out a three-colour highlighter set. <em>“That’s why Engr. Olatunji taught us Mark, Match, Move! Don’t stare at the whole web — Mark equal radii and right angles first, Match one shape around the unknown angle, and Move one justified line at a time!”</em></p>
+            <p><strong>Scene 4 · Uncle Musa:</strong> points to a tricky auxiliary sheet beside the main plan. <em>“And what about that twin-circle fountain annex where there aren’t enough lines drawn yet?”</em></p>
+            <p><strong>Scene 5 · Engr. Olatunji (Studio):</strong> launches the 2D Theorem Solver. <em>“If centre O sits empty, join radii to O! Let’s train your eyes to unlock any WAEC diagram in seconds.”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>Wonder Wall: <em>how do you beat a crowded diagram?</em></h2>
+        <p class="intro">When a crowded exam diagram mixes centre O, a diameter, a cyclic quad, and a tangent all at once — what single habit stops you from getting stuck or guessing the wrong theorem?</p>
+        <div id="wall-wonder" data-wall="wonder">
+          <div class="seed-qs">
+            <button type="button">Guess which number looks close to 60° or 90° and work backwards? — Bola</button>
+            <button type="button">Mark all equal radii, equal tangents, and 90° corners first — half the triangles solve themselves! — Kemi</button>
+            <button type="button">Look at the visual shape around the angle: arrowhead, bow-tie, 4-gon on the rim, or tangent-chord! — Tolu</button>
+            <button type="button">If there’s a centre O or two crossing circles with missing lines, draw radii to O! — Ayo</button>
+          </div>
+          <form class="wall-form">
+            <input type="text" placeholder="Type your strategy or tap a seed above…" aria-label="Your prediction">
+            <button class="btn btn-ink btn-sm" type="submit">Pin idea</button>
+          </form>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. SORT GAME -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2A</b>Investigate · Diagnostic drill · 7 min</span>
+        <h2>Mark, Match, Move: <em>sort the 10 exam clues</em></h2>
+        <p class="intro">Drag (or tap) each crowded-diagram clue into the right tactical bin — <strong>Visual Shape Trigger</strong>, <strong>Auxiliary Line Move</strong>, or <strong>Examiner Reason (Valid vs Invalid)</strong>.</p>
+        <div class="sort" id="ct-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="sort-bins">
+            <div class="bin" data-bin="shape-match" tabindex="0"><h4>Visual Shape Trigger (Match)</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="aux-move" tabindex="0"><h4>Auxiliary Line Move</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="waec-reason" tabindex="0"><h4>Examiner Reason (Valid vs Invalid)</h4><div class="drop"></div></div>
+          </div>
+          <div class="sort-actions">
+            <button class="btn btn-ink btn-sm" type="button" id="sort-check">Check my sort</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-fb" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 4. INTERACTIVE 2D PAPER.JS SOLVER BENCH -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2B</b>Investigate · 2D Paper.js Theorem Solver · 18 min</span>
+        <h2>Which-Theorem-Applies <em>Solver &amp; Audit Board</em></h2>
+        <p class="intro">Complete <strong>Preset 1 (Oke-Ado Final Audit)</strong> plus at least two other WAEC presets. Pair every degree value with its exact bracketed WAEC reason to unlock the next angle.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Choose a Composite Preset</h4><p>Start on Preset 1 (Oke-Ado), then try Presets 2–6.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Step 1 — MARK</h4><p>Tick equal radii, equal tangents, and 90° corners.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Step 2 — MATCH</h4><p>Tap any unknown badge (?) to isolate its theorem shape.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Step 3 — MOVE</h4><p>Enter the angle and pick the exact WAEC reason.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js composite circle theorem solver"></canvas>
+            <div class="stage-label"><i></i>2D Theorem Solver · Paper.js</div>
+            <div class="stage-fallback"><p>2D Solver could not start. Use the expected audit table below.</p></div>
+          </div>
+
+          <div class="bench-readout" id="bench-readout">
+            <div><span>Preset</span><b id="rd-preset">Oke-Ado</b></div>
+            <div class="hot"><span>Target</span><b id="rd-target">∠AOB</b></div>
+            <div><span>Pattern</span><b id="rd-pattern">Isosceles Radii</b></div>
+            <div><span>Solved</span><b id="rd-count">0 / 5</b></div>
+          </div>
+
+          <div class="ct-controls">
+            <div class="ct-givens" id="solver-givens">Given: Diameter AC, Tangent AT, ∠OAB = 30°, ∠ACD = 45°</div>
+            <div class="ct-grid-6" id="preset-picker" role="group" aria-label="Composite presets"></div>
+            <div class="ct-row">
+              <button class="ct-btn" type="button" id="mark-btn" aria-pressed="false">Mark Equal Radii &amp; 90°</button>
+              <button class="ct-btn" type="button" id="aux-btn" aria-pressed="false">Hint: Aux Line</button>
+              <button class="ct-btn" type="button" id="bench-reset">Reset</button>
+            </div>
+            <div class="ct-pills" id="target-pills" role="group" aria-label="Unknown angle targets"></div>
+            <div class="ct-checker">
+              <input class="ct-input" type="number" id="solver-val" placeholder="deg °" aria-label="Angle in degrees">
+              <select class="ct-select" id="reason-picker" aria-label="WAEC bracketed reason"></select>
+            </div>
+            <div class="ct-row">
+              <button class="ct-btn primary" type="button" id="solver-check">Check Step ✓</button>
+              <button class="ct-btn" type="button" id="solver-solve">Show This Step</button>
+            </div>
+            <div class="ct-fb" id="solver-fb" aria-live="polite">Step 1: Click Mark Equal Radii &amp; 90°, then enter ∠AOB and its WAEC reason.</div>
+          </div>
+        </div>
+
+        <h3>Live Audit Log</h3>
+        <table class="tbl" id="results-table">
+          <thead><tr><th>Step</th><th>Target</th><th>Value</th><th>Pattern &amp; WAEC Reason</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="sheet-note" id="results-line">Verified audit steps logged: 0</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected Oke-Ado Final Sign-Off Audit <small>Diameter AC, Tangent AT, ∠OAB = 30°, ∠ACD = 45°</small></summary>
+          <div class="reveal-body">
+            <ol>
+              <li><strong>∠AOB = 120°:</strong> OA = OB (radii) implies ∠OBA = 30°, so <code>∠AOB = 180° − 60° = 120°</code> (<em>base angles of isosceles △OAB; angle sum of triangle</em>).</li>
+              <li><strong>∠ACB = ∠ADB = 60°:</strong> <code>∠ACB = 120° ÷ 2 = 60°</code> (<em>angle at centre = 2 × angle at circumference</em>; <em>angles in the same segment</em>).</li>
+              <li><strong>∠ABC = ∠ADC = 90°:</strong> (<em>angle in a semicircle</em>, diameter AC).</li>
+              <li><strong>∠DAB = 75° &amp; ∠BCD = 105°:</strong> in △ADC, <code>∠DAC = 90° − 45° = 45°</code>; adding ∠CAB = 30° gives <code>∠DAB = 45° + 30° = 75°</code>, so <code>∠BCD = 180° − 75° = 105°</code> (<em>opposite angles of cyclic quad ABCD</em>).</li>
+              <li><strong>∠TAB = 60°:</strong> ∠OAT = 90° (<em>tangent ⊥ radius</em>), so <code>∠TAB = 90° − 30° = 60°</code> (checks with ∠ACB = 60° by <em>angle in alternate segment</em>).</li>
+            </ol>
+            <p><strong>Exam-paper precautions (past tense):</strong> Equal radii and equal tangents were marked immediately before any calculation; every step was written on its own numbered line with a complete bracketed WAEC reason beside it; complex intersecting-circle figures had missing radii drawn to O first.</p>
+            <p><strong>Chief Examiner pitfalls:</strong> Freezing without auxiliary lines left whole Section B questions unattempted (0 marks); writing bare numbers like <code data-nomath>x = 60°</code> without a valid geometric reason forfeited method/reason marks; mistaking a centre-touching quadrilateral (OXBY) for a cyclic quad produced false 180° equations.</p>
+          </div>
+        </details>
+
+        <h3>Analysis questions</h3>
+        <div class="aq" data-answer="l07-a1">
+          <div class="aq-top"><h4>1. In the Oke-Ado Final Audit, why does marking OA = OB at the very start unlock ∠AOB = 120° without needing any extra angle?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Analysis question 1"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Because OA and OB are equal radii of the same circle, △OAB is isosceles. Its base angles are equal (∠OBA = ∠OAB = 30°), which immediately fixes the apex angle: <code>∠AOB = 180° − (30° + 30°) = 180° − 60° = 120°</code>.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l07-a2">
+          <div class="aq-top"><h4>2. Name the two independent theorems that both prove ∠TAB = 60° on the Final Audit diagram.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Analysis question 2"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>(1) <strong>Tangent ⊥ radius:</strong> ∠OAT = 90°, so <code>∠TAB = 90° − 30° = 60°</code>. (2) <strong>Alternate Segment Theorem:</strong> chord AB subtends ∠ACB = 60° in the opposite segment, so ∠TAB = ∠ACB = 60°.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l07-a3">
+          <div class="aq-top"><h4>3. When two circles intersect at M and N and the centre O of one lies on the other, why is joining OM and ON the single best first move?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Analysis question 3"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Joining OM and ON links both circles at once: it forms a true cyclic quadrilateral (such as MPNO) on the first circle where ∠MPN + ∠MON = 180°, and creates the central angle ∠MON = 2∠MQN in the circle with centre O.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l07-a4">
+          <div class="aq-top"><h4>4. Explain why “opposite angles add up to 180°” is incomplete as a WAEC reason compared with “opposite angles of a cyclic quadrilateral”.</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Analysis question 4"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Ordinary quadrilaterals do not have supplementary opposite angles — only a <em>cyclic quadrilateral</em> (all four vertices on the circumference) guarantees a 180° sum, so examiners require the words “cyclic quadrilateral”.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l07-a5">
+          <div class="aq-top"><h4>5. Under JAMB CBT timing (~35 s per question), why should you skip writing long proof sentences and go straight to Mark → Match → Compute?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Analysis question 5"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>JAMB UTME is multiple choice and awards no marks for written prose; quickly marking radii/90° corners on rough paper, matching the theorem shape, and computing saves vital seconds while still avoiding the classic traps.</p></div></details>
+        </div>
+      </section>
+
+      <!-- 5. MAKE SENSE (video-embed ready: <span class="phase">Phase 3 · Make sense</span> + <h2> directly inside #concepts) -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Phase 3 · Make sense</span>
+        <h2>The Master Decision Map: <em>Mark, Match, Move</em></h2>
+        <p class="intro">Every WAEC Paper 2 circle rider — no matter how many lines cross — collapses when you run this three-step routine in order.</p>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>Which Theorem Applies? Solver &amp; Exam Clinic</b><span class="lv-time">12 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: Which Theorem Applies? Solver &amp; Exam Clinic" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <div class="callout big reveal">
+          <p><strong>1. MARK (10 seconds):</strong> Centre O given? Tick <strong>equal radii</strong> (OA = OB = OC) for hidden isosceles triangles. Chord through O? Mark <strong>diameter → 90° semicircle</strong>. Line kisses rim at T? Mark <strong>90° radius ⊥ tangent</strong>; two tangents from P? Mark <strong>PA = PB</strong>. Parallel arrows? Mark <strong>alternate / co-interior angles</strong>.</p>
+          <p><strong>2. MATCH (Pick one shape around the unknown):</strong> Centre + rim on same arc → <em>Theorem 1</em> (check reflex!). Bow-tie on same chord → <em>Same segment</em>. All 4 vertices on rim → <em>Cyclic quad</em>. Tangent + chord → <em>Alternate segment</em> (cross the chord!). Crossing chords / secant → <em>AX · XB = CX · XD</em> or <em>PT² = PE · PF</em>.</p>
+          <p><strong>3. MOVE (Chain one justified line at a time):</strong> Write <code data-nomath>Angle = value (exact WAEC reason)</code> on every line; never combine three theorems invisibly.</p>
+        </div>
+
+        <div class="eq" id="eq-inter" data-note="In intersecting circles where centre O of Circle 2 lies on Circle 1, joining radii OM and ON locks cyclic quad MPNO and central angle MON together.">
+          ∠MPN + 2∠MQN = 180°
+        </div>
+
+        <h3>Master WAEC Shape-to-Reason Reference</h3>
+        <table class="tbl" id="props-table">
+          <thead><tr><th>Visual Shape Cue</th><th>Theorem</th><th>Exact WAEC Reason Wording</th><th>Classic Trap to Watch</th></tr></thead>
+          <tbody>
+            <tr><td>Perpendicular from O to chord AB</td><td>Chord symmetry</td><td>perpendicular from centre bisects chord</td><td>Using full chord AB instead of half-chord AM in Pythagoras</td></tr>
+            <tr><td>Arrowhead (centre O + rim C on same arc)</td><td>Theorem 1</td><td>angle at centre = 2 × angle at circumference</td><td>Forgetting reflex angle 360° − ∠AOB when C sits on minor arc</td></tr>
+            <tr><td>Bow-tie (C, D same side of chord AB)</td><td>Corollary 1</td><td>angles in the same segment</td><td>Equating angles on opposite sides of the chord</td></tr>
+            <tr><td>Triangle built on a diameter</td><td>Corollary 2</td><td>angle in a semicircle = 90°</td><td>Assuming a random chord is a diameter without centre O</td></tr>
+            <tr><td>4-gon with all 4 corners on rim</td><td>Theorem 2</td><td>opposite angles of a cyclic quadrilateral</td><td>Treating an O-vertex quad (PXOY / MQNO) as cyclic</td></tr>
+            <tr><td>Extended side of cyclic quad</td><td>Cyclic exterior</td><td>exterior angle of a cyclic quadrilateral = interior opposite angle</td><td>Equating exterior angle to the adjacent interior angle</td></tr>
+            <tr><td>Radius meeting tangent at contact</td><td>Tangent ⊥ radius</td><td>tangent ⊥ radius at point of contact</td><td>Placing 90° at the wrong vertex instead of the contact point</td></tr>
+            <tr><td>Two tangents from external point P</td><td>Twin tangents</td><td>tangents from an external point are equal</td><td>Writing ∠APB = ∠AOB instead of ∠APB + ∠AOB = 180°</td></tr>
+            <tr><td>Tangent–chord wedge into △ABC</td><td>Theorem 3</td><td>angle in alternate segment</td><td>Picking the supplementary angle on the same side of the chord</td></tr>
+            <tr><td>Crossing chords / external secant</td><td>Power of a point</td><td>intersecting chords / tangent–secant theorem</td><td>Using outer × inner (PE · EF) instead of outer × whole (PE · PF)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Interactive Explorer: <em>“What’s Missing?” Auxiliary-Line Triggers</em></h3>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-track" role="group" aria-label="Auxiliary line triggers"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 6. 2D PAPER.JS AUXILIARY-LINE CLINIC ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3B</b>Make sense · 2D Paper.js Auxiliary-Line Clinic</span>
+        <h2>Before &amp; After: <em>watch one dashed line unlock a proof</em></h2>
+        <p class="intro">Toggle <strong>Add Auxiliary Lines</strong> across three classic WAEC proof structures to see which triangles and cyclic quadrilaterals appear — and why MQNO is flagged red.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="Interactive 2D Paper.js auxiliary-line proof clinic"></canvas>
+            <div class="stage-label"><i></i>2D Auxiliary Clinic · Paper.js</div>
+            <div class="stage-fallback"><p>2D Auxiliary Clinic could not start on this device.</p></div>
+          </div>
+          <div class="counters">
+            <span class="counter" style="--c:var(--amber)"><i></i>Aux lines: <b id="zc-aux">0</b></span>
+            <span class="counter" style="--c:var(--teal)"><i></i>Triangles: <b id="zc-tri">0</b></span>
+            <span class="counter" style="--c:var(--ok)"><i></i>Cyclic quads: <b id="zc-quad">0</b></span>
+            <span class="counter" style="--c:var(--sky)"><i></i>Steps verified: <b id="zc-steps">0 / 3</b></span>
+          </div>
+          <div class="ct-controls">
+            <div class="ct-row" id="zoom-submodes" role="group" aria-label="Auxiliary clinic modes">
+              <button class="ct-btn" type="button" data-sub="intersecting" aria-pressed="true">Intersecting Circles (O on Rim)</button>
+              <button class="ct-btn" type="button" data-sub="diameter-tangent" aria-pressed="false">Diameter from Tangent</button>
+              <button class="ct-btn" type="button" data-sub="common-chord" aria-pressed="false">Common Chord XY</button>
+            </div>
+            <div class="ct-row">
+              <button class="ct-btn primary" type="button" id="zoom-aux-btn" aria-pressed="false">+ Add Auxiliary Lines</button>
+              <button class="ct-btn" type="button" id="zoom-reset">Reset</button>
+            </div>
+            <div class="ct-fb" id="zoom-caption" aria-live="polite">Unmarked intersecting circles: toggle Auxiliary Lines to join OM &amp; ON.</div>
+          </div>
+          <div class="ct-reason-bar">
+            <strong>WAEC Reason Grader:</strong> Write <strong>(angle at centre = 2 × angle at circumference)</strong> not <s>(circle rule)</s> · Write <strong>(opposite angles of a cyclic quadrilateral)</strong> not <s>(opp. angles = 180°)</s>.
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4A</b>Apply · Worked multi-theorem WAEC riders · 8 min</span>
+        <h2>Four original <em>Paper 2 worked examples</em></h2>
+        <p class="intro">Follow the Mark → Match → Move chain in every example. Notice how each calculation line carries its bracketed WAEC reason.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Centre + Same Segment + Cyclic Quadrilateral</h4></div>
+          <div class="example-body">
+            <p class="q">Points K, L, M, N lie in order around a circle with centre O. Given ∠KOL = 136°, ∠LNM = 35°, and ∠NKM = 39°, calculate with reasons: (a) ∠KNL, (b) ∠KLM, and (c) ∠LMN.</p>
+            <ol class="steps-sol">
+              <li>Find ∠KNL standing on arc KL (<em>angle at centre = 2 × angle at circumference</em>): <code>n = 136° ÷ 2 = 68°</code>.</li>
+              <li>Add ∠KNL + ∠LNM to get whole corner ∠KNM: <code>k = 68° + 35° = 103°</code>.</li>
+              <li>In cyclic quad KLMN (<em>opposite angles of a cyclic quadrilateral</em>): <code>l = 180° − 103° = 77°</code> (gives ∠KLM).</li>
+              <li>Find ∠MKL on chord LM (<em>angles in the same segment</em>, equal to ∠LNM): <code>a = 35°</code>.</li>
+              <li>Combine ∠NKM + ∠MKL to get whole corner ∠NKL: <code>b = 39° + 35° = 74°</code>.</li>
+              <li>Opposite angle ∠LMN in cyclic quad KLMN (<em>opposite angles of a cyclic quadrilateral</em>): <code>m = 180° − 74° = 106°</code>.</li>
+            </ol>
+            <div class="answer-line">∠KNL = 68° · ∠KLM = 77° · ∠LMN = 106°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Reflex Central Angle + Isosceles Radii + Alternate Segment</h4></div>
+          <div class="example-body">
+            <p class="q">O is the centre of circle EFGH (points in order, with H on the minor arc EG). Tangent SGT′ touches the circle at G (T′ on the H-side). Given reflex ∠EOG = 228° and ∠EGH = 36°, calculate with reasons: (a) ∠EFG, (b) ∠OEG, and (c) ∠T′GH and ∠GEH.</p>
+            <ol class="steps-sol">
+              <li>Find non-reflex ∠EOG (<em>angles at a point</em>): <code>c = 360° − 228° = 132°</code>.</li>
+              <li>Find ∠EFG (<em>angle at centre = 2 × angle at circumference</em>): <code>f = 132° ÷ 2 = 66°</code>.</li>
+              <li>In △OEG, OE = OG (radii), so ∠OEG = ∠OGE (<em>base angles of isosceles triangle</em>): <code>e = (180° − 132°) ÷ 2 = 48° ÷ 2 = 24°</code>.</li>
+              <li>Since ∠OGT′ = 90° (<em>tangent ⊥ radius</em>), find ∠T′GE: <code>g = 90° − 24° = 66°</code> (also equals ∠EFG = 66° by <em>angle in alternate segment</em>).</li>
+              <li>Subtract ∠EGH = 36° to find ∠T′GH: <code>h = 66° − 36° = 30°</code>.</li>
+              <li>By <em>angle in alternate segment</em> on chord GH, ∠GEH = ∠T′GH: <code>x = 30°</code> (checks in △EHG: ∠EHG = 228° ÷ 2 = 114°, and 114° + 36° + 30° = 180°).</li>
+            </ol>
+            <div class="answer-line">∠EFG = 66° · ∠OEG = 24° · ∠T′GH = 30° · ∠GEH = 30°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Twin Tangents + Alternate Segment + Triangle Sum</h4></div>
+          <div class="example-body">
+            <p class="q">Two tangents PA and PB from external point P touch circle ABC at A and B, with C on the major arc AB. Given ∠APB = 48° and ∠BAC = 52°, calculate with reasons ∠ACB and ∠ABC.</p>
+            <ol class="steps-sol">
+              <li>Since PA = PB (<em>tangents from an external point are equal</em>), △PAB is isosceles: <code>a = (180° − 48°) ÷ 2 = 132° ÷ 2 = 66°</code> (gives ∠PAB = ∠PBA).</li>
+              <li>Since C lies in the opposite segment to ∠PAB across chord AB (<em>angle in alternate segment</em>): <code>c = 66°</code> (gives ∠ACB).</li>
+              <li>In △ABC (<em>angle sum of triangle</em>): <code>b = 180° − (66° + 52°) = 180° − 118° = 62°</code> (gives ∠ABC).</li>
+            </ol>
+            <div class="answer-line">∠ACB = 66° · ∠ABC = 62°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Intersecting Circles with Auxiliary Radii (WAEC Rider Pattern)</h4></div>
+          <div class="example-body">
+            <p class="q">Two circles intersect at M and N. The centre O of the second circle lies on the circumference of the first circle. Point P sits on the major arc MN of the first circle (through O) and point Q sits on the major arc MN of the circle with centre O. Given ∠MPN = 64°, find ∠MQN with reasons (and verify ∠MPN + 2∠MQN = 180°).</p>
+            <ol class="steps-sol">
+              <li><strong>Auxiliary move:</strong> Join M and N to O. Points M, P, N, O all lie on the first circle (through O), so MPNO is a <strong>cyclic quadrilateral</strong>.</li>
+              <li>Find ∠MON (<em>opposite angles of cyclic quad MPNO</em>): <code>m = 180° − 64° = 116°</code>.</li>
+              <li>In the circle with centre O, ∠MON faces minor arc MN while Q sits on major arc MN (<em>angle at centre = 2 × angle at circumference</em>): <code>q = 116° ÷ 2 = 58°</code>.</li>
+              <li>Verify the general link ∠MPN + 2∠MQN: <code>s = 64° + 2 × 58° = 64° + 116° = 180°</code>.</li>
+            </ol>
+            <div class="answer-line">∠MQN = 58° (general rule: ∠MPN + 2∠MQN = 180°)</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 8. THE BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4B</b>Apply · Solving the anchor mystery</span>
+        <h2>Back to Oke-Ado: <em>pass the City Inspector’s final audit</em></h2>
+        <p class="intro">Verify all five checkpoints on the composite Oke-Ado blueprint (diameter AC, tangent AT, ∠OAB = 30°, ∠ACD = 45°) using Mark, Match, Move.</p>
+        <div class="bridge-card" id="bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 7:</strong> Never guess on a crowded circle diagram — <strong>Mark</strong> equal lengths and 90° corners, <strong>Match</strong> the theorem shape (adding radii if O stands alone), and <strong>Move</strong> one reasoned line at a time.</p>
+        </div>
+      </section>
+
+      <!-- 9. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4C</b>Apply · Synoptic WAEC / NECO / JAMB quiz</span>
+        <h2>Check yourself: <em>12 synoptic exam questions + 2 review</em></h2>
+        <p class="intro">Choose an option for instant feedback and a full worked explanation.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 10. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5A</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each exam-clinic goal.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can run the Mark, Match, Move routine calmly on any crowded 4- or 5-theorem diagram.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I recognise immediately when to add missing auxiliary lines (radii to O, common chord, diameter from tangent).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can quote clear, standard WAEC bracketed reasons beside every single line of working.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I avoid all five Chief Examiner traps (reflex O, O-vertex cyclic, same-side alt segment, PE·EF error, missing OA = OB).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can switch between rigorous Paper 2 proofs and rapid JAMB UTME numerical calculations.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="l07-exit">
+          <div class="aq-top"><h4>A, B, C, D lie in order on a circle with centre O and diameter AC. Tangent AT meets the circle at A (on the B-side of AC), and ∠OAB = 35°. Find ∠ACB and ∠TAB, giving reasons.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Write both values with WAEC reasons…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Since OA = OB (radii), ∠OBA = 35° (<em>base angles of isosceles triangle</em>), so central <code>∠AOB = 180° − 70° = 110°</code>, giving <code>c = 110° ÷ 2 = 55°</code> (<em>angle at centre = 2 × angle at circumference</em>, <b>1 mark</b>). Since ∠OAT = 90° (<em>tangent ⊥ radius</em>), <code>t = 90° − 35° = 55°</code> (also verified by <em>angle in alternate segment</em>, <b>1 mark</b>).</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div class="callout tip reveal" id="recall-box">
+          <p>Key revision pillars: <strong>Mark</strong> (radii, tangents, 90°, parallel) · <strong>Match</strong> (arrowhead, bow-tie, cyclic 4-gon, 90° semicircle, alt-segment wedge, twin-tangent kite, crossing chords) · <strong>Move</strong> (one reason per line) · 3 auxiliary triggers · 5 Chief Examiner traps.</p>
+        </div>
+      </section>
+
+      <!-- 11. HOME ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5B</b>Assignment · 40 min home</span>
+        <h2>Synoptic Exam Clinic: <em>Home Investigation &amp; 30-Mark Paper</em></h2>
+        <p class="intro">Type your attempt first to unlock each model solution and examiner marking note.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home Investigation (“Blueprint Designer Challenge”)</h3>
+        <div class="aq" data-answer="l07-a-home">
+          <div class="aq-top"><h4>Draw a circle of radius 7.0 cm with centre O, diameter AC, cyclic quad ABCD, radius OB, and tangent AT at A (B-side). Measure only ∠OAB and ∠ACD, predict ∠AOB, ∠ACB, ∠ABC, ∠ADC, ∠DAB, ∠BCD, and ∠TAB using Mark–Match–Move with WAEC reasons, then check with your protractor.</h4><span class="marks">Practical task</span></div>
+          <textarea class="l-textarea" placeholder="Record your two measured angles, predicted table, protractor check, and one source of drawing error…" aria-label="Part A answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Sample check for starting measurements ∠OAB = 34° and ∠ACD = 42°: ∠AOB = 112° (measured 113°, +1°), ∠ACB = 56° (56°, 0°), ∠ABC = ∠ADC = 90° (90°, 0°), ∠DAB = 82° (81°, −1°), ∠BCD = 98° (99°, +1°), ∠TAB = 56° (56°, 0°). Every prediction matches within ±1–2°, proving two measurements determine the whole Oke-Ado blueprint. Drawing tangent AT slightly tilted inside the rim makes ∠OAT &lt; 90°, causing measured ∠TAB to read too low.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written Exam Paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l07-b1">
+          <div class="aq-top"><h4>b1. Rewrite each sloppy candidate reason in crisp, examiner-accepted WAEC wording: (a) <code data-nomath>∠AOB = 2 × ∠ACB (circle rule)</code>; (b) <code data-nomath>∠P + ∠R = 180° (angles add to 180°)</code>; (c) <code data-nomath>∠TAB = ∠ACB (tangent and chord rule)</code>.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <em>angle at centre = 2 × angle at circumference</em>. <b>(1)</b><br>(b) <em>opposite angles of a cyclic quadrilateral</em> (or <em>angles in opposite segments are supplementary</em>). <b>(1)</b><br>(c) <em>angle in alternate segment</em>. <b>(1)</b><br><small>Mark scheme: incomplete shorthand omitting “cyclic quadrilateral” is still penalised.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b2">
+          <div class="aq-top"><h4>b2. Name the single missing auxiliary line to draw first and explain what property it unlocks: (a) two circles intersect at M, N and centre O of one lies on the other; (b) centre O sits inside a circle alongside chord AB with no radii; (c) proving the Alternate Segment Theorem for tangent AT at A and chord AB.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Join radii OM and ON; unlocks central ∠MON in the circle with centre O and forms a cyclic quadrilateral through M, N, O on the other circle (e.g. MPNO). <b>(1)</b><br>(b) Join radii OA and OB; creates isosceles △OAB (OA = OB) and reveals central ∠AOB facing chord AB. <b>(1)</b><br>(c) Draw diameter AD from contact point A (and join BD); unlocks two 90° angles (tangent ⊥ diameter and angle in a semicircle). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b3">
+          <div class="aq-top"><h4>b3. Two circles intersect at M and N, and centre O of one circle lies on the circumference of the other. P lies on the major arc MN of the other circle (through O), and Q lies on the major arc MN of the circle with centre O. Let ∠MPN = a and ∠MQN = b. Prove, with reasons, that a + 2b = 180°.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="Construction + step-by-step proof…" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Construction:</strong> Join radii OM and ON. <b>(1)</b><br>In the circle with centre O, arc MN subtends ∠MON at O and ∠MQN = b at Q on the major arc, so ∠MON = 2b (<em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b><br>Since M, P, N, and O all lie on the circumference of the other circle, MPNO is a <strong>cyclic quadrilateral</strong>. <b>(1)</b><br>In cyclic quad MPNO, ∠MPN + ∠MON = 180° (<em>opposite angles of a cyclic quadrilateral</em>). <b>(1)</b><br>Substituting ∠MPN = a and ∠MON = 2b gives <strong>a + 2b = 180°</strong>. <em>Proved.</em> <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b4">
+          <div class="aq-top"><h4>b4. Points E, F, G, H lie in clockwise order on a circle with centre O (H on minor arc EG, F on major arc EG). Tangent SGT touches at G (T on H-side). Given reflex ∠EOG = 220° and ∠EGH = 33°, find with reasons: (a) ∠EFG; (b) ∠OEG; (c) ∠TGH and ∠GEH.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Non-reflex ∠EOG (<em>angles at a point</em>): <code>o = 360° − 220° = 140°</code> <b>(1)</b>; then ∠EFG is <code>f = 140° ÷ 2 = 70°</code> (<em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b><br>(b) OE = OG (radii), so △OEG is isosceles (<em>base angles of isosceles triangle</em>): <code>e = (180° − 140°) ÷ 2 = 40° ÷ 2 = 20°</code> (∠OEG). <b>(1)</b><br>(c) Since ∠OGT = 90° (<em>tangent ⊥ radius</em>), <code>∠TGE = 90° − 20° = 70°</code>; subtract ∠EGH = 33° for ∠TGH: <code>g = 70° − 33° = 37°</code>. <b>(1)</b> Across chord GH, ∠GEH = 37° (<em>angle in alternate segment</em>; checks in △EHG: 110° + 33° + 37° = 180°). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b5">
+          <div class="aq-top"><h4>b5. Tangents PA and PB from external point P touch circle ACBD at A and B (C on major arc AB, D on minor arc AB). Given ∠APB = 56° and ∠BAC = 48°, calculate with reasons: (a) ∠PAB; (b) ∠ACB; (c) ∠ABC; (d) ∠ADB.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (d) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) PA = PB (<em>tangents from an external point are equal</em>), so △PAB is isosceles: <code>a = (180° − 56°) ÷ 2 = 124° ÷ 2 = 62°</code> (∠PAB). <b>(1)</b><br>(b) Across chord AB, ∠ACB = 62° (<em>angle in alternate segment</em>). <b>(1)</b><br>(c) In △ABC (<em>angle sum of triangle</em>): <code>b = 180° − (62° + 48°) = 180° − 110° = 70°</code> (∠ABC). <b>(1)</b><br>(d) In cyclic quad ACBD (<em>opposite angles of a cyclic quadrilateral</em>): <code>d = 180° − 62° = 118°</code> (∠ADB). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b6">
+          <div class="aq-top"><h4>b6. UTME Rapid Mixed Clinic: (a) Chords AB, CD cross at X with AX = 8 cm, XB = 9 cm, CX = 6 cm; find XD. (b) Tangent PT meets secant PEF with PE = 9 cm, EF = 16 cm; find PT. (c) Chord 48 cm sits 7 cm from O; find radius r. (d) Radius 21 cm (π = 22/7), central angle 30°; find arc length.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (d) …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Intersecting chords: <code>d = (8 × 9) ÷ 6 = 72 ÷ 6 = 12 cm</code>. <b>(1)</b><br>(b) Whole secant PF: <code>f = 9 cm + 16 cm = 25 cm</code>; then <code>t = √(9 × 25) = √225 = 15 cm</code>. <b>(1)</b><br>(c) Half-chord: <code>h = 48 ÷ 2 = 24 cm</code>; radius <code>r = √(24² + 7²) = √(576 + 49) = √625 = 25 cm</code>. <b>(1)</b><br>(d) Circumference <code>C = 2 × ((22 ÷ 7) × 21 cm) = 2 × 66 cm = 132 cm</code>; arc length <code>s = (30° ÷ 360°) × 132 cm = (1 ÷ 12) × 132 cm = 11 cm</code>. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b7">
+          <div class="aq-top"><h4>b7. (a) State two disciplined habits/precautions used before starting calculations on multi-theorem WAEC Paper 2 geometry questions (past tense). (b) Explain why OXBY (with O at the centre and X inside the circle) cannot use the 180° cyclic-quadrilateral rule, and state what should be checked at O instead.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two in the past tense: all equal radii, equal tangents, and 90° tangent or semicircle angles were marked directly onto a quick sketch before solving <b>(1)</b>; every calculation step was written on its own numbered line paired with a complete bracketed WAEC reason <b>(1)</b> (also accept: missing auxiliary radii to centre O were drawn before attempting intersecting-circle riders).<br>(b) Neither O nor X sits on the circumference, so OXBY is not cyclic; instead check whether O connects to rim points to apply Theorem 1 (<em>angle at centre = 2 × angle at circumference</em>) or locate a true four-rim-vertex cyclic quadrilateral. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l07-b8">
+          <div class="aq-top"><h4>b8. The Bridge — Oke-Ado Final Stage Audit: Rim anchors A, B, C, D sit in clockwise order around O, with diameter AC and tangent AT at A (B-side). Given ∠OAB = 30° and ∠ACD = 45°, verify with WAEC reasons: (a) ∠AOB and ∠ACB; (b) ∠ABC and ∠ADC; (c) ∠DAB, ∠BCD, and ∠TAB.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since OA = OB (radii), ∠OBA = 30° (<em>base angles of isosceles triangle</em>), so <code>o = 180° − (2 × 30°) = 180° − 60° = 120°</code> (∠AOB, <em>angle sum of triangle</em>), and <code>c = 120° ÷ 2 = 60°</code> (∠ACB, <em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b><br>(b) Since AC is a diameter, ∠ABC = 90° and ∠ADC = 90° (<em>angle in a semicircle</em>). <b>(1)</b><br>(c) In △ADC, <code>a = 180° − (90° + 45°) = 180° − 135° = 45°</code> (∠DAC); adding ∠OAB = 30° gives <code>d = 45° + 30° = 75°</code> (∠DAB), so <code>b = 180° − 75° = 105°</code> (∠BCD, <em>opposite angles of a cyclic quadrilateral</em>). Finally, ∠OAT = 90° (<em>tangent ⊥ radius</em>), so <code>t = 90° − 30° = 60°</code> (∠TAB, also checked by <em>angle in alternate segment</em> = ∠ACB). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <!-- TEACHER NOTES -->
+        <details class="reveal-box" id="teacher-notes">
+          <summary>Teacher Notes <small>80-min timetable · Movement break · Support &amp; stretch · Competences</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + Which-Theorem-Applies Solver) · <strong>45–50 Active Movement Break (“Theorem Freeze Charades”):</strong> call out “Arrowhead!”, “Bow-tie!”, “Alternate Segment!”, “Twin-Tangent Kite!”, or “Non-Cyclic Trap!” — groups of 4–5 students form the human geometry pose with straight arms in 5 seconds while one volunteer states the exact WAEC reason · 50–65 Make Sense · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support struggling learners with a laminated <em>Mark–Match–Move</em> prompt card; stretch fast finishers with a multi-circle common-tangent proof rider.</p>
+            <p><strong>Transversal Competences:</strong> L1 (metacognitive decomposition), L2 (precise formal reasoning), L3 (verifying engineering sign-offs), L4 (diagram–algebra–proof synthesis), L5 (operating the 2D theorem solver), L6 (surveying discipline), L7 (durable architectural design).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost" href="../lesson-06/index.html">← Lesson 6: Intersecting Chords &amp; Secants</a>
+          <a class="btn btn-tour" href="../../index.html">Back to Unit Overview →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+</body>
+</html>

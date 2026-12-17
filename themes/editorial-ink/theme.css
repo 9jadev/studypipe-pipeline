@@ -73,3 +73,14 @@
 }
 
 /* No component overrides: this theme IS the shell's native look. */
+
+/* ---------- Phone legibility fixes (unit-wide) ---------- */
+@media (max-width: 640px) {
+  .lesson-page .bench-readout { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .lesson-page .bench-readout span { font-size: 11px !important; }
+  .lesson-page .bench-readout b { font-size: 14px !important; }
+  .lesson-page .tb-p-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lesson-page .tt-grid5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lesson-page .tt-btn-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

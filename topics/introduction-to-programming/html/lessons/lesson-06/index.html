@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <link rel="stylesheet" href="../../assets/css/lesson-video.css">
@@ -639,7 +640,7 @@ print("a:", a, "b:", b)
                 </div>
                 <div class="m-step">
                   <div class="m-step-line"><div class="sp-math" data-latex="\text{Blue } (\text{F8}_{16}) = (15 \times 16) + 8 = \boxed{248_{10}} = \boxed{11111000_2}"></div></div>
-                  <p class="m-step-note">The third byte <code>0xF8</code> maps <code>F (15) = 1111</code> and <code>8 = 1000</code>, giving decimal 248 (<code>rgb(56, 189, 248)</code>).</p>
+                  <p class="m-step-note">The third byte <code>0xF8</code> maps <code data-nomath>F (15) = 1111</code> and <code data-nomath>8 = 1000</code>, giving decimal 248 (<code>rgb(56, 189, 248)</code>).</p>
                 </div>
               </div>
               <p><strong>Marking Guidance:</strong> Award <b>2 marks</b> for correct hex-to-decimal conversion, <b>2 marks</b> for binary mapping, and <b>1 mark</b> for clear presentation.</p>
@@ -778,7 +779,9 @@ else:
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

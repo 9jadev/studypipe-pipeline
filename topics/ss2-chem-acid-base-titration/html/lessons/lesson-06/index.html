@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 6 · Errors, Precautions &amp; the Practical Clinic · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2): diagnose titration faults on the 3D Practical Clinic bench, write past-tense precautions, calculate percentage uncertainty, and deliver Mama Sade's final verdict.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M26 8h12v14l14 26a6 6 0 0 1-5 9H17a6 6 0 0 1-5-9l14-26Z' fill='none' stroke='%23f5a524' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .tt-time { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .tt-time span { padding: 5px 10px; border-radius: 999px; background: rgba(var(--fg-rgb, 255,255,255), .06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .tt-time span b { color: var(--amber); font-weight: 600; }
+    .tt-comp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .tt-comp span { font: 600 11.5px var(--font-mono); padding: 4px 9px; border-radius: 8px; background: rgba(var(--teal-rgb), .14); color: var(--teal); }
+    /* sort */
+    .tt-bins { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    @media (min-width: 641px) { .tt-bins { grid-template-columns: repeat(3, 1fr); } }
+    .sort-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .sort-score { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-soft); }
+    /* compact bench */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; padding: 5px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 12px; align-self: center; }
+    #method-cards div.method h4 { font-size: 14px; }
+    #method-cards div.method p { font-size: 12.5px; line-height: 1.35; margin: 0; }
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(340px, 100vw, 460px); }
+    .tt-ctl { padding: 8px 12px; gap: 6px; display: flex; flex-direction: column; }
+    .tt-sel-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .tt-sel { min-height: 40px; padding: 6px 8px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: var(--ink-900); color: var(--fg); font: 600 12.5px var(--font-body); width: 100%; }
+    .tt-btn-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+    .tt-btn-row .vt-btn { padding: 8px 4px; font-size: 12.5px; min-height: 40px; }
+    .tt-ctl .stage-hint { margin: 0; width: 100%; font-size: 12.5px; }
+    #bench-stage .bench-readout, #zoom-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #bench-stage .bench-readout div, #zoom-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span, #zoom-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b, #zoom-stage .bench-readout b { font-size: 12.5px; line-height: 1.2; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bench-readout .hot b { color: var(--amber); }
+    .tt-tally { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    .tt-tag-ok { color: var(--ok); font-weight: 700; }
+    .tt-tag-no { color: var(--crimson); font-weight: 700; }
+    #results-table td, #results-table th { text-align: center; font-size: 13px; }
+    #results-table td:first-child, #results-table th:first-child { text-align: left; }
+    #props-table { min-width: 540px; }
+    /* zoom */
+    .tt-zoom-grid { display: grid; grid-template-columns: 1fr; }
+    #zoom-stage .stage-canvas { height: clamp(300px, 86vw, 420px); }
+    .tt-curve-panel { position: relative; height: 220px; border-top: 1px solid var(--line); display: flex; flex-direction: column; background: rgba(var(--ink-950-rgb, 6, 9, 18), .85); }
+    .tt-curve-panel canvas { flex: 1 1 auto; width: 100% !important; height: 180px !important; touch-action: pan-y; }
+    .tt-curve-bar { display: flex; align-items: center; gap: 8px; padding: 4px 10px; font: 600 11px var(--font-mono); color: var(--fg-soft); border-top: 1px solid var(--line); }
+    .tt-curve-bar input { flex: 1 1 auto; min-width: 80px; }
+    @media (min-width: 900px) {
+      .tt-zoom-grid { grid-template-columns: 3fr 2fr; }
+      .tt-curve-panel { height: auto; min-height: 300px; border-top: 0; border-left: 1px solid var(--line); }
+    }
+    .tt-zbar { padding: 8px 12px; gap: 6px; display: flex; flex-direction: column; }
+    .tt-eye-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .tt-eye-seg button, .tt-zact button { min-height: 38px; padding: 6px 4px; font-size: 12.5px; border-radius: 9px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; cursor: pointer; }
+    .tt-eye-seg button[aria-pressed="true"], .tt-zact button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: var(--ink-950); }
+    .tt-zact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+    @media (max-width: 480px) { .tt-zact { grid-template-columns: repeat(2, 1fr); } }
+    .l06-off { display: none !important; }
+    /* fault explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 641px) { .pos-track { grid-template-columns: repeat(4, 1fr); } }
+    .tt-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: 12px; min-height: 44px; padding: 6px 8px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .tt-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 14.5px; line-height: 1.55; min-height: 96px; }
+    .pos-info b { color: var(--crimson); }
+    /* bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); margin-top: 20px; }
+    .bridge-card h4 { margin: 0 0 6px; color: var(--fg); }
+    .tt-bq { margin-top: 14px; }
+    .tt-bq h4 { margin: 0 0 8px; font-size: 15px; color: var(--fg); }
+    .tt-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tt-bq .opts button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .tt-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); background: rgba(var(--ok-rgb), .18); color: var(--fg); }
+    .tt-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--pink); }
+    .tt-bq .why { margin: 8px 0 0; font-size: 13.5px; color: var(--fg-soft); display: none; }
+    .tt-bq .why.on { display: block; }
+    .bridge-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); }
+    .bridge-verdict.on { display: block; }
+    .bridge-verdict.bad { background: rgba(var(--crimson-rgb), .14); border-color: var(--crimson); }
+    .tt-break { background: rgba(var(--lime-rgb), .1); }
+    .tt-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--paper-line); flex-wrap: wrap; }
+    .chem-eq { font-family: var(--font-mono); font-weight: 600; }
+
+    /* Paper tables (results, indicator choice, fault precautions) */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl-paper { width: 100%; border-collapse: collapse; font-family: var(--font-body); font-size: 13.5px; color: var(--paper-ink); }
+    .tbl-paper caption { caption-side: top; text-align: left; padding: 0 0 8px; font-weight: 700; }
+    .tbl-paper th { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--paper-muted); text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--paper-line); vertical-align: bottom; }
+    .tbl-paper td { padding: 10px 10px; border-bottom: 1px solid var(--paper-line); vertical-align: top; line-height: 1.5; }
+    .tbl-paper tbody tr:nth-child(even) { background: rgba(var(--paper-ink-rgb), .035); }
+    .tbl-paper tbody tr:last-child td { border-bottom: 0; }
+    .tbl-paper td:first-child { font-weight: 700; }
+
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l06">
+  <a class="skip-link" href="#donow">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 6 of 6 · <b>Errors, Precautions &amp; the Practical Clinic</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Chemistry · Lesson 6 of 6 · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Errors, Precautions &amp; the <em>Practical Clinic</em></h1>
+        <p class="question reveal">What went wrong, what can we do about it, and how do we write it so it earns marks?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Predict the direction of the error caused by each common fault (bubble, wet burette, wet pipette, overshoot, wrong indicator, parallax).</span></li>
+          <li><b>02</b><span>Write precautions in the past tense with reasons.</span></li>
+          <li><b>03</b><span>Find the percentage uncertainty from burette readings.</span></li>
+          <li><b>04</b><span>Complete a full WAEC-style titration question: table, mean, equation, calculation.</span></li>
+          <li><b>05</b><span>Judge Mama Sade's case and give a recommendation.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>L1 Critical thinking</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>L3 Safe effluent disposal</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>L4 Practical layout</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>L7 Waste reduction</span>
+        </div>
+        <div class="tt-time reveal" aria-label="80-minute lesson timetable">
+          <span><b>0–5m</b> Do Now</span>
+          <span><b>5–15m</b> Wonder</span>
+          <span><b>15–45m</b> Investigate</span>
+          <span><b>45–50m</b> Break</span>
+          <span><b>50–65m</b> Make sense</span>
+          <span><b>65–80m</b> Apply &amp; Reflect</span>
+        </div>
+        <nav class="l-switch reveal" aria-label="Lessons in this unit">
+          <a class="home" href="../../index.html">Hub</a>
+          <a href="../lesson-01/index.html">L1</a><a href="../lesson-02/index.html">L2</a><a href="../lesson-03/index.html">L3</a><a href="../lesson-04/index.html">L4</a><a href="../lesson-05/index.html">L5</a><a href="index.html" aria-current="page">L6</a>
+        </nav>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson sections">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Sort</a></li>
+        <li><a href="#practical">Clinic Bench</a></li>
+        <li><a href="#concepts">Make Sense</a></li>
+        <li><a href="#zoom">3D Zoom</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#bridge">The Bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+        <li><a href="#teacher-notes">Teacher Notes</a></li>
+      </ol>
+    </nav>
+
+    <main class="l-main">
+      <!-- PHASE 0: DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase">Phase 0 · Do Now · 5 min</span>
+        <h2>Quick retrieval from Lessons 1 to 5</h2>
+        <p class="lead">Answer these four questions from memory first, then tap to check and revisit any earlier lesson if needed.</p>
+        <div id="donow-list" class="donow"></div>
+      </section>
+
+      <!-- PHASE 1: STORY & WONDER WALL -->
+      <section class="l-sec" id="story">
+        <span class="phase">Phase 1 · Wonder · 10 min</span>
+        <h2 data-hook>22.20 vs 20.00: why did Uche get a different titre?</h2>
+        <p class="lead">In the school lab, Tobi and Uche titrated the exact same solutions — yet Uche's burette read 22.20 cm³ while Tobi's read 20.00 cm³. Then we carry the final verdict back to Mama Sade in Bodija.</p>
+        <div class="stage" id="story-stage">
+          <div class="stage-canvas"><canvas id="story-canvas"></canvas></div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the full 6-beat story transcript</summary>
+          <ol>
+            <li><b>Tobi (Lab):</b> "Uche's titre is 22.20 cm³ (read to the nearest 0.05). Mine is 20.00. We used the same solutions."</li>
+            <li><b>Uche (Lab):</b> "My burette was wet. I rinsed it with water to be clean."</li>
+            <li><b>Mr Ayo (Lab):</b> "A wet burette waters down the acid, so more is needed to do the same job. The titre comes out too big and your answer too high."</li>
+            <li><b>Tobi (Lab):</b> "What other things can go wrong?" <b>Mr Ayo:</b> "A bubble in the jet. A wet pipette. Reading from above. Going past the colour."</li>
+            <li><b>Mama Sade (Bodija):</b> "So the pellets are ninety per cent. What do I do?" <b>Tobi:</b> "Weigh a little more."</li>
+            <li><b>Mr Ayo (Bodija):</b> "And weigh it, do not guess. Show your working, because the examiner follows the lines."</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="l-sec" id="wonder">
+        <span class="phase">Phase 1 · Wonder Wall</span>
+        <h2>Predict before you test</h2>
+        <p class="lead">If every titration has small errors, which ones make the answer too high, which too low, and which are harmless?</p>
+        <div class="wonder-seeds">
+          <span>"A wet flask (Tobi)"</span>
+          <span>"A bubble in the jet (Uche)"</span>
+          <span>"Reading from above (Kemi)"</span>
+          <span>"Too much indicator (Sade)"</span>
+        </div>
+      </section>
+
+      <!-- PHASE 2: INVESTIGATE -->
+      <section class="l-sec" id="sort">
+        <span class="phase">Phase 2A · Investigate · Sort Game</span>
+        <h2>What does the fault do to the titre?</h2>
+        <p class="lead">Drag each lab habit (or tap a card, then tap a bin) into <b>Titre too high</b>, <b>Titre too low</b>, or <b>No effect</b>.</p>
+        <div class="sort">
+          <div class="sort-tray" id="sort-tray"></div>
+          <div class="tt-bins">
+            <div class="bin" data-bin="high"><h4>Titre too high</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="low"><h4>Titre too low</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="none"><h4>No effect</h4><div class="drop"></div></div>
+          </div>
+          <div class="sort-bar">
+            <button type="button" class="vt-btn primary" id="sort-check">Check</button>
+            <button type="button" class="vt-btn" id="sort-reset">Reset</button>
+            <span class="sort-score" id="sort-score"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback"></div>
+        </div>
+      </section>
+
+      <section class="l-sec" id="practical">
+        <span class="phase">Phase 2B · Investigate · 3D Practical Clinic</span>
+        <h2>Test each fault on the Clinic Bench</h2>
+        <div id="method-cards" class="methods">
+          <div class="method" id="m1"><b>1</b><h4>Pick a fault</h4><p>Select a fault and predict its direction.</p></div>
+          <div class="method" id="m2"><b>2</b><h4>Run &amp; Read</h4><p>Titrate HCl into 25.0 cm³ NaOH, then read.</p></div>
+          <div class="method" id="m3"><b>3</b><h4>Record &amp; Compare</h4><p>Compare calculated C against true 0.0800.</p></div>
+          <div class="method" id="m4"><b>4</b><h4>Prevent it</h4><p>State one past-tense precaution with reason.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas"><canvas id="bench-canvas"></canvas></div>
+          <div class="bench-readout" id="bench-readout">
+            <div><span>Fault</span><b id="ro-fault">No fault</b></div>
+            <div><span>Titre</span><b id="ro-titre">—</b></div>
+            <div class="hot"><span>C calc</span><b id="ro-c">—</b></div>
+            <div><span>Error</span><b id="ro-err">—</b></div>
+          </div>
+          <div class="stage-bar tt-ctl">
+            <div class="tt-sel-row">
+              <select id="bench-fault" class="tt-sel" aria-label="Select fault">
+                <option value="none">No fault (clean)</option>
+                <option value="bubble">Air bubble in jet</option>
+                <option value="wetBurette">Wet burette</option>
+                <option value="wetPipette">Wet pipette</option>
+                <option value="funnelLeft">Funnel left in</option>
+                <option value="parallax">Parallax (eye above)</option>
+                <option value="overshoot">Overshoot end-point</option>
+                <option value="wrongIndicator">Wrong indicator (PP/Na₂CO₃)</option>
+              </select>
+              <select id="bench-pred" class="tt-sel" aria-label="Predict direction">
+                <option value="">Predict direction…</option>
+                <option value="higher">Titre too high</option>
+                <option value="lower">Titre too low</option>
+                <option value="none">No effect</option>
+              </select>
+            </div>
+            <div class="tt-btn-row">
+              <button type="button" class="vt-btn primary" id="bench-run">Run</button>
+              <button type="button" class="vt-btn" id="bench-read">Read</button>
+              <button type="button" class="vt-btn" id="bench-record">Record</button>
+              <button type="button" class="vt-btn" id="bench-reset">Reset</button>
+            </div>
+            <p class="stage-hint" id="bench-hint">Choose a fault, predict its effect, and tap Run.</p>
+          </div>
+        </div>
+
+        <p class="tt-tally" id="bench-tally">0 of 5 different faults recorded</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl-paper" id="results-table">
+            <thead>
+              <tr>
+                <th>Fault</th>
+                <th>Titre / cm³</th>
+                <th>C calc / mol dm⁻³</th>
+                <th>True C</th>
+                <th>Error</th>
+                <th>Direction</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr class="tt-empty-row"><td colspan="6">Select a fault, predict its direction, then tap Run and Record.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected clinic results &amp; model notes</summary>
+          <ul>
+            <li><b>No fault:</b> titre <code>20.00 cm³</code>, <code>C = 0.0800 mol dm⁻³</code>.</li>
+            <li><b>Wet burette</b> (HCl diluted to <code>0.0900 mol dm⁻³</code>, exaggerated on purpose): titre <code>22.222 cm³</code> (read <code>22.20 cm³</code> to <code>0.05</code>), <code>C = 0.0889 mol dm⁻³</code> (<code>11.1 %</code> too high).</li>
+            <li><b>Wet pipette:</b> titre <code>18.00 cm³</code>, <code>C = 0.0720 mol dm⁻³</code> (too low).</li>
+            <li><b>Funnel left in:</b> titre <code>19.60 cm³</code>, <code>C = 0.0784 mol dm⁻³</code> (too low).</li>
+            <li><b>Air bubble in jet / Overshoot:</b> titre too high (<code>20.20 cm³</code> / <code>20.25 cm³</code>).</li>
+            <li><b>Wrong indicator</b> (phenolphthalein for HCl with Na₂CO₃): titre about half (<code>12.50 cm³</code>), because it stops at the hydrogencarbonate stage.</li>
+            <li><b>Parallax:</b> eye above reads low; eye below reads high. Two readings of <code>±0.05 cm³</code> give <code>±0.10 cm³</code> (<code>0.50 %</code> of <code>20.00 cm³</code>).</li>
+          </ul>
+        </details>
+
+        <div class="graph-card" id="graph-card">
+          <div class="graph-head">
+            <div>
+              <h3>Live Clinic Plot · Calculated C vs Fault Run</h3>
+              <p class="graph-sub">Each recorded fault lands as a dot against the dashed true 0.0800 mol dm⁻³ line.</p>
+            </div>
+            <span class="graph-badge wait" id="graph-badge">0 runs</span>
+          </div>
+          <div class="graph-slot" id="graph-clinic"></div>
+          <p class="graph-note" id="graph-note"></p>
+        </div>
+
+        <h3>Analysis questions</h3>
+        <div class="aq-list">
+          <div class="aq" data-answer="l06-an1">
+            <div class="aq-top"><h4>1. Why is a wet conical flask harmless, whereas a wet burette spoils the result?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 1"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>A wet flask does not change the number of moles of alkali delivered by the pipette. A wet burette dilutes the acid inside it, so a larger volume is needed to neutralise the same alkali.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l06-an2">
+            <div class="aq-top"><h4>2. Which faults make the calculated concentration of the alkali too low (when acid is in the burette)?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 2"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>A wet pipette (dilutes the alkali), a funnel left in the burette (extra drops fall in after the initial reading), and using phenolphthalein for HCl with Na₂CO₃ (stops at half-neutralisation).</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l06-an3">
+            <div class="aq-top"><h4>3. Why does an air bubble present in the jet at the start affect the titre?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 3"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>When the bubble escapes during the run, liquid drops to fill the jet instead of entering the flask, so the scale reading is larger than the actual volume delivered.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l06-an4">
+            <div class="aq-top"><h4>4. Why is the percentage uncertainty smaller for a 20.00 cm³ titre than for a 10.00 cm³ titre?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 4"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>Both titres have the same absolute uncertainty (±0.10 cm³ from two readings of ±0.05 cm³), so dividing by a larger titre gives a smaller percentage (0.50 % instead of 1.0 %).</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l06-an5">
+            <div class="aq-top"><h4>5. Rewrite "the burette was not rinsed" as a valid WAEC precaution.</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 5"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>The burette was rinsed with a little of the hydrochloric acid so that water did not dilute the acid.</p>
+            </div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOVEMENT BREAK -->
+      <div class="callout tt-break">
+        <b>45-Minute Movement Break (5 min)</b>
+        <p>Stand up, stretch your shoulders, and shake out your wrists as if swirling a conical flask! Look away from the screen at a distant point for 20 seconds to rest your eyes.</p>
+      </div>
+
+      <!-- PHASE 3: MAKE SENSE -->
+      <section class="l-sec" id="concepts">
+        <span class="phase">Phase 3 · Make sense · 15 min</span>
+        <h2>Precautions, uncertainty &amp; indicator choice</h2>
+        <p class="lead">In WAEC Paper 3, marks depend on precision of language as much as precision of glassware:</p>
+        <ul>
+          <li><b>Precaution:</b> a step done to prevent an error, always written in the <em>past tense</em> with a reason (e.g. <i>"The funnel was removed before the initial reading so no extra drops fell in."</i>).</li>
+          <li><b>Source of error:</b> something that went wrong, stated with the <em>direction</em> of its effect (too high or too low).</li>
+          <li><b>Accuracy vs Precision:</b> <em>accuracy</em> is closeness to the true value; <em>precision</em> is closeness of repeated titres to each other (concordant within 0.10 cm³).</li>
+          <li><b>Percentage uncertainty:</b> the absolute uncertainty divided by the reading, times 100 %.</li>
+        </ul>
+
+        <div class="eq" data-note="Two burette readings of ±0.05 cm³ add to ±0.10 cm³ for a titre.">ΔV = 0.05 + 0.05 = 0.10 cm³</div>
+        <div class="eq" data-note="Divide the absolute uncertainty by the titre reading, then multiply by 100 %.">p = (ΔV ÷ V) × 100 %</div>
+
+        <div class="callout big">
+          <b>The Golden Rinsing Rule</b>
+          <p>A wet conical flask does not change the moles you pipetted in, so it does no harm; a wet burette changes the concentration of the acid it delivers, so it does.</p>
+        </div>
+
+        <h3>Indicator choice (revision of Lesson 3)</h3>
+        <div class="tbl-wrap">
+          <table class="tbl-paper">
+            <thead>
+              <tr><th>Acid + Base pair</th><th>Equivalence pH</th><th>Suitable indicator</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Strong acid + Strong alkali (HCl + NaOH)</td><td>≈ 7.0</td><td>Methyl orange or Phenolphthalein</td><td>Both change inside the steep vertical part of the curve.</td></tr>
+              <tr><td>Strong acid + Carbonate (HCl + Na₂CO₃)</td><td>Slightly acidic</td><td>Methyl orange</td><td>Phenolphthalein stops halfway at the hydrogencarbonate stage.</td></tr>
+              <tr><td>Weak acid + Strong alkali (CH₃COOH + NaOH)</td><td>≈ 8.7 (alkaline)</td><td>Phenolphthalein</td><td>Sodium ethanoate makes the equivalence point slightly alkaline.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Seven common faults &amp; past-tense precautions</h3>
+        <div class="tbl-wrap">
+          <table class="tbl-paper" id="props-table">
+            <thead>
+              <tr><th>Fault</th><th>Effect on titre</th><th>Effect on calculated C</th><th>Precaution (past tense)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Air bubble in jet</td><td>Too high</td><td>Too high</td><td>The jet was filled and the air bubble removed before taking the initial reading.</td></tr>
+              <tr><td>Wet burette</td><td>Too high</td><td>Too high</td><td>The burette was rinsed with a little of the acid before filling.</td></tr>
+              <tr><td>Wet pipette</td><td>Too low</td><td>Too low</td><td>The pipette was rinsed with a little of the alkali before measuring 25.0 cm³.</td></tr>
+              <tr><td>Funnel left in</td><td>Too low</td><td>Titre too low, calculated C of the alkali too low</td><td>The funnel was removed from the burette before taking the initial reading.</td></tr>
+              <tr><td>Overshoot</td><td>Too high</td><td>Too high</td><td>Acid was added drop by drop near the end-point while swirling over a white tile.</td></tr>
+              <tr><td>Wrong indicator (PP on Na₂CO₃)</td><td>Too low (about half)</td><td>Too low</td><td>Methyl orange was used for HCl with Na₂CO₃ so full neutralisation was reached.</td></tr>
+              <tr><td>Parallax</td><td>Low (above) / High (below)</td><td>Depends on eye position</td><td>The meniscus was read at eye level from the lowest point of the curve.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="pos-explorer">
+          <h3>Fault Explorer</h3>
+          <p class="lead">Tap any fault to inspect its titre, calculated concentration against 0.0800 mol dm⁻³, and precaution.</p>
+          <div class="pos-track" id="pos-track"></div>
+          <div class="pos-info" id="pos-info"></div>
+        </div>
+      </section>
+
+      <section class="l-sec" id="zoom">
+        <span class="phase">Phase 3 · 3D Concept Zoom</span>
+        <h2>Inside the meniscus, the jet &amp; the wet wall</h2>
+        <p class="lead">Move your eye above, level with, or below the meniscus to see why parallax shifts the reading — and flush the trapped air bubble from the jet.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="tt-zoom-grid">
+            <div class="stage-canvas"><canvas id="zoom-canvas"></canvas></div>
+            <div class="tt-curve-panel" id="zoom-curve-wrap">
+              <canvas id="zoom-curve-canvas"></canvas>
+              <div class="tt-curve-bar">
+                <span>Volume</span>
+                <input type="range" id="zoom-curve-slider" min="0" max="1" step="0.01" value="0.5" aria-label="Titration curve volume">
+                <span id="zoom-curve-read">20.00 cm³</span>
+              </div>
+            </div>
+          </div>
+          <div class="bench-readout" id="zoom-readout">
+            <div><span>You read</span><b>20.00 cm³</b></div>
+            <div><span>True</span><b>20.00 cm³</b></div>
+            <div><span>Error</span><b>0.00 cm³</b></div>
+            <div><span>Eye</span><b>level</b></div>
+          </div>
+          <div class="stage-bar tt-zbar">
+            <div class="tt-eye-seg" role="group" aria-label="Eye position">
+              <button type="button" data-eye="0.9">Eye above</button>
+              <button type="button" data-eye="0" aria-pressed="true">Eye level</button>
+              <button type="button" data-eye="-0.9">Eye below</button>
+            </div>
+            <div class="tt-zact">
+              <button type="button" id="zoom-bubble" aria-pressed="false">Air bubble</button>
+              <button type="button" id="zoom-wet" aria-pressed="false">Wet wall</button>
+              <button type="button" id="zoom-flush">Flush jet</button>
+              <button type="button" id="zoom-reset">Reset</button>
+            </div>
+            <p class="stage-hint" id="zoom-hint">Eye level with the bottom of the meniscus: true reading with zero parallax error.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 4: APPLY -->
+      <section class="l-sec" id="examples">
+        <span class="phase">Phase 4 · Apply · Worked Examples</span>
+        <h2>Step-by-step WAEC calculations</h2>
+
+        <div class="ex" id="ex1">
+          <h3>Worked Example 1 · Effect of a wet burette</h3>
+          <p>The acid in a wet burette is diluted from 0.100 mol dm⁻³ to 0.0900 mol dm⁻³ (exaggerated on purpose; a real film of water dilutes far less). The true NaOH is 0.0800 mol dm⁻³, 25.0 cm³. Find the titre observed, the student's calculated concentration, and the percentage error.</p>
+          <details>
+            <summary>Show step-by-step solution</summary>
+            <ol class="steps-sol">
+              <li><code>Vₐ = (0.0800 × 25.0) ÷ 0.0900 = 2.00 ÷ 0.0900 = 22.222 cm³</code></li>
+              <li><code>C_b = (0.100 × 22.222) ÷ 25.0 = 2.2222 ÷ 25.0 = 0.0889 mol dm⁻³</code></li>
+              <li><code>p = ((0.0889 − 0.0800) ÷ 0.0800) × 100 = (0.0089 ÷ 0.0800) × 100 = 11.1 %</code></li>
+              <li>Direction: <b>too high</b> (burette read to nearest 0.05 cm³ as 22.20 cm³, unrounded 22.222 cm³ kept in working).</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="ex" id="ex2">
+          <h3>Worked Example 2 · The verdict for Mama Sade</h3>
+          <p>Mama Sade needs 4.00 g of real NaOH per batch. Her pellets are 90.0 % pure. How much pellet should she weigh, and by what percentage is that more than 4.00 g?</p>
+          <p class="note">Story numbers are a teaching model, not real measurements.</p>
+          <details>
+            <summary>Show step-by-step solution</summary>
+            <ol class="steps-sol">
+              <li><code>m = 4.00 ÷ 0.900 = 4.444 g</code></li>
+              <li><code>Δm = 4.444 − 4.00 = 0.444 g</code></li>
+              <li><code>p = (0.444 ÷ 4.00) × 100 = 11.1 %</code></li>
+            </ol>
+            <p><b>Answer:</b> weigh <b>4.44 g</b> of pellets (about 11 % more).</p>
+          </details>
+        </div>
+
+        <div class="ex" id="ex3">
+          <h3>Worked Example 3 · Full WAEC-style practical question</h3>
+          <p>25.0 cm³ of NaOH solution A is titrated with 0.100 mol dm⁻³ HCl B. Titres: rough 20.40 cm³, then 19.95, 20.00, 20.05 cm³. Find the mean titre and the concentration of A in mol dm⁻³ and g dm⁻³ (M = 40 g mol⁻¹).</p>
+          <details>
+            <summary>Show step-by-step solution</summary>
+            <ol class="steps-sol">
+              <li>Reject the rough titre (20.40 cm³); the three accurate titres agree within 0.10 cm³.</li>
+              <li><code>V = (19.95 + 20.00 + 20.05) ÷ 3 = 60.00 ÷ 3 = 20.00 cm³</code></li>
+              <li><code>n(HCl) = (0.100 × 20.00) ÷ 1000 = 2.000 ÷ 1000 = 0.00200 mol</code></li>
+              <li>Equation: <span class="chem-eq">HCl + NaOH → NaCl + H₂O</span>, ratio 1 : 1, so n(NaOH) = 0.00200 mol.</li>
+              <li><code>C = 0.00200 ÷ 0.0250 = 0.0800 mol dm⁻³</code></li>
+              <li><code>ρ = 0.0800 × 40 = 3.20 g dm⁻³</code></li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="ex" id="ex4">
+          <h3>Worked Example 4 · Percentage uncertainty</h3>
+          <p>Each burette reading has an uncertainty of ±0.05 cm³. Find the uncertainty in a 20.00 cm³ titre and its percentage, and compare with 10.00 cm³.</p>
+          <details>
+            <summary>Show step-by-step solution</summary>
+            <ol class="steps-sol">
+              <li><code>ΔV = 0.05 + 0.05 = 0.10 cm³</code></li>
+              <li><code>p = (0.10 ÷ 20.00) × 100 = 0.0050 × 100 = 0.50 %</code></li>
+              <li><code>p₂ = (0.10 ÷ 10.00) × 100 = 0.010 × 100 = 1.0 %</code></li>
+            </ol>
+            <p>A larger titre gives a smaller percentage uncertainty, so it is more precise.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="l-sec" id="bridge">
+        <span class="phase">Phase 4 · The Bridge</span>
+        <h2>Mama Sade's Final Verdict &amp; Indicator Check</h2>
+        <p class="lead">Put every clue together — from sorting the unlabelled bottles in Lesson 1 to diagnosing errors in Lesson 6 — and close the case.</p>
+        <div class="bridge-card">
+          <h4>Case Verdict &amp; Practical Checks</h4>
+          <div id="bridge-steps"></div>
+          <div class="bridge-verdict" id="bridge-verdict"></div>
+        </div>
+        <div class="callout big" id="big-idea">
+          <b>The Big Idea</b>
+          <p>Measure, repeat, show the working, and say which way each error pushes the answer.</p>
+        </div>
+      </section>
+
+      <section class="l-sec" id="quiz">
+        <span class="phase">Phase 4 · Knowledge Check</span>
+        <h2>14-Question Mastery Quiz</h2>
+        <p class="lead">12 Lesson 6 questions plus 2 spaced-review questions from Lessons 3 and 5.</p>
+        <div id="quiz-list" class="quiz"></div>
+      </section>
+
+      <!-- PHASE 5: REFLECT & ASSIGNMENT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase">Phase 5 · Reflect &amp; Exit Ticket · 10 min</span>
+        <h2>Rate your confidence</h2>
+        <div id="rate-list" class="rate">
+          <div data-k="dir"><span>I can predict the direction of the error for each common titration fault.</span></div>
+          <div data-k="prec"><span>I can write WAEC precautions in the past tense with reasons.</span></div>
+          <div data-k="unc"><span>I can calculate percentage uncertainty from burette readings.</span></div>
+          <div data-k="full"><span>I can complete a full WAEC-style titration table and calculation.</span></div>
+          <div data-k="case"><span>I can give Mama Sade a clear recommendation backed by titration evidence.</span></div>
+        </div>
+
+        <div class="aq" data-answer="exit" style="margin-top:20px;">
+          <div class="aq-top"><h4>Exit Ticket: A burette reading is ±0.05 cm³ and the titre is 25.00 cm³. Find the percentage uncertainty in the titre.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your calculation and answer…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><code>ΔV = 0.05 + 0.05 = 0.10 cm³</code></p>
+            <p><code>p = (0.10 ÷ 25.00) × 100 = 0.0040 × 100 = 0.40 %</code></p>
+          </div></details>
+        </div>
+
+        <div class="aq recall" id="recall-box" style="margin-top:20px;"></div>
+      </section>
+
+      <section class="l-sec" id="assignment">
+        <span class="phase">Home Assignment · 40 min</span>
+        <h2>Part A (Home Investigation) &amp; Part B (30-Mark Paper)</h2>
+
+        <div class="callout">
+          <b>Part A · Precautions in the kitchen or soap yard (0 marks · writing only)</b>
+          <p>Take a recipe you know well (such as jollof rice, akara, or black soap), paper, and a pencil. List five precautions a careful cook or soap maker takes, written in the <b>past tense</b> with a reason and what happens if skipped. <b>Safety:</b> no real chemicals needed; never mix bleach or toilet cleaners with vinegar or any acid, because it releases poisonous chlorine gas.</p>
+        </div>
+
+        <div class="aq-list">
+          <div class="aq" data-answer="l06-b1">
+            <div class="aq-top"><h4>b1 · Tabulation &amp; Mean Titre</h4><span class="marks">4 marks</span></div>
+            <p>25.0 cm³ portions of Mama Sade's NaOH were titrated with 0.100 mol dm⁻³ HCl. Readings (cm³): rough 0.20 and 20.60; first 0.00 and 19.95; second 19.95 and 39.95; third 1.30 and 21.35. Find each titre and the mean of concordant titres.</p>
+            <textarea class="l-textarea" placeholder="Your working and answer…" aria-label="b1 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>Table with final, initial, and titre columns in cm³ to 2 d.p. <b>(1)</b>.</p>
+              <p><code>V₀ = 20.60 − 0.20 = 20.40 cm³</code>, <code>V₁ = 19.95 − 0.00 = 19.95 cm³</code>, <code>V₂ = 39.95 − 19.95 = 20.00 cm³</code>, <code>V₃ = 21.35 − 1.30 = 20.05 cm³</code> <b>(1)</b>.</p>
+              <p>Reject rough (20.40 cm³); accurate titres agree within 0.10 cm³ <b>(1)</b>.</p>
+              <p><code>V = (19.95 + 20.00 + 20.05) ÷ 3 = 60.00 ÷ 3 = 20.00 cm³</code> <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b2">
+            <div class="aq-top"><h4>b2 · Concentration from Mean Titre</h4><span class="marks">4 marks</span></div>
+            <p>Use the mean titre from b1 to find the concentration of the NaOH in mol dm⁻³ and g dm⁻³ (M = 40 g mol⁻¹).</p>
+            <textarea class="l-textarea" placeholder="Your working and answer…" aria-label="b2 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><span class="chem-eq">HCl + NaOH → NaCl + H₂O</span>, ratio 1 : 1 <b>(1)</b>.</p>
+              <p><code>n(HCl) = (0.100 × 20.00) ÷ 1000 = 2.000 ÷ 1000 = 0.00200 mol</code>, so n(NaOH) = 0.00200 mol <b>(1)</b>.</p>
+              <p><code>C = 0.00200 ÷ 0.0250 = 0.0800 mol dm⁻³</code> <b>(1)</b>.</p>
+              <p><code>ρ = 0.0800 × 40 = 3.20 g dm⁻³</code> <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b3">
+            <div class="aq-top"><h4>b3 · Faults and Directions</h4><span class="marks">4 marks</span></div>
+            <p>HCl in burette, NaOH in flask. State the effect on the titre and reason for: (a) air bubble escapes, (b) wet burette, (c) wet pipette, (d) wet conical flask.</p>
+            <textarea class="l-textarea" placeholder="Your answer…" aria-label="b3 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) <b>Too high:</b> level fell to fill the jet, so volume read exceeded volume delivered <b>(1)</b>.</p>
+              <p>(b) <b>Too high:</b> acid diluted, so more needed <b>(1)</b>.</p>
+              <p>(c) <b>Too low:</b> alkali diluted, so fewer moles in 25.0 cm³ <b>(1)</b>.</p>
+              <p>(d) <b>No effect:</b> moles of alkali were fixed by the pipette <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b4">
+            <div class="aq-top"><h4>b4 · Precautions</h4><span class="marks">4 marks</span></div>
+            <p>State four precautions taken in the titration, written in the past tense, each with a reason.</p>
+            <textarea class="l-textarea" placeholder="Your answer…" aria-label="b4 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>Any four <b>(1 each)</b>: The burette was rinsed with the acid so water did not dilute it. · The pipette was rinsed with the alkali so the alkali was not diluted. · The jet was filled and the bubble removed so the volume read equalled the volume delivered. · The funnel was removed so no drops fell in during the run. · The meniscus was read at eye level to avoid parallax.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b5">
+            <div class="aq-top"><h4>b5 · Percentage Purity</h4><span class="marks">4 marks</span></div>
+            <p>1.80 g of impure NaOH was made up to 250 cm³. 25.0 cm³ needed 20.00 cm³ of 0.200 mol dm⁻³ HCl. Find the percentage purity.</p>
+            <textarea class="l-textarea" placeholder="Your working and answer…" aria-label="b5 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><code>C_b = (0.200 × 20.00) ÷ 25.0 = 4.000 ÷ 25.0 = 0.160 mol dm⁻³</code> <b>(1)</b>.</p>
+              <p><code>n = 0.160 × 0.250 = 0.0400 mol</code> <b>(1)</b>.</p>
+              <p><code>m = 0.0400 × 40 = 1.60 g</code> <b>(1)</b>.</p>
+              <p><code>p = (1.60 ÷ 1.80) × 100 = 88.9 %</code> <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b6">
+            <div class="aq-top"><h4>b6 · Choosing the Indicator</h4><span class="marks">4 marks</span></div>
+            <p>Name a suitable indicator with reason for: (a) HCl + NaOH, (b) HCl + Na₂CO₃, (c) CH₃COOH + NaOH, and (d) state the general rule.</p>
+            <textarea class="l-textarea" placeholder="Your answer…" aria-label="b6 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) Methyl orange or phenolphthalein: both change inside the steep part <b>(1)</b>.</p>
+              <p>(b) Methyl orange: equivalence is slightly acidic; PP stops at half <b>(1)</b>.</p>
+              <p>(c) Phenolphthalein: equivalence is slightly alkaline <b>(1)</b>.</p>
+              <p>(d) The colour-change range must lie within the steep part of the curve <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b7">
+            <div class="aq-top"><h4>b7 · Percentage Uncertainty</h4><span class="marks">3 marks</span></div>
+            <p>Each burette reading is ±0.05 cm³. (a) Find uncertainty in a 20.00 cm³ titre. (b) Find its percentage. (c) Compare with 10.00 cm³.</p>
+            <textarea class="l-textarea" placeholder="Your working and answer…" aria-label="b7 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) <code>ΔV = 0.05 + 0.05 = 0.10 cm³</code> <b>(1)</b>.</p>
+              <p>(b) <code>p = (0.10 ÷ 20.00) × 100 = 0.0050 × 100 = 0.50 %</code> <b>(1)</b>.</p>
+              <p>(c) <code>p₂ = (0.10 ÷ 10.00) × 100 = 0.010 × 100 = 1.0 %</code> — 20.00 cm³ is more reliable because the same uncertainty is a smaller fraction of it <b>(1)</b>.</p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l06-b8">
+            <div class="aq-top"><h4>b8 · Recommendation for Mama Sade</h4><span class="marks">3 marks</span></div>
+            <p>Pellets are 90.0 % pure. (a) What mass should she weigh to get 4.00 g of real NaOH? (b) State one further step to be sure of her solution's strength.</p>
+            <textarea class="l-textarea" placeholder="Your answer…" aria-label="b8 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) <code>m = 4.00 ÷ 0.900 = 4.44 g</code> <b>(2)</b>.</p>
+              <p>(b) Titrate a sample of her solution against a standard acid (or buy laboratory-grade pellets) <b>(1)</b>.</p>
+            </div></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="l-sec" id="teacher-notes">
+        <span class="phase">Teacher Notes</span>
+        <h2>80-Minute Plan &amp; Safety</h2>
+        <ul>
+          <li><b>Timetable:</b> 0–5 min Do Now · 5–15 min Wonder (Story + Wonder Wall) · 15–45 min Investigate (Sort + Practical Clinic Bench) · 45–50 min Movement break · 50–65 min Make sense (Concepts + 3D Zoom) · 65–80 min Apply &amp; Reflect; Part A/B at home.</li>
+          <li><b>Competences:</b> L1 (predicting error directions), L3 (neutralising alkali effluent before drain disposal), L4 (five-part practical layout), L7 (accurate dosing reduces chemical waste).</li>
+          <li><b>Safety:</b> Never mix bleach with acid (releases toxic chlorine gas). Always neutralise excess alkali before disposal.</li>
+          <li><b>Differentiation:</b> Support — provide an error-direction summary card. Stretch — derive why phenolphthalein stops at half-neutralisation for Na₂CO₃.</li>
+        </ul>
+      </section>
+
+      <nav class="tt-pager" aria-label="Lesson navigation">
+        <a class="vt-btn" href="../lesson-05/index.html">← Lesson 5</a>
+        <a class="vt-btn primary" href="../../index.html">Back to the unit →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/titration-curves-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="../../assets/js/study-graph.js"></script>
+  <script src="graph.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

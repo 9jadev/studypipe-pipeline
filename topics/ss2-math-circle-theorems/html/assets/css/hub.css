@@ -1,0 +1,106 @@
+/* =========================================================
+   StudyPipe · Circle Theorems — Welcome Hub extras
+   Topic-specific hub styling only. Tokens only (no literal colours / fonts),
+   so any theme restyles it. Linked after style.css; theme.css stays last.
+   Lessons never link this file.
+   ========================================================= */
+
+/* ---- 2D Paper.js Hero Workbench: mode tabs, controls, readouts ---- */
+.lab-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.lab-modes .btn-chip { text-align: center; padding: 9px 6px; }
+.lab-modes .btn-chip[aria-selected="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+
+#lab .canvas-wrap { position: relative; background: rgba(var(--ink-950-rgb), 0.72); }
+#lab-canvas { display: block; width: 100%; height: 340px; touch-action: none; }
+@media (max-width: 560px) { #lab-canvas { height: 310px !important; } }
+
+#lab .hud-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#lab .hud-k { text-transform: none; letter-spacing: 0.02em; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lab .hud-v { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#lab .hud-v.is-ok { color: var(--ok); }
+#lab .hud-v.is-bad { color: var(--crimson); }
+
+.lab-ctrl { display: grid; gap: 8px; margin-top: 10px; }
+.lab-ctrl[hidden] { display: none; }
+.lab-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.lab-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-row-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.lab-row .btn-chip { text-align: center; padding: 8px 4px; font-size: 12px; }
+.lab-ctrl .btn-chip[aria-pressed="true"] {
+  background: rgba(var(--teal-rgb), 0.18); border-color: var(--teal); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.lab-act { background: rgba(var(--amber-rgb), 0.16); border-color: var(--amber); color: var(--fg); }
+.lab-trap[aria-pressed="true"] {
+  background: rgba(var(--crimson-rgb), 0.2); border-color: var(--crimson); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--crimson);
+}
+.lab-info { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--fg-soft); min-height: 3em; }
+.lab-info b { color: var(--fg); }
+.lab-info .lab-reason { display: inline-block; margin-left: 4px; font-family: var(--font-mono); font-size: 11.5px; color: var(--amber); }
+.lab-info .lab-bad { color: var(--crimson); font-weight: 700; }
+
+.lab-nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--fg-soft); font-size: 14px; }
+.lab-nogl[hidden] { display: none; }
+#lab .endpoint-toast { max-width: min(300px, calc(100% - 24px)); padding: 8px 12px; top: 10px; }
+#lab .endpoint-toast:not(.show) { visibility: hidden; }
+#lab .endpoint-toast b { font-size: 14px; }
+#lab .endpoint-toast .mono { font-size: 11px; }
+#lab .endpoint-toast.is-bad { border-color: var(--crimson); box-shadow: 0 0 0 2px rgba(var(--crimson-rgb), 0.35); }
+#lab .endpoint-toast.is-bad b { color: var(--crimson); }
+
+/* ---- Mystery clue cards + realism note ---- */
+.clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.clues li {
+  background: rgba(var(--paper-rgb), 0.04); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; font-size: 14px; line-height: 1.45; color: var(--fg-soft);
+}
+.clues li b { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; color: var(--amber); margin-bottom: 4px; }
+.case-note { margin: 14px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.case-note b { color: var(--fg-soft); }
+@media (min-width: 900px) { #mystery .stats { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- Explorer: four tabs + Paper.js dual chart (welcome-explorer.js) ---- */
+#explorer .combo-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.combo-plot {
+  position: relative; width: 100%; height: 260px; min-height: 220px;
+  background: rgba(var(--ink-950-rgb), 0.65); border: 1px solid var(--line);
+  border-radius: calc(14px * var(--corner, 1)); overflow: hidden;
+}
+.combo-plot canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.combo-marker-dot {
+  position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  border: 2px solid rgba(var(--amber-rgb), 0.65); pointer-events: none;
+  transition: left 0.08s linear, top 0.08s linear;
+}
+.combo-nochart { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; text-align: center; color: var(--fg-soft); font-size: 13.5px; }
+.combo-nochart[hidden] { display: none; }
+#combo-jump { display: inline-block; color: var(--amber); text-decoration: none; border-bottom: 1px solid rgba(var(--amber-rgb), 0.5); }
+#combo-jump:hover { color: var(--fg); }
+#explorer .combo-read { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.combo-read b { font-variant-numeric: tabular-nums; }
+#explorer .combo-slide { text-transform: none; letter-spacing: 0.02em; }
+#explorer .combo-read span { text-transform: none; }
+
+/* ---- Calculation archetypes: step-by-step chains with a note under every line ---- */
+.arch-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.arch-steps li { background: rgba(var(--ink-950-rgb), 0.55); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+.arch-steps .tex { display: block; font-family: var(--font-math); font-size: 15px; color: var(--fg); overflow-x: auto; }
+.arch-steps .note { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.arch-steps .note::before { content: "↳ "; color: var(--amber); }
+
+/* ---- 7 lesson cards ---- */
+@media (min-width: 900px) { #journey .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- Small phones ---- */
+@media (max-width: 560px) {
+  .clues { grid-template-columns: 1fr; }
+  .lab-modes .btn-chip { font-size: 12px; }
+  .lab-row-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #lab .hud-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  #lab .hud-cell { display: block; padding: 5px 6px; min-width: 0; }
+  #lab .hud-v { font-size: 12px; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+  #lab .hud-k { max-width: none; }
+  #explorer .combo-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #explorer .combo-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -18,12 +18,14 @@ const GREEK = { "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "Δ":
 const FUNCS = new Set(["sin", "cos", "tan", "sec", "cosec", "cot", "log", "ln", "lg", "exp"]);
 // Multi-letter quantity names that must not be split into single-letter products.
 const NAMES = new Set(["slope", "gradient", "KE", "PE", "emf", "p.d.", "max", "min", "rms", "Slope"]);
-const STOP = new Set(["is", "so", "of", "to", "in", "at", "as", "by", "or", "an", "if", "it", "be", "on", "we", "us", "up", "no", "the", "and", "for", "are", "was", "its", "not", "but", "has", "use", "put", "get", "per", "now", "all", "one", "two", "new", "old", "set"]);
+// Quantity words that may name a value in a chain ("error = …", "actual length = drawing length ÷ M").
+const QUANT = new Set(["error", "ratio", "actual", "image", "object", "drawing", "length", "size", "magnification", "total", "rate", "mass", "volume", "speed", "distance", "time", "change", "initial", "final", "new", "old", "increase", "decrease", "output", "input", "power", "energy", "work", "current", "voltage", "resistance", "area", "density", "pressure", "force", "average", "mean", "heart", "beats", "plasma", "efficiency", "weight", "extension", "period", "frequency", "wavelength", "gradient", "intercept", "width", "height", "depth", "thickness", "angle", "range"]);
+const STOP = new Set(["is", "so", "of", "to", "in", "at", "as", "by", "or", "an", "if", "be", "on", "we", "us", "up", "no", "the", "and", "for", "are", "was", "its", "not", "but", "has", "use", "put", "get", "per", "now", "all", "one", "two", "new", "old", "set"]);
 // Units: SI scale of each atom. Only recognised straight after a number (with a space), or ° / %.
 const UNITS = {
   m: 1, s: 1, kg: 1, g: 1e-3, N: 1, J: 1, W: 1, V: 1, A: 1, "Ω": 1, Hz: 1, C: 1, K: 1, mol: 1, rad: 1, Pa: 1,
-  cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, dm: 0.1, h: 3600, min: 60, ms: 1e-3,
-  kW: 1e3, MW: 1e6, kWh: 3.6e6, kJ: 1e3, MJ: 1e6, mA: 1e-3, kΩ: 1e3, "MΩ": 1e6, kHz: 1e3, kPa: 1e3, mV: 1e-3, kV: 1e3,
+  μm: 1e-6, μs: 1e-6, μA: 1e-6, μF: 1e-6, μJ: 1e-6, cm: 1e-2, mm: 1e-3, km: 1e3, nm: 1e-9, dm: 0.1, h: 3600, min: 60, ms: 1e-3,
+  mmHg: 133.322, L: 1e-3, mL: 1e-6, beats: 1, cells: 1, bpm: 1, kW: 1e3, MW: 1e6, kWh: 3.6e6, kJ: 1e3, MJ: 1e6, mA: 1e-3, kΩ: 1e3, "MΩ": 1e6, kHz: 1e3, kPa: 1e3, mV: 1e-3, kV: 1e3,
 };
 const UNIT_TEX = { "Ω": "\\Omega", kΩ: "k\\Omega", "MΩ": "M\\Omega" };
 
@@ -34,7 +36,7 @@ const isLatin = (c) => /[A-Za-z]/.test(c);
 export function normText(s) {
   return String(s)
     .replace(/[     ]/g, " ")
-    .replace(/[–−]/g, "−").replace(/\*/g, "×")
+    .replace(/…/g, "").replace(/µ/g, "μ").replace(/[–−]/g, "−").replace(/\*/g, "×")
     .replace(/\s+/g, " ").trim();
 }
 
@@ -54,6 +56,7 @@ function tokenize(src) {
       while (!text.includes(".") && s[j] === " " && /^\d{3}(?!\d)/.test(s.slice(j + 1)) && !/^\d{3}\.\d/.test(s.slice(j + 1))) {
         text += " " + s.slice(j + 1, j + 4); j += 4;
       }
+      if (/^0\d/.test(text)) throw new ParseError(`"${text}" is a code, not a number`);
       push({ k: "num", s: text }); i = j; continue;
     }
     if (SUP[c] !== undefined) {
@@ -152,12 +155,13 @@ class P {
     if (!t) return false;
     if (t.k === "num") return prev.t !== "num" && !isNumericLeaf(prev) && !t.sp; // "2 3" is not a product
     if (t.k === "word") return !this.unitAhead(prev);
-    if (t.k === "greek" || t.k === "pi") return !(t.s === "Ω" && this.unitAhead(prev));
+    if (t.k === "greek" || t.k === "pi") return !((t.s === "Ω" || t.s === "μ") && this.unitAhead(prev));
     if (t.k === "op") return "(√½¼¾[".includes(t.s);
     return false;
   }
 
   unary() {
+    if (this.isOp("+")) { this.next(); return this.unary(); }
     if (this.isOp("−")) { this.next(); return { t: "neg", e: this.unary() }; }
     return this.postfix();
   }
@@ -210,6 +214,11 @@ class P {
       const w = t.s;
       if (FUNCS.has(w)) return this.func(w);
       if (NAMES.has(w)) return this.withSub({ t: "name", s: w });
+      if (QUANT.has(w.toLowerCase())) {
+        let nm = w;
+        while (this.peek() && this.peek().k === "word" && QUANT.has(this.peek().s.toLowerCase())) nm += " " + this.next().s;
+        return this.withSub({ t: "name", s: nm });
+      }
       if (STOP.has(w.toLowerCase()) && w.length > 1) throw new ParseError(`word "${w}"`);
       if (w.length > 3) throw new ParseError(`word "${w}"`);
       // "mgh" → m·g·h : put the remaining letters back as separate symbols
@@ -261,19 +270,26 @@ class P {
     if (!prev || !isNumericOnly(prev)) return null;
     let j = this.i;
     const first = this.t[j];
-    if (!first || !first.sp || !(first.k === "word" || (first.k === "greek" && first.s === "Ω"))) return null;
+    if (!first || !first.sp || !(first.k === "word" || (first.k === "greek" && (first.s === "Ω" || first.s === "μ")))) return null;
     const unit = [];
     while (j < this.t.length) {
       const t = this.t[j];
-      if (!(t.k === "word" || (t.k === "greek" && t.s === "Ω"))) break;
+      if (!(t.k === "word" || (t.k === "greek" && (t.s === "Ω" || t.s === "μ")))) break;
       if (unit.length && !t.sp) break;
       let name = t.s, k = j + 1;
+      if (t.k === "greek" && t.s === "μ" && this.t[k] && this.t[k].k === "word" && !this.t[k].sp) { name = "μ" + this.t[k].s; k++; }
       // kΩ / MΩ written as word + Ω
       if (t.k === "word" && this.t[k] && this.t[k].k === "greek" && this.t[k].s === "Ω" && !this.t[k].sp) { name += "Ω"; k++; }
       if (UNITS[name] === undefined) break;
       let p = 1;
       if (this.t[k] && this.t[k].k === "sup" && !this.t[k].sp) { p = parseFloat(this.t[k].s); if (isNaN(p)) break; k++; }
       unit.push({ u: name, p });
+      // per-units written with a slash: km/h, m/s
+      while (this.t[k] && this.t[k].k === "op" && this.t[k].s === "/" && this.t[k + 1] && this.t[k + 1].k === "word" && UNITS[this.t[k + 1].s] !== undefined && !this.t[k + 1].sp) {
+        let q = 1, kk = k + 2;
+        if (this.t[kk] && this.t[kk].k === "sup" && !this.t[kk].sp) { q = parseFloat(this.t[kk].s); kk++; }
+        unit.push({ u: this.t[k + 1].s, p: -q }); k = kk;
+      }
       j = k;
     }
     if (!unit.length) return null;
@@ -380,7 +396,9 @@ export function evaluate(n, si = true) {
     case "num": return n.v;
     case "const": return Math.PI;
     case "sym": case "name": return NaN;
-    case "grp": case "deg": case "pct": return evaluate(n.e, si);
+    case "grp": return evaluate(n.e, si);
+    case "deg": return si ? (evaluate(n.e, si) * Math.PI) / 180 : evaluate(n.e, si);
+    case "pct": return si ? evaluate(n.e, si) / 100 : evaluate(n.e, si);
     case "frac": return n.n / n.d;
     case "neg": return -evaluate(n.e, si);
     case "sum": return n.terms.reduce((a, x) => a + (x.sign === "−" ? -1 : 1) * evaluate(x.e, si), 0);
@@ -394,9 +412,9 @@ export function evaluate(n, si = true) {
       const deg = hasDeg(n.arg);
       if (n.inv) {
         const r = n.name === "sin" ? Math.asin(x) : n.name === "cos" ? Math.acos(x) : n.name === "tan" ? Math.atan(x) : NaN;
-        return (r * 180) / Math.PI; // inverse trig answers are given in degrees
+        return si ? r : (r * 180) / Math.PI; // radians in SI mode, degrees as written
       }
-      if (deg) x = (x * Math.PI) / 180;
+      if (deg && !si) x = (x * Math.PI) / 180; // in SI mode the degree sign already converted
       let r;
       switch (n.name) {
         case "sin": r = Math.sin(x); break;
@@ -417,27 +435,28 @@ export function evaluate(n, si = true) {
 }
 
 // Relative rounding uncertainty carried by the numbers as they are written.
-function relErr(n) {
+function relErr(n, res) {
+  // res: the side being checked is a rounded result, so whole numbers there are rounded too ("49")
   switch (n.t) {
-    case "num": return n.dec < 0 || n.v === 0 ? 0 : (0.5 * Math.pow(10, -n.dec)) / Math.abs(n.v);
-    case "mul": return n.f.reduce((a, x) => a + relErr(x), 0);
-    case "div": return relErr(n.a) + relErr(n.b);
-    case "pow": { const e = Math.abs(evaluate(n.e)); return (isFinite(e) ? e : 1) * relErr(n.b); }
-    case "sqrt": return 0.5 * relErr(n.e);
+    case "num": return n.v === 0 ? 0 : n.dec < 0 ? (res ? 0.5 / Math.abs(n.v) : 0) : (0.5 * Math.pow(10, -n.dec)) / Math.abs(n.v);
+    case "mul": return n.f.reduce((a, x) => a + relErr(x, res), 0);
+    case "div": return relErr(n.a, res) + relErr(n.b, res);
+    case "pow": { const e = Math.abs(evaluate(n.e)); return (isFinite(e) ? e : 1) * relErr(n.b, res); }
+    case "sqrt": return 0.5 * relErr(n.e, res);
     case "sum": {
       const tot = Math.abs(evaluate(n));
-      const abs = n.terms.reduce((a, x) => a + Math.abs(evaluate(x.e)) * relErr(x.e), 0);
+      const abs = n.terms.reduce((a, x) => a + Math.abs(evaluate(x.e)) * relErr(x.e, res), 0);
       return tot > 0 ? abs / tot : abs;
     }
-    case "fn": return 3 * relErr(n.arg);
-    default: return kids(n).reduce((a, x) => a + relErr(x), 0);
+    case "fn": return 3 * relErr(n.arg, res);
+    default: return kids(n).reduce((a, x) => a + relErr(x, res), 0);
   }
 }
 
 function compareSidesMode(A, B, si) {
   const a = evaluate(A, si), b = evaluate(B, si);
   if (!isFinite(a) || !isFinite(b)) return { status: "error" };
-  const tol = Math.abs(a) * (relErr(A) + relErr(B)) * 1.0001 + 1e-12 * Math.max(1, Math.abs(a));
+  const tol = Math.abs(a) * (relErr(A) + relErr(B, true)) * 1.0001 + 1e-12 * Math.max(1, Math.abs(a));
   return { status: Math.abs(a - b) <= tol ? "ok" : "error" };
 }
 function opCount(n) {
@@ -455,7 +474,7 @@ export function compareSides(A, B) {
   for (const si of [true, false]) {
     const a = evaluate(A, si), b = evaluate(B, si);
     if (!isFinite(a) || !isFinite(b)) continue;
-    const tol = Math.abs(a) * (relErr(A) + relErr(B)) * 1.0001 + 1e-12 * Math.max(1, Math.abs(a));
+    const tol = Math.abs(a) * (relErr(A) + relErr(B, true)) * 1.0001 + 1e-12 * Math.max(1, Math.abs(a));
     const d = Math.abs(a - b);
     const rel = Math.abs(a) > 0 ? d / Math.abs(a) : d;
     const status = d <= tol ? "ok" : rel <= 0.01 || d <= 2 * tol ? "warn" : "error";
@@ -476,6 +495,8 @@ function align(a, b, out) {
     if (A.t === "num") { if (A.v !== B.v) out.push([a, b]); return out; }
     if (A.t === "sym" || A.t === "name") { if (symTex(A) !== symTex(B)) out.push([a, b]); return out; }
     if (A.t === "const") return out;
+    if (A.t === "sum" && A.terms.length === 1 && B.terms.length === 1 && freeSyms(A).length === 0 && unwrap(A.terms[0].e).t !== unwrap(B.terms[0].e).t) { out.push([a, b]); return out; }
+    if (A.t === "neg" && freeSyms(A).length === 0 && freeSyms(B).length === 0 && unwrap(A.e).t !== unwrap(B.e).t) { out.push([a, b]); return out; } // keep the sign in the note
     if (A.t === "qty" && unitTex(A.unit) !== unitTex(B.unit)) { out.push([a, b]); return out; }
     if (A.t === "fn" && (A.name !== B.name || A.inv !== B.inv)) { out.push([a, b]); return out; }
     if (A.t === "sum" && A.terms.map((x) => x.sign).join() !== B.terms.map((x) => x.sign).join()) { out.push([a, b]); return out; }
@@ -503,7 +524,14 @@ const tx = (n) => toTex(n);
  * Returns { lines:[{tag, tex, note:[[kind,text]...], check}], tex, issues:[{level,msg}] }
  */
 export function buildChain(raw) {
-  const tokens = tokenize(raw);
+  const segs = normText(raw).split(/\s*(?:⇒|⟹|→)\s*/).filter((x) => x.trim());
+  if (segs.length > 1) {
+    const subs = segs.map((x) => buildChain(x));
+    const lines = subs.flatMap((r) => r.lines);
+    return { tex: subs.map((r) => r.tex).join(" \\;\\Rightarrow\\; "), lines, issues: subs.flatMap((r) => r.issues), parts: subs.flatMap((r) => r.parts), rels: subs.flatMap((r) => r.rels), numeric: subs.flatMap((r) => r.numeric), equation: false };
+  }
+  let tokens = tokenize(raw);
+  if (tokens[0] && tokens[0].k === "op" && tokens[0].s === "=") tokens = tokens.slice(1); // continuation line "= 4.4 × 1.5 = 6.6"
   const bad = tokens.find((t) => t.k === "stop" || t.k === "bad");
   if (bad) throw new ParseError(`cannot read "${bad.s}"`);
   const { parts, rels } = parseChain(tokens);
@@ -515,18 +543,21 @@ export function buildChain(raw) {
   const lhsMode = !hasNum(parts[0]) && parts.length > 1;
   const lhs = lhsMode ? tx(parts[0]) : null;
   const startK = lhsMode ? 1 : 0;
+  // a chain only has an "answer" when it ends on a plain value (number, quantity, %, angle)
+  const isValue = (n) => { const N = unwrap(n); if (N.t === "neg") return isValue(N.e); if (["qty", "pct", "deg"].includes(N.t)) return isValue(N.e); return N.t === "num" || (N.t === "mul" && N.f.length === 2 && N.f[0].t === "num" && N.f[1].t === "pow" && N.f[1].b.t === "num" && N.f[1].b.v === 10) || (N.t === "pow" && N.b.t === "num" && N.b.v === 10); };
+  const ends = isValue(parts[parts.length - 1]);
 
   for (let k = startK; k < parts.length; k++) {
     const cur = parts[k];
     const last = k === parts.length - 1;
-    const body = last && numeric[k] && parts.length > 1 ? `\\boxed{${tx(cur)}}` : tx(cur);
+    const body = last && ends && parts.length > 1 ? `\\boxed{${tx(cur)}}` : tx(cur);
     const tex = lhsMode ? `${lhs} ${relTex(rels[k - 1])} ${body}` : k === startK ? body : `${relTex(rels[k - 1])} ${body}`;
     let tag, note = [], check = null;
     const prev = k > startK ? parts[k - 1] : null;
 
     if (!prev) {
       if (!numeric[k]) { tag = "Formula"; note = lhsMode ? [["t", "Start from the formula for "], ["m", lhs], ["t", "."]] : [["t", "Start from this expression."]]; }
-      else if (lhsMode) { tag = "Substitute"; note = [["t", "Put the known values into the formula for "], ["m", lhs], ["t", "."]]; }
+      else if (lhsMode) { tag = "Substitute"; note = [["t", "Substitute the known values."]]; }
       else { tag = "Calculation"; note = [["t", "Start from the values given."]]; }
     } else if (!numeric[k - 1] && !numeric[k]) {
       const pairs = align(prev, cur, []);
@@ -565,7 +596,7 @@ export function buildChain(raw) {
     } else {
       tag = "Step";
     }
-    if (last && numeric[k] && parts.length > 1 && k > startK) tag = tag === "Convert units" ? tag : "Answer";
+    if (last && ends && parts.length > 1 && k > startK) tag = tag === "Convert units" ? tag : "Answer";
     lines.push({ tag, tex, note, check });
   }
   const equation = !lhsMode && !numeric[0];
@@ -598,7 +629,7 @@ export function tryChain(raw) {
 export function chainsInProse(text) {
   const s = normText(text);
   // cut at sentence/clause punctuation (keeping decimal points), arrows and "so"/"then"-like words
-  const pieces = s.split(/(?:[,;:!?"“”]|\.(?!\d)|⇒|→|\s(?:so|then|thus|therefore|and|which|giving|gives|or)\s)/i);
+  const pieces = s.split(/(?:[,;:!?"“”]|\.(?!\d)|\s(?:so|then|thus|therefore|and|which|giving|gives|or)\s)/i);
   const found = [];
   for (const piece of pieces) {
     if ((piece.match(/[=≈]/g) || []).length < 2 || !/\d/.test(piece)) continue;
@@ -606,6 +637,10 @@ export function chainsInProse(text) {
     let hit = null;
     // drop leading prose words one at a time until the rest parses
     for (let start = 0; start < words.length && !hit; start++) {
+      // a chain cannot start in the middle of an expression or straight after a number/unit ("2 min 5 s = ...")
+      if (/^[×÷+/=)·]/.test(words[start])) continue; // never start on an operator
+      const before = words[start - 1];
+      if (before && (/[×÷+−\-/=(\[·]$/.test(before) || /^[\d.,]+$/.test(before) || UNITS[before.replace(/[.,;:)]+$/, "")] !== undefined)) continue;
       for (let end = words.length; end > start; end--) {
         const cand = words.slice(start, end).join(" ");
         if ((cand.match(/[=≈]/g) || []).length < 2) break;

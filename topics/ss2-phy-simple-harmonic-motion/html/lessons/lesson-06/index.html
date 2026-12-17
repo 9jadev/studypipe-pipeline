@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     .hero-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
@@ -414,10 +415,10 @@
         </div>
 
         <span class="eq-label">The equations</span>
-        <div class="eq" id="eq-energy">E = ½kA² = ½mω²A²</div>
-        <div class="eq" id="eq-pe">PE = ½kx² · KE = ½k(A² − x²)</div>
-        <div class="eq" id="eq-equal">KE = PE at x = ±A/√2</div>
-        <div class="eq" id="eq-pend">E = mgh = ½mv_max²</div>
+        <div class="eq" id="eq-energy" data-note="Total energy: E = ½kA², and since k = mω² it also equals ½mω²A². The energy depends on the square of the amplitude, so doubling A quadruples it.">E = ½kA² = ½mω²A²</div>
+        <div class="eq" id="eq-pe" data-note="Sharing the energy: at displacement x the spring stores PE = ½kx², and the rest of the total, KE = ½k(A² − x²), is kinetic.">PE = ½kx² · KE = ½k(A² − x²)</div>
+        <div class="eq" id="eq-equal" data-note="Equal energies: KE = PE means each is half of the total, so ½kx² = ¼kA² and x = A/√2, about 71 % of the way out, not halfway.">KE = PE at x = ±A/√2</div>
+        <div class="eq" id="eq-pend" data-note="Pendulum energy: at the end of the swing all the energy is mgh, and at the lowest point it is all kinetic, ½mv²max, so v_max = √(2gh).">E = mgh = ½mv_max²</div>
 
         <h3 id="def-compare">Free and damped oscillations</h3>
         <div class="tbl-wrap" id="props-table">
@@ -747,6 +748,8 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
 </body>
 </html>

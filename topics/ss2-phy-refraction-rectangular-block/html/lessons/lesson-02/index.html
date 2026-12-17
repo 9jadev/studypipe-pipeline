@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <style>
@@ -343,9 +344,9 @@
 
         <h3 id="def-terms">2 · Deriving Lateral Displacement d &amp; Far-Face Shift EF</h3>
         <p><strong>Lateral displacement (d)</strong> is the perpendicular distance between the original extended path of the incident ray and the emergent ray leaving a parallel-sided refracting slab of thickness <strong>t</strong>:</p>
-        <div class="eq" id="eq-omega">Internal path length: &nbsp; ON = t ÷ cos r &nbsp;&nbsp;·&nbsp;&nbsp; Lateral displacement: &nbsp; d = ON sin(i − r) = t sin(i − r) ÷ cos r</div>
+        <div class="eq" id="eq-omega" data-note="Lateral Displacement Formula: Multiply the glass block thickness t by sin(i − r) and divide by cos r to find the perpendicular sideways shift d of the emergent ray.">Internal path length: &nbsp; ON = t ÷ cos r &nbsp;&nbsp;·&nbsp;&nbsp; Lateral displacement: &nbsp; d = ON sin(i − r) = t sin(i − r) ÷ cos r</div>
         <div class="eq" id="eq-vel">Far-face shift along opposite face: &nbsp; EF = t tan r &nbsp;&nbsp;·&nbsp;&nbsp; sin r = EF ÷ √(t<sup>2</sup> + EF<sup>2</sup>)</div>
-        <div class="eq" id="eq-pend">Small-angle approximation: &nbsp; d ≈ t i (1 − 1/n) &nbsp;&nbsp;·&nbsp;&nbsp; Grazing limit (i → 90°): &nbsp; d<sub>max</sub> = t</div>
+        <div class="eq" id="eq-pend" data-note="Apparent Depth &amp; Upward Shift: Divide real depth R by refractive index n to get apparent depth A = R ÷ n; subtract A from R to get the apparent upward shift d_v = t(1 − 1/n).">Small-angle approximation: &nbsp; d ≈ t i (1 − 1/n) &nbsp;&nbsp;·&nbsp;&nbsp; Grazing limit (i → 90°): &nbsp; d<sub>max</sub> = t</div>
 
         <aside class="l-sec" id="movement-break" style="margin:24px 0;padding:18px;border-radius:var(--r-md);background:rgba(62,230,196,.08);border:1px solid rgba(62,230,196,.3)">
           <p style="margin:0"><strong>Active 5-Minute Movement Break (The Parallel Sidestep):</strong> Stand facing the front of the room ("incident ray at angle i"). Pivot 17° to your right and take two diagonal steps ("refracted ray inside the block"). Now pivot 17° back to your left so you face the exact original direction again ("emergent ray e = i") — notice you are facing the exact same direction as before, but shifted one tile sideways ("lateral displacement d")!</p>
@@ -600,7 +601,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

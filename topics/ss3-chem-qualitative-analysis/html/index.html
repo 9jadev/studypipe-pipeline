@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Qualitative Analysis · The Rusty Sachet · StudyPipe</title>
+  <meta name="description" content="SS3 Chemistry unit: qualitative analysis of cations, anions, gases and foods, built around a Nigerian water case and a honey case.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%23c8281e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lesson.css">
+  <link rel="stylesheet" href="assets/css/narrator.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/math.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="hub-page">
+  <div class="ambient" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="grid-mask"></div></div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text"><strong>StudyPipe</strong><small>SS3 Chemistry · Qualitative Analysis</small></span></a>
+      <nav class="nav-links" aria-label="Page sections"><a href="#mystery">Mystery</a><a href="#journey">Journey</a><a href="#explorer">Explorer</a><a href="#master">Mastery</a><a href="#method">Method</a></nav>
+      <div class="nav-pill"><span class="dot"></span>Offline ready</div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="tag">SS3 Chemistry</span><span class="sep">·</span><span>WAEC · NECO · JAMB</span><span class="sep">·</span><span>7 lessons</span></div>
+        <h1 class="hero-title" data-hook>Qualitative Analysis: <span class="accent-grad">The Rusty Sachet</span></h1>
+        <p class="hero-lede">A sachet stains reddish-brown. The water tastes of metal. A white "treatment powder" is supposed to fix it. Five samples, one bench, and one rule: never taste, never guess — make the ion show itself, then prove it.</p>
+        <div class="hero-actions"><button type="button" class="btn btn-primary" data-tour>Start guided tour (en-NG) ▷</button><a href="lessons/lesson-01/index.html" class="btn btn-ghost">Begin Lesson 1 →</a></div>
+        <dl class="hero-meta"><div><dt>7 lessons</dt><dd>~9 hours</dd></div><div><dt>5 practical benches</dt><dd>+ 1 organic bench</dd></div><div><dt>84 quiz questions</dt><dd>+ 7 × 30-mark papers</dd></div><div><dt>Paper 3</dt><dd>observation &amp; inference</dd></div></dl>
+      </div>
+      <div class="hero-stage">
+        <div class="stage-frame" id="lab">
+          <div class="stage-topbar"><div class="stage-dots"><span></span><span></span><span></span></div><div class="stage-title">LIVE 3D LAB · THE ANALYSIS BENCH</div><div class="stage-hint">Drag to turn · Tap a mode</div></div>
+          <div class="canvas-wrap">
+            <canvas id="lab-canvas" aria-label="Interactive 3D analysis bench with test tubes, dropper bottles, a burner, a nichrome wire, a filter funnel and a gas jar"></canvas>
+            <div class="lab-nogl" id="lab-fallback" hidden><p>Your browser cannot show the 3D bench. The readings below still work.</p></div>
+          </div>
+          <div class="hud">
+            <div class="lab-modes" role="tablist" aria-label="Lab mode">
+              <button type="button" class="btn-chip" role="tab" data-mode="preliminary" aria-selected="true">Preliminary</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="cations-basic" aria-selected="false">Cations</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="anions" aria-selected="false">Anions</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="gases" aria-selected="false">Gases</button>
+            </div>
+            <div class="hud-readouts" id="lab-readouts">
+              <div class="hud-cell"><span class="hud-k">Mode</span><span class="hud-v" id="hud-mode">Preliminary</span></div>
+              <div class="hud-cell"><span class="hud-k">Sample</span><span class="hud-v" id="hud-sample">A borehole</span></div>
+              <div class="hud-cell"><span class="hud-k">Test</span><span class="hud-v" id="hud-test">flame</span></div>
+              <div class="hud-cell"><span class="hud-k">Observation</span><span class="hud-v" id="hud-obs">no useful flame</span></div>
+            </div>
+            <div class="lab-ctrl lab-ctrl-common">
+              <div class="lab-row" role="group" aria-label="Choose sample"><button type="button" class="btn-chip" data-sample="a" aria-pressed="true">A</button><button type="button" class="btn-chip" data-sample="b" aria-pressed="false">B</button><button type="button" class="btn-chip" data-sample="c" aria-pressed="false">C</button><button type="button" class="btn-chip" data-sample="d" aria-pressed="false">D</button><button type="button" class="btn-chip" data-sample="e" aria-pressed="false">E</button></div>
+              <div class="lab-row" role="group" aria-label="Run the test"><button type="button" class="btn-chip lab-act" id="lab-run">Run the test</button><button type="button" class="btn-chip" id="lab-reset">Reset</button></div>
+            </div>
+            <p class="lab-info" id="lab-info" aria-live="polite">Choose a sample and a mode, then run the test. The bench records what you see; the inference is yours to make.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>qualitative analysis</span><span>cation</span><span>anion</span><span>precipitate</span><span>filtrate</span><span>residue</span><span>observation</span><span>inference</span><span>confirmatory test</span><span>amphoteric</span><span>effervescence</span><span>acidify</span></div></div>
+
+    <section id="mystery" class="section container">
+      <div class="section-head"><span class="sec-num">01 / The Phenomenon</span><h2 class="section-title" data-hook>Five samples, one sack, and a stain that keeps coming back.</h2><p class="section-sub">The case begins at a sachet-water factory beside a mechanic village. It ends with a report that tells a family what is safe to drink — and a honey seller what her jar really contains.</p></div>
+      <div class="mystery-card reveal">
+        <div class="mystery-narrative">
+          <span class="pill pill-amber">The Unit Mystery · Sabon Gari, Kaduna</span>
+          <p>Mallam Audu sells sachet water from a borehole beside a mechanic village. Since he moved the intake downstream of the drainage, the sachets stain reddish-brown, the water tastes metallic, and three children fell ill. His daughter <strong>Zainab</strong>, an SS3 student, carries five samples to Mr Eze's laboratory. Her classmate <strong>Chidi</strong> is sure that clear water is pure and that a white powder is just a white powder.</p>
+          <p>Mr Eze keeps saying: <em>"Do not taste, do not guess — make the ion show itself, then prove it."</em> A second case waits at Mama Ngozi's stall, where the "pure honey" is thin and syrupy.</p>
+          <p class="mystery-question">How can we name the invisible ions in a sample — and prove the identification — without ever tasting it?</p>
+          <ul class="clues"><li>A brown film inside the sachet</li><li>A rotten-egg smell in the drainage</li><li>An unlabelled white "treatment powder"</li><li>A clear rival sachet that passes every test</li></ul>
+          <p class="case-note">The masses, concentrations and flame colours are a teaching model, chosen to be realistic and easy to calculate; they are not measurements from a real factory.</p>
+        </div>
+        <aside class="case-card">
+          <div class="case-head"><span>CASE FILE #RUSTY-SACHET</span><span class="case-status">OPEN</span></div>
+          <dl class="case-grid">
+            <div><dt>Setting</dt><dd>Mallam Audu's factory and drainage at Sabon Gari, Kaduna; the school chemistry lab; Mama Ngozi's market stall</dd></div>
+            <div><dt>Evidence</dt><dd>A brown film · a rotten-egg smell · a white powder · a clear control · a brown ring</dd></div>
+            <div><dt>Suspect claim</dt><dd>"Clear means pure, and a white powder is just powder." (Chidi)</dd></div>
+            <div><dt>Your mission</dt><dd>Identify the cations, anions and gases in each sample, test the honey, analyse a full unknown, calculate purity, and write the verdict</dd></div>
+          </dl>
+          <div class="case-foot">Opened in <strong>Lesson 1</strong> · First cation clue in <strong>Lesson 2</strong> · Lead confirmed in <strong>Lesson 3</strong> · Closed in <strong>Lesson 7</strong></div>
+        </aside>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="stat-num">Paper 3</div><div class="stat-label"><strong>Marks at stake</strong><span>The qualitative analysis question is a practical paper staple</span></div></div>
+        <div class="stat"><div class="stat-num">3 boards</div><div class="stat-label"><strong>Exam boards</strong><span>WAEC · NECO · JAMB</span></div></div>
+        <div class="stat"><div class="stat-num">Evidence</div><div class="stat-label"><strong>Core skill</strong><span>Observation, inference and a confirmatory test — not guessing</span></div></div>
+      </div>
+    </section>
+
+    <section id="journey" class="section container">
+      <div class="section-head"><span class="sec-num">02 / Your Learning Journey</span><h2 class="section-title" data-hook>Seven lessons from a colour in a tube to a report on a bench.</h2><p class="section-sub">Each lesson takes about 80 minutes with a movement break, opens with a <em>Do Now</em> warm-up, and walks you through a 3D story, a virtual bench, a zoom, worked examples and a WAEC-style quiz.</p></div>
+      <div class="lessons">
+        <article class="lesson reveal is-live"><div class="lesson-num">01</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-01/index.html">The Case File Opens</a></h3><span class="lesson-time">80 min · Live</span></div><p>Appearance, solubility, flame and dry heat: what a sample tells you before any reagent.</p><div class="lesson-tags"><span>preliminary tests</span><span>flame</span><span>evidence</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">02</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-02/index.html">Two Alkalis, Two Fingerprints</a></h3><span class="lesson-time">80 min · Live</span></div><p>NaOH and NH₃ in drops and excess: make the cations show their colours.</p><div class="lesson-tags"><span>NaOH</span><span>NH₃</span><span>precipitates</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">03</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-03/index.html">The Amphoteric Three</a></h3><span class="lesson-time">80 min · Live</span></div><p>Zn²⁺, Al³⁺ and Pb²⁺: same white precipitate, different confirmatory tests.</p><div class="lesson-tags"><span>amphoteric</span><span>confirm</span><span>lead</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">04</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-04/index.html">Acid Radicals I</a></h3><span class="lesson-time">80 min · Live</span></div><p>Gases from acid: CO₂, SO₂ and H₂S, and the four observations every gas test needs.</p><div class="lesson-tags"><span>CO₂</span><span>SO₂</span><span>H₂S</span><span>gas tests</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">05</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-05/index.html">Acid Radicals II</a></h3><span class="lesson-time">80 min · Live</span></div><p>Precipitation, acidification and the brown ring: sulphate, halides and nitrate.</p><div class="lesson-tags"><span>SO₄²⁻</span><span>halides</span><span>NO₃⁻</span><span>gravimetry</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">06</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-06/index.html">The Organic Side</a></h3><span class="lesson-time">80 min · Live</span></div><p>Functional groups, food tests and Mama Ngozi's honey.</p><div class="lesson-tags"><span>carbonyl</span><span>sugars</span><span>starch</span><span>protein</span><span>Start lesson →</span></div></div></article>
+        <article class="lesson reveal is-live"><div class="lesson-num">07</div><div class="lesson-body"><div class="lesson-top"><h3><a href="lessons/lesson-07/index.html">The Full Unknown</a></h3><span class="lesson-time">80 min · Live</span></div><p>Mixture analysis, calculations and the case verdict.</p><div class="lesson-tags"><span>Paper 3</span><span>mixture</span><span>purity</span><span>report</span><span>Start lesson →</span></div></div></article>
+      </div>
+      <div class="thread-note reveal"><span class="thread-icon" aria-hidden="true">↻</span><p><strong>Built-in spaced retrieval:</strong> every <em>Do Now</em> pulls cards from earlier lessons, and every lesson hands Zainab one more line of evidence. By Lesson 7 you can analyse a complete unknown, defend every inference and write the report.</p></div>
+    </section>
+
+    <section id="explorer" class="section container">
+      <div class="section-head"><span class="sec-num">03 / Interactive Sneak Preview</span><h2 class="section-title" data-hook>Four graphics that preview the whole unit.</h2><p class="section-sub">Tap a tab, then slide along the graphic. You will meet each one again in a lesson, with your own readings.</p></div>
+      <div class="explorer reveal">
+        <div class="combo-tabs" role="tablist" aria-label="Qualitative analysis graphics" id="combo-tabs">
+          <button type="button" class="combo-tab is-active" role="tab" aria-selected="true" data-combo="flame">Flame &amp; dry heat</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="cations">Cation matrix</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="anions">Anion tree</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="gases">Gas cards</button>
+        </div>
+        <div class="combo-body">
+          <div class="combo-chart"><div class="combo-plot" id="combo-curve" role="img" aria-labelledby="combo-title"><canvas id="combo-canvas" aria-hidden="true"></canvas><span class="combo-marker-dot" id="combo-marker" aria-hidden="true"></span><div class="combo-nochart" id="combo-fallback" hidden><p>The graphic needs Paper.js; the readings below still update.</p></div></div><label class="combo-slide"><span id="combo-slide-label">Move the marker</span><input type="range" id="combo-slider" min="0" max="100" value="20"><output id="combo-read" for="combo-slider">20</output></label></div>
+          <aside class="combo-detail"><span class="pill" id="combo-kind">Sneak preview</span><h3 id="combo-title">Flame colours</h3><p id="combo-example">A clean nichrome wire in a non-luminous flame.</p><dl><div><dt>The idea</dt><dd id="combo-eq">Na golden-yellow · K lilac · Ca brick-red · Cu blue-green · Ba apple-green.</dd></div><div><dt>Watch for</dt><dd id="combo-ind">A dirty wire can carry sodium and turn every flame yellow.</dd></div><div><dt>Why it matters</dt><dd id="combo-why">A flame colour is a clue to the metal, never a confirmation on its own.</dd></div></dl><a class="btn btn-ink btn-sm" id="combo-jump" href="lessons/lesson-01/index.html">Open Lesson 1 →</a></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="master" class="section container">
+      <div class="section-head"><span class="sec-num">04 / What You Will Master</span><h2 class="section-title" data-hook>Six outcomes, six calculation archetypes, three myths.</h2></div>
+      <div class="outcomes">
+        <article class="outcome reveal"><span>01</span><h3>Read the evidence</h3><p>Separate an observation from an inference, and describe appearance, solubility, flame and dry heat.</p></article>
+        <article class="outcome reveal"><span>02</span><h3>Fingerprint the cations</h3><p>Use NaOH and NH₃ in drops and excess, explain amphoteric behaviour and confirm with a unique test.</p></article>
+        <article class="outcome reveal"><span>03</span><h3>Test the anions and gases</h3><p>Acidify before you believe a precipitate; identify CO₂, SO₂, H₂S and the other common gases.</p></article>
+        <article class="outcome reveal"><span>04</span><h3>Read the organic side</h3><p>Use functional-group and food tests, with a control, to judge a honey sample.</p></article>
+        <article class="outcome reveal"><span>05</span><h3>Calculate from the bench</h3><p>Gravimetric percentage, purity, water of crystallisation and Ksp/ionic product.</p></article>
+        <article class="outcome reveal"><span>06</span><h3>Write the report</h3><p>Complete a full unknown table in examiner language and turn it into a recommendation.</p></article>
+      </div>
+      <div id="archetypes" class="archetypes reveal">
+        <h3>Six calculation archetypes</h3>
+        <ol>
+          <li><code>n = 0.466 ÷ 233 = 0.00200 mol</code><span>moles from a weighed precipitate</span></li>
+          <li><code>m = 0.00200 × 96 = 0.192 g</code><span>mass of the target ion</span></li>
+          <li><code>(1.56 ÷ 2.00) × 100 = 78.0 %</code><span>percentage purity</span></li>
+          <li><code>x = 0.140 ÷ 0.0200 = 7.0</code><span>water of crystallisation</span></li>
+          <li><code>Q = 0.00500 × (0.00500)² = 1.25 × 10⁻⁷</code><span>compare Q with Ksp</span></li>
+          <li><code>(3.00 ÷ 5.00) × 100 = 60.0 %</code><span>mixture by difference</span></li>
+        </ol>
+      </div>
+      <div class="formula-strip reveal"><span><code>n = m/M</code></span><span><code>% ion = (mass of ion ÷ mass of sample) × 100</code></span><span><code>x = n(H₂O) ÷ n(anhydrous salt)</code></span><span><code>Q = [Pb²⁺][I⁻]²</code> against <code>Ksp</code></span><span><code>% purity = (mass found ÷ mass weighed) × 100</code></span></div>
+      <div id="myths" class="myths">
+        <button type="button" class="myth-card reveal" aria-expanded="false">
+          <div class="myth-inner">
+            <div class="myth-face myth-front"><span class="myth-badge">MYTH 01</span><strong>“A clear solution is a pure solution.”</strong><span class="myth-flip-hint">Tap to reveal the truth ↻</span></div>
+            <div class="myth-face myth-back"><span class="myth-badge myth-badge-true">TRUTH</span><p>Colourless only means the liquid does not absorb visible light strongly. Lead(II), nitrate and sulphate solutions can all be perfectly clear.</p></div>
+          </div>
+        </button>
+        <button type="button" class="myth-card reveal" aria-expanded="false">
+          <div class="myth-inner">
+            <div class="myth-face myth-front"><span class="myth-badge">MYTH 02</span><strong>“A white precipitate tells you the ion.”</strong><span class="myth-flip-hint">Tap to reveal the truth ↻</span></div>
+            <div class="myth-face myth-back"><span class="myth-badge myth-badge-true">TRUTH</span><p>Several ions give white precipitates. State the drops result, the excess result and the confirmatory test before you write “confirmed”.</p></div>
+          </div>
+        </button>
+        <button type="button" class="myth-card reveal" aria-expanded="false">
+          <div class="myth-inner">
+            <div class="myth-face myth-front"><span class="myth-badge">MYTH 03</span><strong>“The observation is the inference.”</strong><span class="myth-flip-hint">Tap to reveal the truth ↻</span></div>
+            <div class="myth-face myth-back"><span class="myth-badge myth-badge-true">TRUTH</span><p>The observation is what you see, smell or hear; the inference is the ion or gas it proves. Examiners award them separately.</p></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="method" class="section container">
+      <div class="section-head"><span class="sec-num">05 / How Every Lesson Works</span><h2 class="section-title" data-hook>The five-step inquiry loop.</h2></div>
+      <div class="method-grid">
+        <article class="method-step reveal"><span>1</span><h3>Wonder</h3><p>A 3D story and a Wonder Wall: predict before you test.</p></article>
+        <article class="method-step reveal"><span>2</span><h3>Investigate</h3><p>A sort game, then a virtual bench where you collect the evidence.</p></article>
+        <article class="method-step reveal"><span>3</span><h3>Make sense</h3><p>Definitions, equations, tables and a particle-level zoom.</p></article>
+        <article class="method-step reveal"><span>4</span><h3>Apply</h3><p>Worked examples, the Bridge mystery and a 12-question quiz.</p></article>
+        <article class="method-step reveal"><span>5</span><h3>Reflect</h3><p>Rate yourself, recall from blank, then take the 30-mark paper home.</p></article>
+      </div>
+      <div class="kit reveal" id="kit"><h3>Inside every lesson</h3><ul><li>4 Do Now retrieval cards with revisit links</li><li>6-beat 3D story and a Wonder Wall</li><li>10-item sort and a 3D analysis bench</li><li>4 worked examples with every line checked</li><li>The Bridge, a 12-question quiz and locked solutions</li><li>A 30-mark written paper and teacher notes</li></ul></div>
+      <div class="finale reveal"><p><strong>Ready?</strong> The case file opens with five samples on a bench.</p><a class="btn btn-primary" href="lessons/lesson-01/index.html">Begin Lesson 1 →</a></div>
+    </section>
+  </main>
+
+  <footer class="hub-foot container"><p>StudyPipe · SS3 Chemistry · Qualitative Analysis · offline, narrated, WAEC/NECO/JAMB-aligned.</p></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/paper-core.min.js"></script>
+  <script src="assets/js/three.min.js"></script>
+  <script src="assets/js/scene-kit.js"></script>
+  <script src="assets/js/analysis-bench.js"></script>
+  <script src="assets/js/welcome-explorer.js"></script>
+  <script src="assets/js/welcome.js"></script>
+  <script src="assets/js/welcome-lab.js"></script>
+  <script src="assets/js/welcome-narration.js"></script>
+  <script src="assets/js/narrator.js"></script>
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/js/study-math.js"></script>
+</body>
+</html>

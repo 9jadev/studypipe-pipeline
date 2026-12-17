@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 5 · The Alternate Segment Theorem &amp; Tangent–Chord Riders · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2 Circle Theorems): The Alternate Segment Theorem, formal diameter proof, acute vs obtuse sweeps, and WAEC tangent–chord riders.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='28' r='20' fill='none' stroke='%23f59e0b' stroke-width='4'/%3E%3Cline x1='8' y1='48' x2='56' y2='48' stroke='%233ee6c4' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* Lesson 05 scoped styles (theme tokens only; no reserved shared classes) */
+    .ct-switcher { display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; }
+    .ct-switcher a { font-family: var(--font-mono); font-size: 11px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); color: var(--fg-soft); text-decoration: none; line-height: 1.2; }
+    .ct-switcher a.is-now { background: var(--amber); color: var(--ink-950); border-color: var(--amber); font-weight: 700; }
+    @media (max-width: 520px) { .ct-switcher { display: none; } }
+
+    .hero-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 35%, rgba(var(--amber-rgb), .14), transparent 70%), var(--ink-900); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .hero-art svg { width: 100%; height: auto; max-width: 310px; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .timeline span { padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .24); }
+
+    /* compact 2D bench */
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(300px, 84vw, 390px); }
+    #bench-stage .stage-canvas canvas { touch-action: none; }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 4px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    #bench-stage .bench-readout b { font-size: 14px; display: block; line-height: 1.2; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+    #bench-preset { width: 100%; }
+    #bench-preset button { flex: 1; font-size: 12px; padding: 6px 6px; }
+    .ct-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    @media (min-width: 560px) { .ct-actions { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .ct-actions .vt-btn { width: 100%; padding: 8px 8px; font-size: 12px; min-height: 38px; justify-content: center; }
+    .ct-actions .ct-chip-tog { border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); border-radius: 10px; font-weight: 600; font-size: 12px; min-height: 38px; padding: 6px 8px; cursor: pointer; }
+    .ct-actions .ct-chip-tog[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .ct-hint-row { width: 100%; font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); line-height: 1.4; }
+
+    /* results table (compact phone rows) */
+    #results-table td .rc-sub { display: block; font-size: 10.5px; color: var(--paper-muted); margin-top: 1px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+    .sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr, #results-table tbody tr { display: grid; grid-template-columns: 1.3fr .9fr .9fr .9fr .9fr .9fr; gap: 4px; padding: 6px 8px; }
+      #results-table thead tr { background: rgba(var(--paper-ink-rgb), .04); }
+      #results-table tbody tr { border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 12px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* proof card & equations */
+    .ct-proof { background: var(--paper-card); border: 1px solid var(--paper-line); border-left: 4px solid var(--violet); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; }
+    .ct-proof h4 { margin: 0 0 8px; font-size: 15px; color: var(--paper-ink); }
+    .ct-proof p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; }
+    .ct-proof ol { margin: 6px 0 8px 18px; padding: 0; font-size: 14.5px; line-height: 1.55; }
+    .ct-proof li { margin-bottom: 5px; }
+    .ct-eq-stack { display: grid; gap: 8px; margin-top: 12px; }
+
+    /* angle explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 560px) { .pos-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 50px; padding: 6px 4px; font-weight: 700; font-size: 13px; line-height: 1.25; cursor: pointer; font-family: var(--font-mono); }
+    .pos-pin span { display: block; font-size: 10px; font-weight: 500; opacity: .82; font-family: var(--font-body); }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 14.5px; min-height: 88px; line-height: 1.55; }
+    .pos-info b { color: var(--crimson); }
+
+    /* zoom counters & bars */
+    #zoom-stage .stage-canvas { height: clamp(290px, 80vw, 370px); }
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    .ct-zcap { margin: 6px 12px 0; font-size: 12.5px; color: var(--fg-soft); line-height: 1.45; }
+    #zoom-submode { width: 100%; }
+    #zoom-submode button { flex: 1; font-size: 12px; }
+    .ct-zsteps { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; align-items: center; }
+    .ct-zsteps .ct-step-btn { flex: 1; min-width: 90px; min-height: 36px; padding: 5px 8px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .ct-zsteps .ct-step-btn[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+
+    /* bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq:first-child { margin-top: 0; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 15px; }
+    .ct-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-bq .opts button { min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 8px 0 0; font-size: 13px; color: var(--fg-soft); display: none; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); line-height: 1.55; }
+    .vt-verdict.on { display: block; }
+
+    /* precautions + footer pager */
+    .ct-two-col { display: grid; gap: 12px; margin-top: 14px; }
+    @media (min-width: 680px) { .ct-two-col { grid-template-columns: 1fr 1fr; } }
+    .ct-note-box { background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+    .ct-note-box h4 { margin: 0 0 6px; font-size: 14px; }
+    .ct-note-box ul { margin: 0 0 0 18px; padding: 0; }
+    .ct-note-box li { margin-bottom: 4px; }
+    .ct-pager { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--paper-line); }
+    .ct-pager .ct-prev { color: var(--paper-ink); border-color: rgba(var(--paper-ink-rgb), .24); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l05">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 5 of 7 · <b>Alternate Segment Theorem</b></span>
+      <nav class="ct-switcher" aria-label="Jump to lesson">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="index.html" class="is-now" aria-current="page">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 05 · Interactive 2D sweep lab + formal diameter proof · 80 minutes</span>
+        <h1 class="display reveal" data-hook>The Alternate Segment Theorem &amp; <em>Tangent–Chord Riders</em></h1>
+        <p class="question reveal">Why does the roof truss across the stage match the 64° safety-rail tangent angle while Bola's same-side corner reads 116°?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>State the <strong>Alternate Segment Theorem</strong> accurately and distinguish the <em>alternate (opposite)</em> segment from the <em>adjacent (same-side)</em> segment for both acute and obtuse tangent–chord angles.</span></li>
+          <li><b>02</b><span>Formally prove the Alternate Segment Theorem using a <strong>diameter</strong> from the point of contact, tangent ⊥ radius, semicircle = 90°, and angles in the same segment.</span></li>
+          <li><b>03</b><span>Apply the fast <strong>“finger-on-the-angle, cross-the-chord”</strong> visual check so 180° − θ same-segment errors never happen.</span></li>
+          <li><b>04</b><span>Chain the Alternate Segment Theorem with <strong>isosceles twin tangents</strong>, <strong>parallel chords</strong>, and central angles in WAEC riders.</span></li>
+          <li><b>05</b><span>Write rigorous bracketed reasons (<em>angle in alternate segment</em>) in every multi-step deduction.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span>
+          <span><b>5–14</b> Wonder</span>
+          <span><b>14–45</b> Investigate</span>
+          <span><b>45–50</b> Movement break</span>
+          <span><b>50–65</b> Make sense</span>
+          <span><b>65–75</b> Apply &amp; Bridge</span>
+          <span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="img">
+          <circle cx="160" cy="112" r="84" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+          <line x1="42" y1="196" x2="278" y2="196" stroke="var(--amber)" stroke-width="2.6"/>
+          <line x1="160" y1="196" x2="226" y2="60" stroke="var(--fg)" stroke-width="2.4"/>
+          <polyline points="160,196 106,48 226,60" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+          <polyline points="160,196 232,154 226,60" fill="none" stroke="var(--crimson)" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <path d="M 186 196 A 26 26 0 0 0 172 172" fill="none" stroke="var(--amber)" stroke-width="2.4"/>
+          <path d="M 114 70 A 24 24 0 0 0 130 50" fill="none" stroke="var(--teal)" stroke-width="2.4"/>
+          <text x="48" y="214" fill="var(--amber)" font-family="var(--font-mono)" font-size="12">T</text>
+          <text x="156" y="215" fill="var(--fg)" font-family="var(--font-mono)" font-size="12">M</text>
+          <text x="268" y="214" fill="var(--amber)" font-family="var(--font-mono)" font-size="12">U</text>
+          <text x="234" y="58" fill="var(--fg)" font-family="var(--font-mono)" font-size="12">P</text>
+          <text x="92" y="45" fill="var(--teal)" font-family="var(--font-mono)" font-size="12">R</text>
+          <text x="240" y="160" fill="var(--crimson)" font-family="var(--font-mono)" font-size="12">S</text>
+          <text x="192" y="185" fill="var(--amber)" font-family="var(--font-mono)" font-size="12.5">64°</text>
+          <text x="120" y="79" fill="var(--teal)" font-family="var(--font-mono)" font-size="12.5">64°</text>
+          <text x="200" y="148" fill="var(--crimson)" font-family="var(--font-mono)" font-size="11.5">116°</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Same or alternate?</a></li>
+        <li><a href="#practical">2D Sweep Lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Diameter proof</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The big idea</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up your toolkit</em></h2>
+        <p class="intro">Four quick retrieval cards from Lessons 2, 3, 4 and parallel lines. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>The 64° safety rail and <em>Bola's truss clash</em></h2>
+        <p class="intro">At the Oke-Ado Youth Centre stage in Ibadan, safety-rail tangent TMU meets steel tie-chord MP at 64°. Bola wants to mark bracket S on the near rim at 64° — but Kemi stops him before the steel is cut.</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story at Oke-Ado stage and Technical Drawing Studio: Uncle Musa, Bola, Kemi, and Engr. Olatunji debating the 64° tangent–chord angle and roof-truss corners R and S."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado Stage, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story couldn't start on this device. Read the full dialogue transcript below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa:</strong> points to safety-rail tangent TMU touching the stage at M and diagonal tie-chord MP sloping up-right. <em>“The safety-rail tangent meets tie-chord MP at ∠UMP = 64°. We need the steel roof truss corner angle inside the circle standing on MP — one bracket at R on the far upper rim, one at S on the near lower rim.”</em></p>
+            <p><strong>Scene 2 · Bola:</strong> taps bracket S right next to tangent ray MU. <em>“Easy! Bracket S sits right on the same side of chord MP as that 64° angle, so ∠MSP = 64° — and bracket R on the far side must be 116°!”</em></p>
+            <p><strong>Scene 3 · Kemi:</strong> quickly blocks Bola from marking the steel truss. <em>“Stop! You've got them completely backwards, Bola! Bracket S on the near side is 116°, and bracket R across the chord is 64°!”</em></p>
+            <p><strong>Scene 4 · Engr. Olatunji:</strong> <em>“Remember why WAEC examiners say candidates lose more marks on this theorem than any other: they pick the <strong>same</strong> side of the chord instead of crossing into the <strong>alternate</strong> segment.”</em></p>
+            <p><strong>Scene 5 · Kemi (Technical Drawing Studio):</strong> launches the 2D Paper.js sweep board. <em>“Watch the 64° angle sweep across chord MP onto R — and let's prove why using one diameter!”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">When tangent TMU makes 64° with chord MP on the right side, why does the equal 64° circumference angle sit on the <strong>opposite</strong> side of chord MP rather than the same side? Pin your thought.</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think the equal 64° angle sits across the chord because…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">Closer to the tangent ray should mean the same 64°, shouldn't it? — Bola</button>
+            <button type="button">In Lesson 3, angles on opposite sides of a chord added to 180°, so one must be 64° and the other 116°! — Kemi</button>
+            <button type="button">If we tilt chord MP down closer to MU, does ∠UMP shrink while ∠MSP opens wider towards 180°? — Tolu</button>
+            <button type="button">Drawing a diameter from M turns both angles into 90° minus the same corner! — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3A. SORT -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Same Side or <em>Alternate Segment?</em></h2>
+        <p class="intro">Tangent TMU touches the circle at M; acute ∠UMP = 64° lies on the right side of chord MP (minor segment), with R on the major arc (left) and S on the minor arc (right). Drag or tap each card into its bin.</p>
+        <div class="sort" id="alt-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Angles to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="equals-64" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="Equals 64 degrees bin">
+              <h4><i></i>Equals 64°</h4><small>Alternate segment / derived</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="equals-116" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Equals 116 degrees bin">
+              <h4><i></i>Equals 116°</h4><small>Supplement / same-side arc</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="not-fixed" style="--bc:var(--crimson)" tabindex="0" role="button" aria-label="Not fixed bin">
+              <h4><i></i>Not Fixed</h4><small>Depends on R's position</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B. 2D PAPER.JS PRACTICAL BENCH -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Geometry Lab · 25 min</span>
+        <h2>The Alternate-Segment <em>Sweep Board</em></h2>
+        <p class="intro">Drag P, R, or S along the rim, or use the presets. Trigger both sweeps to watch the tangent–chord wedge jump across chord MP into the opposite segment.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Spot the chord boundary</h4><p>Chord MP splits the circle into minor (U-side) and major (T-side) segments.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Run the Acute Sweep</h4><p>Watch amber 64° jump across chord MP onto opposite ∠MRP.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Test the Obtuse Sweep</h4><p>Compare same-side ∠MSP (116°) with obtuse ∠TMP (116°).</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Drag P and record 3 tilts</h4><p>Vary ∠UMP and slide R to confirm ∠MRP always matches.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js Alternate-Segment board showing circle, horizontal tangent TMU at M, draggable chord endpoint P, opposite-segment point R, and same-side point S."></canvas>
+            <div class="stage-label"><i></i>2D Sweep Lab · drag P, R or S</div>
+            <div class="stage-fallback"><p>The 2D board couldn't start on this device. Use the presets, table and worked examples below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="seg" role="group" aria-label="Chord angle presets" id="bench-preset">
+              <button type="button" data-preset="truss-64" aria-pressed="true">Oke-Ado 64°</button>
+              <button type="button" data-preset="steep-48" aria-pressed="false">Steep 48°</button>
+              <button type="button" data-preset="shallow-25" aria-pressed="false">Shallow 25°</button>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <div class="ct-actions">
+              <button class="vt-btn zobo" type="button" id="bench-sweep-acute">Sweep Acute</button>
+              <button class="vt-btn" type="button" id="bench-sweep-obtuse">Sweep Obtuse</button>
+              <button class="ct-chip-tog" type="button" id="bench-diam" aria-pressed="false">Diameter MD</button>
+              <button class="vt-btn" type="button" id="bench-record">Record</button>
+              <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            </div>
+            <span class="ct-hint-row" id="bench-hint">Diff |∠UMP−∠MRP| = 0° · Sum ∠MRP+∠MSP = 180° · Sweeps 0/2 · Recorded 0/3</span>
+          </div>
+        </div>
+
+        <h3>Record your chord settings</h3>
+        <p>Tap <strong>Record</strong> on three different chord tilts (presets or dragged) and verify that ∠UMP always matches opposite-segment ∠MRP.</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead>
+              <tr><th>Trial</th><th>∠UMP (°)</th><th>∠MRP (°)</th><th>∠MSP (°)</th><th>∠TMP (°)</th><th>Check</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="sheet-note" id="results-line">Settings recorded: 0</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results table &amp; extreme check <small>open after you record yours</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>Preset</th><th>∠UMP (°)</th><th>Opposite ∠MRP (°)</th><th>Same-side ∠MSP (°)</th><th>Obtuse ∠TMP (°)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Oke-Ado Truss</td><td>64°</td><td>64°</td><td>116°</td><td>116°</td></tr>
+                  <tr><td>Steep Chord</td><td>48°</td><td>48°</td><td>132°</td><td>132°</td></tr>
+                  <tr><td>Shallow Chord</td><td>25°</td><td>25°</td><td>155°</td><td>155°</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Extreme test (∠UMP → 0°):</strong> drag P very close to M along the right side — ∠MRP shrinks towards 0° while same-side ∠MSP opens wide towards 180°, giving instant visual proof that the <strong>same</strong> side cannot equal ∠UMP!</p>
+          </div>
+        </details>
+
+        <div class="ct-two-col">
+          <div class="ct-note-box">
+            <h4>Diagram Reading Precautions (WAEC)</h4>
+            <ul>
+              <li>The chord dividing the circle was traced from the contact point before choosing the circumference angle.</li>
+              <li>Both endpoints of that chord were checked to confirm the triangle corner sat on the <strong>opposite</strong> side of the chord from the tangent ray.</li>
+              <li>For obtuse tangent–chord angles, the target angle was confirmed to lie in the smaller opposite segment.</li>
+            </ul>
+          </div>
+          <div class="ct-note-box">
+            <h4>Common Errors &amp; Consequences</h4>
+            <ul>
+              <li>Equating ∠UMP to same-side ∠MSP gave 180° − θ (<strong>116° instead of 64°</strong>).</li>
+              <li>Applying the theorem when the line cuts twice as a secant (not a true tangent at the chord's vertex) broke the 90° radius link.</li>
+              <li>Stopping at ∠MRP without finishing the triangle sum in △MRP left multi-step questions incomplete.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Investigation analysis questions</h3>
+        <div class="aq" data-answer="l05-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>When P slides very close to M along the right side so ∠UMP = 15°, why is it obvious visually that ∠MSP on the right cannot equal 15°?</li>
+            <li>State the exact two-step “finger check” for identifying the angle in the alternate segment on any rotated diagram.</li>
+            <li>Why do ∠MRP and ∠MSP always add to 180°?</li>
+            <li>Suppose ∠UMP = 90° (chord MP passes through O). What are ∠MRP and ∠MSP, and which earlier theorem agrees?</li>
+            <li>Explain how adding an extra parallel chord PQ ∥ TMU creates an isosceles triangle inside the circle.</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your answers here…" aria-label="Investigation analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>As P approaches M, the minor arc flattens out and ∠MSP opens wide to 180° − 15° = 165° (nearly a straight line), whereas ∠MRP across the chord shrinks to 15°.</li>
+                <li>Step 1: put one finger inside the angle between the tangent ray and the chord. Step 2: cross straight over that chord into the opposite segment to land on the angle formed by lines from the chord's two endpoints.</li>
+                <li>All four vertices M, R, P, S lie on the circumference, so MRPS is a cyclic quadrilateral and opposite angles sum to 180°.</li>
+                <li>Both ∠MRP = 90° and ∠MSP = 90°; this agrees with <em>angle in a semicircle = 90°</em> (Lesson 2), because MP is a diameter.</li>
+                <li>By alternate interior angles, chord MP makes an equal Z-angle with parallel chord PQ, and by the Alternate Segment Theorem that same angle equals the opposite-segment angle at Q — giving two equal base angles and an isosceles triangle.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. MAKE SENSE (VIDEO EMBED TARGET) -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)">Phase 3 · Make sense</span>
+        <h2>Theorem 3 &amp; the <em>Formal Diameter Proof</em></h2>
+        <p class="intro">Now lock down the exact WAEC theorem statement, its four-part diameter proof, and the three angle relationships you will use in every tangent–chord rider.</p>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>The Alternate Segment Theorem</b><span class="lv-time">12 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: The Alternate Segment Theorem" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <div class="callout big reveal" id="movement-break">
+          <p><strong>Active movement break (45 min mark, 5 minutes — “Cross the Chord!”):</strong> imagine a rope stretched diagonally across the room as chord MP and the front wall as tangent TMU. Hold your arms at 64° in the tangent corner: if you stand on the <em>same</em> side of the rope, crouch low (116° trap); if you step <em>across</em> the rope into the opposite segment, stand tall and mirror the exact 64° angle!</p>
+        </div>
+
+        <div class="callout big reveal" id="thm-alt" data-hook>
+          <p><strong>Theorem 3 — Alternate Segment Theorem:</strong> The angle between a tangent and a chord drawn from the point of contact equals the angle subtended by that chord in the alternate (opposite) segment. <strong>WAEC bracketed reason:</strong> <em>(angle in alternate segment)</em>.</p>
+        </div>
+
+        <div class="ct-proof" id="proof-alt">
+          <h4>Formal WAEC 4-Part Proof (Diameter Construction)</h4>
+          <p><strong>Given:</strong> Circle with tangent TMU touching at M, chord MP, and point R in the opposite (alternate) segment to acute ∠UMP.<br>
+          <strong>To Prove:</strong> ∠UMP = ∠MRP.<br>
+          <strong>Construction:</strong> Draw diameter MD through centre O, and join D to P.</p>
+          <ol>
+            <li><strong>Tangent ⊥ diameter:</strong> ∠UMD = 90° (<em>tangent ⊥ radius at point of contact</em>), so ∠UMP = 90° − ∠DMP.</li>
+            <li><strong>Angle in a semicircle:</strong> Since MD is a diameter, ∠MPD = 90° (<em>angle in a semicircle</em>).</li>
+            <li><strong>Triangle angle sum:</strong> In right-angled △MPD, ∠MDP = 90° − ∠DMP (<em>angle sum of triangle = 180°</em>).</li>
+            <li><strong>Equate complements:</strong> Hence ∠UMP = ∠MDP.</li>
+            <li><strong>Same segment slide:</strong> Since D and R lie on the same side of chord MP, ∠MRP = ∠MDP (<em>angles in the same segment</em>). Therefore <strong>∠UMP = ∠MRP</strong>. <em>Proved.</em></li>
+          </ol>
+          <p><small><em>Obtuse case:</em> On straight line TMU, ∠TMP = 180° − ∠UMP = 180° − ∠MRP = ∠MSP (<em>opposite angles of cyclic quadrilateral MRPS</em>).</small></p>
+        </div>
+
+        <div class="ct-eq-stack" id="eq-alt">
+          <div class="eq light" data-note="R sits on the opposite (alternate) side of chord MP from tangent ray MU.">∠UMP = ∠MRP</div>
+          <div class="eq light" data-note="Obtuse tangent angle on the T-side equals the angle in its opposite (minor) segment at S.">∠TMP = ∠MSP</div>
+          <div class="eq light" data-note="Same-side and opposite-side angles on chord MP are supplementary because MRPS is cyclic.">∠MRP + ∠MSP = 180°</div>
+        </div>
+
+        <h3>Acute vs Obtuse vs Parallel-Chord Riders</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead>
+              <tr><th>Configuration</th><th>Tangent angle</th><th>Opposite segment</th><th>Proof path</th><th>Classic WAEC pairing</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Acute sweep</strong></td><td>∠UMP (&lt; 90°)</td><td>Major arc (R, T-side)</td><td>Diameter MD + semicircle + same segment</td><td>Triangle sum in △MRP</td></tr>
+              <tr><td><strong>Obtuse sweep</strong></td><td>∠TMP (&gt; 90°)</td><td>Minor arc (S, U-side)</td><td>180° − ∠UMP = 180° − ∠MRP = ∠MSP</td><td>Cyclic quad MRPS supplement</td></tr>
+              <tr><td><strong>Parallel chord</strong></td><td>∠PBA (from twin tangents)</td><td>Major arc (C)</td><td>Z-angle ∠BAC = ∠PBA = ∠ACB</td><td>Proving △ABC isosceles</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="pos-h">Interactive angle explorer</h3>
+        <p>Tap a chord angle θ to inspect complementary angle <strong>∠DMP = 90° − θ</strong> inside semicircle triangle △MPD, opposite-segment <strong>∠MRP</strong>, and same-side <strong>∠MSP</strong>.</p>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-track"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite">Tap a chord angle to inspect the semicircle proof triangle.</div>
+        </div>
+      </section>
+
+      <!-- 5. 2D PROOF ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof Zoom</span>
+        <h2>Step inside the proof: <em>Diameter MD &amp; Parallel Chord</em></h2>
+        <p class="intro">Walk frame-by-frame through the 3-step diameter proof, then switch to <strong>Twin Tangents + Parallel Chord</strong> to see how Z-angles and the Alternate Segment Theorem prove △ABC is isosceles.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="Interactive 2D Paper.js proof stage showing the 3-frame diameter MD proof of the Alternate Segment Theorem and the Twin Tangents plus Parallel Chord isosceles rider."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · stepped construction</div>
+            <div class="stage-fallback"><p>The 2D proof zoom couldn't start on this device. Follow the 4-part proof above.</p></div>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <p class="ct-zcap" id="zoom-caption" aria-live="polite"></p>
+          <div class="stage-bar">
+            <div class="seg" role="group" aria-label="Proof view mode" id="zoom-submode">
+              <button type="button" data-sub="diameter" aria-pressed="true">Diameter MD Proof</button>
+              <button type="button" data-sub="parallel" aria-pressed="false">Twin Tangents + Parallel Chord</button>
+            </div>
+          </div>
+          <div class="stage-bar" id="zoom-steps">
+            <div class="ct-zsteps">
+              <button class="ct-step-btn" type="button" data-step="1" aria-pressed="true">1 · Diameter MD</button>
+              <button class="ct-step-btn" type="button" data-step="2" aria-pressed="false">2 · Semicircle 90°</button>
+              <button class="ct-step-btn" type="button" data-step="3" aria-pressed="false">3 · Same segment</button>
+              <button class="vt-btn zobo" type="button" id="zoom-next">Next step</button>
+              <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each WAEC rider on paper first with bracketed reasons, then check your working line by line.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Roof-truss tangent &amp; triangle sum</h4></div>
+          <div class="example-body">
+            <p class="q">Tangent TMU touches circle MPR at M. Chord MP forms ∠UMP = 64° on the minor-arc side, and R sits in the opposite segment with ∠MPR = 48°. Calculate ∠MRP, ∠RMP, and ∠TMP.</p>
+            <ol class="steps-sol">
+              <li>By <em>angle in alternate segment</em>, ∠MRP = ∠UMP: <code>r = 64°</code>.</li>
+              <li>In △MRP, find ∠RMP (<em>angle sum of triangle</em>): <code>m = 180° − (64° + 48°) = 180° − 112° = 68°</code>.</li>
+              <li>On straight line TMU (<em>angles on a straight line</em>): <code>t = 180° − 64° = 116°</code>.</li>
+            </ol>
+            <div class="answer-line">∠MRP = 64° · ∠RMP = 68° · ∠TMP = 116°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Diameter + tangent–chord</h4></div>
+          <div class="example-body">
+            <p class="q">AB is a diameter of circle ABC, and TAU is a tangent at A, with C on the U-side of diameter AB. Given ∠CAB = 34°, calculate ∠UAC and ∠ABC.</p>
+            <ol class="steps-sol">
+              <li>Since AB is a diameter through contact point A (<em>tangent ⊥ radius</em>), find ∠UAC: <code>u = 90° − 34° = 56°</code>.</li>
+              <li>Point B sits in the alternate segment to ∠UAC across chord AC (<em>angle in alternate segment</em>): <code>b = 56°</code> (checks via semicircle ∠ACB = 90°: <code>180° − (90° + 34°) = 180° − 124° = 56°</code>).</li>
+            </ol>
+            <div class="answer-line">∠UAC = 56° · ∠ABC = 56°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Twin tangents + parallel chord proof rider</h4></div>
+          <div class="example-body">
+            <p class="q">Tangents PA and PB from external point P touch a circle at A and B. Chord AC is drawn parallel to PB (with C on the major arc AB). Given ∠APB = 56°, calculate ∠BAC and prove that △ABC is isosceles.</p>
+            <ol class="steps-sol">
+              <li>Since PA = PB (<em>tangents from an external point are equal</em>), △PAB is isosceles, so ∠PBA = ∠PAB: <code>p = (180° − 56°) ÷ 2 = 124° ÷ 2 = 62°</code>.</li>
+              <li>Since AC ∥ PB, ∠BAC = ∠PBA = 62° (<em>alternate interior angles</em>, transversal AB).</li>
+              <li>Since C lies in the opposite segment to tangent angle ∠PBA across chord AB (<em>angle in alternate segment</em>), ∠ACB = ∠PBA = 62°.</li>
+              <li>Find the third angle ∠ABC in △ABC (<em>angle sum of triangle</em>): <code>b = 180° − (62° + 62°) = 180° − 124° = 56°</code>.</li>
+              <li>Because ∠BAC = ∠ACB = 62°, sides BC = BA, so <strong>△ABC is isosceles</strong>. <em>Proved.</em></li>
+            </ol>
+            <div class="answer-line">∠BAC = 62° · ∠ACB = 62° (△ABC is isosceles)</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Centre + isosceles radii + alternate segment</h4></div>
+          <div class="example-body">
+            <p class="q">Circle PQR has centre O and tangent SRT touching at R, with T on the minor-arc side of chord PR and Q on the major arc PR. Given ∠OPR = 23°, calculate ∠TRP and ∠PQR.</p>
+            <ol class="steps-sol">
+              <li>Mark equal radii OP = OR, so △OPR is isosceles and ∠ORP = 23° (<em>base angles of isosceles triangle</em>).</li>
+              <li>Since ∠ORT = 90° (<em>tangent ⊥ radius</em>), find ∠TRP: <code>t = 90° − 23° = 67°</code>.</li>
+              <li>By <em>angle in alternate segment</em> (Q lies on the opposite side of PR from T): <code>q = 67°</code> (checks via central angle: <code>o = 180° − (23° + 23°) = 134°</code>, then <code>134° ÷ 2 = 67°</code>).</li>
+            </ol>
+            <div class="answer-line">∠TRP = 67° · ∠PQR = 67°</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Solving the mystery</span>
+        <h2>Back to Oke-Ado: <em>stop Bola's 116° truss mistake</em></h2>
+        <p class="intro">Safety-rail tangent TMU meets tie-chord MP at ∠UMP = 64°. Answer the three steps below to lock in the correct roof-truss cutting angles before fabrication.</p>
+        <div class="bridge-card" id="bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 5:</strong> Put your finger on the tangent–chord angle, cross the chord into the opposite segment, and land on the equal circumference angle — never stay on the same side.</p>
+        </div>
+      </section>
+
+      <!-- 8. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Exam quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">Twelve Lesson 5 exam questions plus two spaced-retrieval cards from earlier lessons. Pick an option for instant feedback and full working.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 9. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 5.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can identify the alternate segment accurately for both acute and obtuse tangent–chord angles.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can state and write the WAEC reason (<em>angle in alternate segment</em>) in calculation riders.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can prove the Alternate Segment Theorem cleanly using a diameter from the point of contact.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I do not confuse same-segment (180° − θ) with alternate-segment (θ).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can combine twin tangents, parallel chords, and alternate-segment steps to prove a triangle is isosceles.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="l05-exit">
+          <div class="aq-top"><h4>PQ is a tangent at A to circle ABC. If ∠QAB = 58° (with C in the alternate segment to ∠QAB) and ∠ABC = 69°, calculate ∠ACB and ∠BAC.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Write your working with bracketed reasons…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>By <em>angle in alternate segment</em>: <code>c = 58°</code> (giving ∠ACB) <b>(1)</b>.<br>
+              In △ABC (<em>angle sum of triangle</em>): <code>a = 180° − (58° + 69°) = 180° − 127° = 53°</code> (giving ∠BAC) <b>(1)</b>.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div class="callout tip reveal" id="recall-box">
+          <p>Close your notes and write down everything you remember from Lesson 5: alternate segment statement · finger-across-chord rule · diameter proof (90° − θ twice + same segment) · obtuse vs acute sweep · parallel chord + twin tangent rider.</p>
+        </div>
+      </section>
+
+      <!-- 10. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>Alternate Segment &amp; Tangent–Chord Riders</em></h2>
+        <p class="intro">Complete Part A (practical home sweep check) and all eight Part B exam questions (30 marks total). Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home investigation (Paper-wedge sweep across the chord)</h3>
+        <div class="aq" data-answer="l05-a1">
+          <div class="aq-top"><h4>Draw a 7.0 cm-radius circle with horizontal tangent TMU at bottom point M and chord MP sloping up-right at ∠UMP = 55°. Mark R on the major arc (left) and S on the minor arc (right). Cut a 55° paper wedge fitting ∠UMP, slide it across chord MP onto ∠MRP and ∠MSP, then repeat for 35° and 72°. Record your table and explain what it proves.</h4><span class="marks">Practical task</span></div>
+          <textarea class="l-textarea" placeholder="Record your measurements, observations, and any practical error…" aria-label="Part A home investigation answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample answer &amp; table <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Tilt</th><th>∠UMP (°)</th><th>Fits ∠MRP?</th><th>∠MRP (°)</th><th>∠MSP (°)</th><th>∠TMP (°)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Shallow</td><td>35°</td><td>Yes</td><td>35°</td><td>145°</td><td>145°</td></tr>
+                    <tr><td>Medium</td><td>55°</td><td>Yes</td><td>55°</td><td>125°</td><td>125°</td></tr>
+                    <tr><td>Steep</td><td>72°</td><td>Yes</td><td>72°</td><td>108°</td><td>108°</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>The cut-out 55° wedge fits ∠MRP cleanly regardless of where R sits on the opposite arc, while same-side ∠MSP is always supplementary (180° − ∠UMP) and matches obtuse ∠TMP instead. This directly catches Bola's 116° vs 64° mistake on the Oke-Ado roof truss. A practical error such as drawing TMU slightly slanted instead of grazing horizontally at M shifts ∠UMP relative to ∠MRP by ~2°.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l05-b1">
+          <div class="aq-top"><h4>b1. (a) State the Alternate Segment Theorem and give its standard WAEC bracketed reason. (b) Describe the two-step “finger-on-the-angle, cross-the-chord” method for spotting the equal circumference angle on any rotated diagram. (c) For chord MP dividing a circle into two segments containing rim points R and S on opposite sides, explain why ∠MRP + ∠MSP = 180°.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) The angle between a tangent and a chord drawn through the point of contact equals the angle subtended by that chord in the alternate (opposite) segment (<em>angle in alternate segment</em>). <b>(1)</b><br>
+            (b) Place one finger inside the angle formed by the tangent and the chord; then step straight across that chord to the circumference angle formed by lines from its two endpoints. <b>(1)</b><br>
+            (c) Points M, R, P, and S all lie on the circumference, so MRPS is a cyclic quadrilateral and opposite angles ∠MRP and ∠MSP sum to 180° (<em>opposite angles of a cyclic quadrilateral</em>). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b2">
+          <div class="aq-top"><h4>b2. Tangent TMU touches circle MRPS at M. Chord MP forms acute ∠UMP = 64°, with R on the major arc (T-side) and S on the minor arc (U-side). Calculate, with reasons: (a) ∠TMP; (b) ∠MRP; (c) ∠MSP.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) On straight line TMU (<em>angles on a straight line</em>): <code>t = 180° − 64° = 116°</code> (giving ∠TMP). <b>(1)</b><br>
+            (b) Across chord MP, R lies in the alternate segment to ∠UMP, so ∠MRP = 64° (<em>angle in alternate segment</em>). <b>(1)</b><br>
+            (c) Since MRPS is cyclic (<em>opposite angles of a cyclic quadrilateral</em>): <code>s = 180° − 64° = 116°</code> (also equals obtuse ∠TMP by <em>angle in alternate segment</em>). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b3">
+          <div class="aq-top"><h4>b3. Prove that the angle between a tangent TMU at M and chord MP equals the angle ∠MRP subtended by MP in the alternate segment (take acute ∠UMP).</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="Given / To Prove / Construction / Proof…" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Given:</strong> Circle with tangent TMU at M, chord MP, and point R in the alternate segment to ∠UMP. <strong>To Prove:</strong> ∠UMP = ∠MRP. <strong>Construction:</strong> Draw diameter MD through centre O, and join D to P. <b>(1)</b><br>
+            <strong>Proof:</strong> ∠UMD = 90° (<em>tangent ⊥ radius at point of contact</em>), so ∠UMP = 90° − ∠DMP. <b>(1)</b><br>
+            Since MD is a diameter, ∠MPD = 90° (<em>angle in a semicircle</em>). <b>(1)</b><br>
+            In △MPD (<em>angle sum of triangle</em>), ∠MDP = 90° − ∠DMP, hence ∠UMP = ∠MDP. <b>(1)</b><br>
+            Since D and R lie on the same side of chord MP, ∠MRP = ∠MDP (<em>angles in the same segment</em>), so ∠UMP = ∠MRP. <em>Proved.</em> <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b4">
+          <div class="aq-top"><h4>b4. Tangents PA and PB from external point P touch a circle at A and B. Chord AC is drawn parallel to tangent PB, with C on the major arc AB. Given ∠APB = 52°: (a) find ∠PBA with a reason; (b) prove that △ABC is isosceles, stating reasons for every angle; (c) calculate ∠ABC.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since PA = PB (<em>tangents from an external point are equal</em>), △PAB is isosceles: <code>a = (180° − 52°) ÷ 2 = 128° ÷ 2 = 64°</code> (giving ∠PBA). <b>(1)</b><br>
+            (b) Since AC ∥ PB, ∠BAC = ∠PBA = 64° (<em>alternate interior angles</em>, transversal AB). <b>(1)</b> Also, C sits in the alternate segment to ∠PBA across chord AB, so ∠ACB = ∠PBA = 64° (<em>angle in alternate segment</em>); hence ∠BAC = ∠ACB, making BA = BC and △ABC isosceles. <em>Proved.</em> <b>(1)</b><br>
+            (c) In △ABC (<em>angle sum of triangle</em>): <code>b = 180° − (64° + 64°) = 180° − 128° = 52°</code>. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b5">
+          <div class="aq-top"><h4>b5. O is the centre of circle PQR, and tangent SRT touches the circle at R (with T on the minor-arc side of chord PR and Q on the major arc PR). Given ∠OPR = 26° and ∠QRP = 44°, calculate with reasons: (a) ∠ORP and ∠TRP; (b) ∠PQR; (c) ∠QPR and ∠ORQ.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Equal radii OP = OR make △OPR isosceles, so ∠ORP = 26° (<em>base angles of isosceles triangle</em>). <b>(1)</b> Since ∠ORT = 90° (<em>tangent ⊥ radius</em>): <code>t = 90° − 26° = 64°</code> (giving ∠TRP). <b>(1)</b><br>
+            (b) Across chord PR, Q lies in the alternate segment to ∠TRP, so ∠PQR = 64° (<em>angle in alternate segment</em>). <b>(1)</b><br>
+            (c) In △PQR (<em>angle sum of triangle</em>): <code>p = 180° − (64° + 44°) = 180° − 108° = 72°</code> (giving ∠QPR). <b>(1)</b> Subtract ∠ORP from ∠QRP to find ∠ORQ: <code>k = 44° − 26° = 18°</code>. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b6">
+          <div class="aq-top"><h4>b6. Complete the sweep verification table for tangent TMU at M, with R in the alternate segment to ∠UMP and S on the same side as ray MU. State what special chord MP is in Row 4.</h4><span class="marks">4 marks</span></div>
+          <div class="tbl-wrap" style="margin-bottom:8px;">
+            <table class="tbl">
+              <thead><tr><th>Chord</th><th>∠UMP (°)</th><th>∠MRP (°)</th><th>∠MSP (°)</th><th>∠TMP (°)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>42</td><td>?</td><td>?</td><td>?</td></tr>
+                <tr><td>2</td><td>?</td><td>73</td><td>?</td><td>?</td></tr>
+                <tr><td>3</td><td>?</td><td>?</td><td>131</td><td>?</td></tr>
+                <tr><td>4</td><td>90</td><td>?</td><td>90</td><td>90</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <textarea class="l-textarea" placeholder="Row 1: … Row 2: … Row 3: … Row 4: …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Row 1: ∠MRP = 42°, ∠MSP = 138°, ∠TMP = 138°. <b>(1)</b><br>
+            Row 2: ∠UMP = 73°, ∠MSP = 107°, ∠TMP = 107°. <b>(1)</b><br>
+            Row 3: ∠MRP = 49°, ∠UMP = 49°, ∠TMP = 131°. <b>(1)</b><br>
+            Row 4: ∠MRP = 90°; chord MP passes through centre O and is a <strong>diameter</strong> of the circle. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b7">
+          <div class="aq-top"><h4>b7. (a) State two precautions taken when applying the Alternate Segment Theorem to complex diagrams. (b) Explain why the theorem fails if line TMU cuts through the circle at M and another rim point V (making TMU a secant rather than a tangent).</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two, in past tense: the chord dividing the circle was traced from the point of contact before locating the circumference angle <b>(1)</b>; the target vertex was confirmed to lie on the opposite side of that chord from the given tangent ray <b>(1)</b>.<br>
+            (b) A secant does not meet the radius OM at 90°, so the diameter-proof step ∠UMD = 90° fails and ∠UMP no longer equals ∠MRP. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l05-b8">
+          <div class="aq-top"><h4>b8. On the Oke-Ado circular stage blueprint, safety-rail tangent TMU touches at M and meets steel tie-chord MP at ∠UMP = 64°. Truss corner R sits on the opposite major arc with ∠MPR = 51°, while corner S sits on the minor arc on the U-side. (a) Calculate truss angles ∠MRP and ∠RMP, giving reasons. (b) Calculate ∠MSP and explain why Bola wrongly assigned 116° to R.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Across chord MP, R lies in the opposite segment to ∠UMP, so ∠MRP = 64° (<em>angle in alternate segment</em>). <b>(1)</b> In △MRP (<em>angle sum of triangle</em>): <code>m = 180° − (64° + 51°) = 180° − 115° = 65°</code> (giving ∠RMP). <b>(1)</b><br>
+            (b) Since MRPS is cyclic, ∠MSP is <code>s = 180° − 64° = 116°</code> (<em>opposite angles of a cyclic quadrilateral</em>); Bola wrongly equated ∠UMP to the angle on the <em>same</em> side of chord MP (giving 64° to S and 116° to R) instead of crossing into the alternate segment. <b>(1)</b></p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- 11. TEACHER NOTES -->
+      <section class="l-sec" id="teacher-notes">
+        <details class="reveal-box">
+          <summary>Teacher notes &amp; classroom facilitation <small>80 min plan · L1, L2, L4, L5, L6</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + Alternate-Segment Sweep Bench) · <strong>45–50 Active Movement Break</strong> (“Cross the Chord!”: stretch a rope diagonally as chord MP with a metre-stick along the front wall as tangent TMU; students on the same side crouch low while students across the rope mirror the exact arm angle) · 50–65 Make Sense · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support learners with two-colour highlighters shading the two segments separated by chord MP; stretch strong learners by asking them to prove the converse of the Alternate Segment Theorem.</p>
+            <p><strong>Transversal Competences:</strong> <strong>L1</strong> (catching directional misconceptions), <strong>L2</strong> (precise justification prose), <strong>L4</strong> (multi-step proof translation), <strong>L5</strong> (collaborative blueprint verification), <strong>L6</strong> (preventing costly truss fabrication error).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost ct-prev" href="../lesson-04/index.html">← Lesson 4 · Tangents to a Circle</a>
+          <a class="btn btn-tour" href="../lesson-06/index.html">Next: Lesson 6 · Intersecting Chords &amp; Secants →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+</body>
+</html>

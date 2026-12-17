@@ -311,11 +311,11 @@
     var LUMP = [1.0, 0.82, 1.12, 0.9, 1.05, 0.78, 1.0, 0.95];
     function drawWheelBase() {
       var g = geo, c = g.c, R = g.R;
-      // sun cue + rays
-      var sun = P(22, 22);
+      // sun cue + rays (clear of top-left .canvas-tag badge)
+      var sun = P(22, 46);
       new ps.Path.Circle({ center: sun, radius: 7, fillColor: col("sun", 0.55) });
       for (var i = 0; i < 8; i++) { var an = i * PI / 4; line(sun.add(P(Math.cos(an), Math.sin(an)).multiply(10)), sun.add(P(Math.cos(an), Math.sin(an)).multiply(14)), "sun", 1.4, null, 0.55); }
-      txt(P(40, 26), "sun overhead", "muted", 10);
+      txt(P(40, 50), "sun overhead", "muted", 10);
       // ground, O and ±A ticks
       line(P(12, g.groundY), P(W - 12, g.groundY), "lineStrong", 2);
       for (var h = 16; h < W - 12; h += 12) line(P(h, g.groundY + 1), P(h - 6, g.groundY + 7), "line", 1);
@@ -380,8 +380,8 @@
       var vl = clamp(s.v * kv, -lim, lim), al = clamp(s.a * ka, -lim, lim);
       reg(liveParts, "v-arrow", new ps.Group([arrow(P(Sx, sy - 13), P(Sx + vl, sy - 13), "v", 3), txt(P(Sx + vl + (vl >= 0 ? 6 : -6), sy - 9), "v", "v", 12, vl >= 0 ? "left" : "right", "bold")]));
       reg(liveParts, "a-arrow", new ps.Group([arrow(P(Sx, sy + 11), P(Sx + al, sy + 11), "a", 3), txt(P(Sx + al + (al >= 0 ? 6 : -6), sy + 15), "a", "a", 12, al >= 0 ? "left" : "right", "bold")]));
-      if (S.labels) txt(P(10, 46), "ωt = " + Math.round(dd) + "°", "lime", 11, "left", "bold");
-      if (S.labels) txt(P(10, 60), "x = " + sf(s.x, 3) + " m", "x", 11, "left", "bold");
+      if (S.labels) txt(P(10, 68), "ωt = " + Math.round(dd) + "°", "lime", 11, "left", "bold");
+      if (S.labels) txt(P(10, 82), "x = " + sf(s.x, 3) + " m", "x", 11, "left", "bold");
       if (g.tg) drawTracesLive(g.tg, tt);
     }
 
@@ -397,7 +397,7 @@
       line(P(c.x, c.y - g.Rmax - 4), P(c.x, c.y + g.Rmax + 4), "lineStrong", 1.2);
       line(P(c.x - g.Rmax - 4, c.y), P(c.x + g.Rmax + 4, c.y), "line", 1, [3, 3]);
       reg(parts, "centre", new ps.Group([new ps.Path.Circle({ center: c, radius: 2.6, fillColor: col("fg") }), txt(c.add(P(-7, 15)), "O", "fg", 11, "right", "bold")]));
-      txt(P(10, 16), S.preset === "okada" ? "okada: ω = " + fx(omega(), 2) + " rad/s" : "A = " + fx(S.A, 2) + " m · T = " + fx(S.T, 1) + " s", "soft", 10.5);
+      txt(P(10, 42), S.preset === "okada" ? "okada: ω = " + fx(omega(), 2) + " rad/s" : "A = " + fx(S.A, 2) + " m · T = " + fx(S.T, 1) + " s", "soft", 10.5);
       drawTracesBase(g.tg);
     }
     function drawCircleLive(tt) {

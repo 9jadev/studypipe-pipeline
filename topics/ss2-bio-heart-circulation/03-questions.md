@@ -931,7 +931,7 @@ State **two** precautions that were taken when measuring the vessels on the slid
     - **B.** 7.2 cm³
     - **C.** 0.44 cm³
     - **D.** 4.4 cm³ ✓
-    - *Explanation:* Plasma volume = 55% of 8.0 cm³ = 0.55 × 8.0 = 4.4 cm³. Option A (0.45 × 8.0 = 3.6 cm³) is the cell layer at the bottom, not the plasma. Option B (0.90 × 8.0) uses the "plasma is about 90% water" figure, which describes what plasma is made of, not how much of the blood is plasma. Option C is a ÷10 slip.
+    - *Explanation:* Plasma volume is 55% of 8.0 cm³: 0.55 × 8.0 = 4.4 cm³. Option A (0.45 × 8.0 = 3.6 cm³) is the cell layer at the bottom, not the plasma. Option B (0.90 × 8.0) uses the "plasma is about 90% water" figure, which describes what plasma is made of, not how much of the blood is plasma. Option C is a ÷10 slip.
 
 12. **[NECO-style · Understand]** Which statement correctly explains how the rider's gash finally stopped bleeding?
     - **A.** Air dried the plasma at the wound, as palm oil hardens on a cold morning.

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: analysis-bench v3</title>
+<style>
+  html,body{margin:0;background:#0e1620;color:#e8eef5;font:13px/1.35 system-ui,sans-serif}
+  #wrap{display:flex;flex-direction:column;min-height:100vh}
+  #stage{position:relative;width:100%;height:56vh;min-height:300px}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #modes,#ui{padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px}
+  #modes{padding-bottom:0}
+  button{min-height:36px;padding:0 10px;border-radius:18px;border:0;background:#1f5e8c;color:#fff;font:600 12px system-ui;cursor:pointer}
+  button.on{background:#b4561b}
+  button.alt{background:#35505f}
+  button.alt.on{background:#b4561b}
+  button.pri{background:#0f766e}
+  #readout{padding:4px 8px 14px;font:12px ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+</style>
+</head><body>
+<div id="wrap">
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="modes"></div>
+  <div id="ui"></div>
+  <div id="readout"></div>
+</div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="analysis-bench.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("stage"), cv = document.getElementById("c");
+  var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0e1620);
+  var camera = new THREE.PerspectiveCamera(34, 1, 0.05, 50);
+  var controls = new THREE.OrbitControls(camera, cv);
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.target.set(0, 0.72, 0);
+  scene.add(new THREE.HemisphereLight(0xeef6ff, 0x263244, 0.9));
+  var dl = new THREE.DirectionalLight(0xfff6ea, 1.15);
+  dl.position.set(2.2, 4.5, 3.8);
+  scene.add(dl);
+
+  var MODES = [
+    { id: "preliminary", key: "sample", items: ["a", "b", "c", "d", "e", "f"], reagents: ["flame"], excess: true },
+    { id: "cations-basic", key: "cation", items: ["ca", "cu", "fe2", "fe3", "nh4"], reagents: ["naoh", "nh3"], excess: true },
+    { id: "cations-advanced", key: "cation", items: ["zn", "al", "pb"], reagents: ["naoh", "nh3", "ki", "k2cro4"], excess: true },
+    { id: "anions", key: "anion", items: ["so4", "so3", "co3", "cl", "br", "i", "no3"], reagents: ["ba", "ag", "ring"], excess: true },
+    { id: "gases", key: "gas", items: ["co2", "so2", "h2s"], reagents: ["hcl"], excess: false },
+    { id: "organic", key: "organic", items: ["honey", "glucose", "sucrose", "starch", "albumen", "oil"], reagents: ["fehling", "iodine", "biuret", "sudan"], excess: false },
+    { id: "unknown", key: "reagent", items: ["naoh", "nh3", "ba", "hcl", "flame"], reagents: ["naoh", "nh3", "ba", "hcl", "flame"], excess: true }
+  ];
+
+  var curMode = MODES[1];
+  var state = { mode: curMode.id, cation: "cu", reagent: "naoh", excess: false };
+  var kit = AnalysisBench.create(state);
+  scene.add(kit);
+
+  function fitCamera() {
+    var w = host.clientWidth || 360, h = host.clientHeight || 320;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    var tanHalf = Math.tan((camera.fov * Math.PI / 180) / 2);
+    var dist = Math.max(1.9 / (2 * tanHalf), 3.1 / (2 * tanHalf * camera.aspect)) * 1.08 + 0.55;
+    camera.position.set(0, 0.72 + dist * 0.16, dist);
+    controls.target.set(0, 0.72, 0);
+    controls.update();
+  }
+  new ResizeObserver(fitCamera).observe(host);
+  fitCamera();
+
+  var modesEl = document.getElementById("modes");
+  var uiEl = document.getElementById("ui");
+  var readoutEl = document.getElementById("readout");
+
+  function btn(parent, text, fn, cls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    if (cls) b.className = cls;
+    b.onclick = fn;
+    parent.appendChild(b);
+    return b;
+  }
+
+  function paintReadout() {
+    var r = kit.reading();
+    var tris = 0;
+    kit.traverse(function (o) {
+      if (o.isMesh && o.geometry) {
+        var idx = o.geometry.index;
+        tris += idx ? idx.count / 3 : o.geometry.attributes.position.count / 3;
+      }
+    });
+    readoutEl.textContent =
+      "mode: " + r.mode + " | active: " + r[curMode.key] + " | reagent: " + r.reagent + (r.excess ? " (excess)" : "") +
+      "\nobs: " + r.observation +
+      "\ninf: " + r.inference + " | confirm: " + r.confirmed +
+      "\ntris: " + Math.round(tris);
+  }
+
+  function renderUI() {
+    uiEl.innerHTML = "";
+    curMode.items.forEach(function (id) {
+      var cls = "alt" + (state[curMode.key] === id ? " on" : "");
+      btn(uiEl, id, function () {
+        state[curMode.key] = id;
+        kit.setState(state);
+        renderUI();
+        paintReadout();
+      }, cls);
+    });
+    if (curMode.key !== "reagent") {
+      curMode.reagents.forEach(function (rid) {
+        var cls = state.reagent === rid ? "on" : "";
+        btn(uiEl, rid, function () {
+          state.reagent = rid;
+          state.excess = false;
+          kit.setState(state);
+          renderUI();
+          paintReadout();
+        }, cls);
+      });
+    }
+    if (curMode.excess) {
+      btn(uiEl, state.excess ? "Excess: ON" : "Excess: OFF", function () {
+        state.excess = !state.excess;
+        kit.setState(state);
+        renderUI();
+        paintReadout();
+      }, "alt" + (state.excess ? " on" : ""));
+    }
+    btn(uiEl, "Run test", function () {
+      kit.action("test", state);
+      paintReadout();
+    }, "pri");
+    btn(uiEl, "Reset", function () {
+      state.excess = false;
+      kit.reset();
+      renderUI();
+      paintReadout();
+    }, "alt");
+  }
+
+  function renderModes() {
+    modesEl.innerHTML = "";
+    MODES.forEach(function (m) {
+      btn(modesEl, m.id, function () {
+        curMode = m;
+        state.mode = m.id;
+        state[m.key] = m.items[0];
+        state.reagent = m.reagents[0];
+        state.excess = false;
+        kit.setState(state);
+        renderModes();
+        renderUI();
+        paintReadout();
+      }, m.id === curMode.id ? "on" : "");
+    });
+  }
+
+  renderModes();
+  renderUI();
+  paintReadout();
+
+  var clock = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    kit.update(clock.getDelta(), clock.elapsedTime);
+    controls.update();
+    renderer.render(scene, camera);
+  })();
+  window.__kit = kit;
+})();
+</script>
+</body></html>

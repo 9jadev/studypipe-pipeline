@@ -1,5 +1,5 @@
 # QA report: topics/ss2-phy-refraction-rectangular-block
-date: 2026-11-08 14:51
+date: 2026-11-12 13:59
 verdict: PASS
 theme: editorial-ink
 lessons checked: 5
@@ -16,6 +16,7 @@ sections checked: 65
 - **WARN** [lesson-04:layout] tall control bar: div.stage-bar is 425px tall at 360px width; consider tightening
 - **WARN** [lesson-05:layout] tall control bar: div.stage-bar is 349px tall at 360px width; consider tightening
 - **WARN** [lesson-05:layout] tall control bar: div.stage-bar is 467px tall at 360px width; consider tightening
+- **WARN** [math] 1 step(s) do too many operations at once and 0 chain(s) show rounding drift (see qa/math-report.md)
 
 ## Screenshots (review these visually)
 - topics/ss2-phy-refraction-rectangular-block/qa/welcome-00-hero.png

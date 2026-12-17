@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     /* ---- nav: unit link + lesson switcher ---- */
@@ -466,7 +467,7 @@
         </div>
 
         <h3>Key equations</h3>
-        <div class="eq" id="eq-chain">f = v/d · v_res = d f₀ · f₀ = (1/2π)√(k/m) · ω²A ≥ g</div>
+        <div class="eq" id="eq-chain" data-note="Resonance chain: ridges d apart are met at f = v/d, resonance happens when f = f₀ so v = d f₀, and f₀ follows from k and m. The crates leave the carrier when ω²A ≥ g.">f = v/d · v_res = d f₀ · f₀ = (1/2π)√(k/m) · ω²A ≥ g</div>
 
         <h3 id="def-compare">Comparing the four</h3>
         <div class="tbl-wrap" id="props-table">
@@ -557,7 +558,7 @@
           <div class="example-body">
             <p class="q">The driver of a Barton's set is <code>0.60 m</code> long. Find its frequency and say which paper cone resonates. (g = 9.8 m s⁻²)</p>
             <ol class="steps-sol">
-              <li><strong>Period:</strong> <code>T = 2π√(0.60 ÷ 9.8) = 2π × 0.2474 = 1.55 s</code></li>
+              <li><strong>Period:</strong> <code>T = 2π√(0.60 ÷ 9.8) = 2π√0.06122 = 2π × 0.2474 = 1.55 s</code></li>
               <li><strong>Frequency:</strong> <code>f = 1/T = 1 ÷ 1.55 = 0.64 Hz</code></li>
               <li><strong>Which cone:</strong> the cone with the same natural frequency — the same length, 0.60 m — resonates.</li>
             </ol>
@@ -740,7 +741,7 @@
           <p>A keke's rear suspension carries a sprung load of 400 kg on springs of combined spring constant 5.0 × 10⁴ N m⁻¹. Speed bumps on its route are 3.0 m apart. (a) Calculate the natural frequency of the suspension. (b) Calculate the speed, in km/h, at which it resonates on the bumps. (c) Three passengers add 100 kg. Find the new natural frequency and the new resonant speed in km/h. (d) Explain why the driver should not simply assume the speed that was dangerous when empty is still the one to avoid.</p>
           <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 5 answer"></textarea>
           <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
-            <p>(a) ω = √(k/m) = √(50 000 ÷ 400) = √125 = 11.2 rad s⁻¹; <code>f₀ = 11.18 ÷ 6.283 = 1.78 Hz</code>. (1) (b) v = d f₀ = 3.0 × 1.78 = 5.34 m s⁻¹ = 5.34 × 3.6 = 19.2 km/h. (1) (c) f₀ = (1/2π)√(50 000 ÷ 500) = 10 ÷ 6.283 = 1.59 Hz (1); v = 3.0 × 1.59 = 4.77 m s⁻¹ = 17.2 km/h. (1) (d) Extra load lowers the natural frequency, so the resonant speed moves lower; a speed chosen to avoid resonance when empty may now be close to the new dangerous speed. (1)</p>
+            <p>(a) ω = √(k/m) = √(50 000 ÷ 400) = √125 = 11.2 rad s⁻¹; <code>f₀ = 11.18 ÷ 6.283 = 1.78 Hz</code>. (1) (b) v = d f₀ = 3.0 × 1.78 = 5.34 m s⁻¹ = 5.34 × 3.6 km h⁻¹ = 19.2 km h⁻¹. (1) (c) f₀ = (1/2π)√(50 000 ÷ 500) = (1/2π)√100 = (1/2π) × 10 = 10 ÷ 6.283 = 1.59 Hz (1); v = 3.0 × 1.59 = 4.77 m s⁻¹ = 17.2 km/h. (1) (d) Extra load lowers the natural frequency, so the resonant speed moves lower; a speed chosen to avoid resonance when empty may now be close to the new dangerous speed. (1)</p>
             <p><small><strong>Mark scheme note:</strong> Error carried forward allowed. Forgetting to change m s⁻¹ to km/h loses one mark only once. In (d) the link "more mass → lower f₀ → lower dangerous speed" is required.</small></p>
           </div></details>
         </div>
@@ -823,7 +824,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/video-embed.js"></script>
 </body>
 </html>

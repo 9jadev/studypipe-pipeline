@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 4 · Tangents to a Circle — Radius Perpendicularity &amp; Equal Tangents · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2): Tangents to a circle, tangent perpendicular to radius (90°), equal tangents from an external point (RHS proof), twin-tangent kite symmetry, and inscribed circles.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='32' r='18' fill='none' stroke='%233ee6c4' stroke-width='4'/%3E%3Cline x1='46' y1='10' x2='46' y2='54' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* Top nav sibling switcher (phone-safe, zero overflow) */
+    .ct-sibs { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
+    .ct-sibs a { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 6px; color: var(--fg-soft); border: 1px solid var(--line); text-decoration: none; line-height: 1.2; }
+    .ct-sibs a[aria-current="page"] { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    @media (max-width: 480px) {
+      .ct-sibs a { padding: 3px 4.5px; font-size: 10px; }
+      .l-nav .offline-pill { display: none; }
+    }
+
+    /* Hero visual */
+    .ct-hero-art { position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .18), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .ct-hero-art svg { width: 100%; height: auto; max-width: 320px; }
+    .ct-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .ct-timeline span { padding: 4px 9px; border-radius: 999px; background: rgba(var(--fg-rgb, 255, 255, 255), .06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .ct-timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* Compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    /* Compact 2D Paper.js bench & zoom stages */
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(270px, 78vw, 350px); }
+    #zoom-stage .stage-canvas { height: clamp(250px, 72vw, 330px); }
+    #bench-canvas, #zoom-canvas { touch-action: none; }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 13.5px; display: block; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    #bench-stage .bench-readout b.sm { font-size: 11.5px; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+
+    .ct-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 12px; border-top: 1px solid var(--line); }
+    .ct-seg { display: flex; width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); }
+    .ct-seg button { flex: 1; min-height: 36px; padding: 5px 8px; border: 0; background: transparent; color: var(--fg-soft); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .ct-seg button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); }
+    .ct-chip { min-height: 34px; padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; }
+    .ct-chip[aria-pressed="true"] { background: var(--teal); color: var(--ink-950); border-color: var(--teal); }
+    .ct-chip[disabled] { opacity: .45; cursor: default; }
+    .ct-slider { display: flex; align-items: center; gap: 8px; width: 100%; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); }
+    .ct-slider input { flex: 1; }
+    .ct-slider b { color: var(--amber); min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+    .ct-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; width: 100%; }
+    .ct-actions .vt-btn { flex: 1; min-width: 100px; }
+    .ct-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); width: 100%; }
+    .ct-cap { font-size: 13px; color: var(--fg); padding: 6px 12px 2px; line-height: 1.4; }
+
+    /* Compact results table */
+    #results-table td, #results-table th { font-variant-numeric: tabular-nums; }
+    #results-table td .rc-sub { display: block; font-size: 10.5px; color: var(--paper-muted); margin-top: 1px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .14); }
+    .ct-sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr, #results-table tbody tr { display: grid; grid-template-columns: 1.45fr 0.9fr 0.9fr 0.9fr 0.95fr 0.9fr; gap: 4px; padding: 6px 8px; align-items: center; }
+      #results-table thead tr { background: rgba(var(--paper-ink-rgb), .04); }
+      #results-table tbody tr { border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 11.5px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* Formal proof box */
+    .ct-proof { background: var(--paper-card); border: 1px solid var(--paper-line); border-left: 4px solid var(--teal); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; font-size: 14.5px; line-height: 1.6; }
+    .ct-proof p { margin: 0 0 8px; }
+    .ct-proof ol { margin: 6px 0 8px 20px; padding: 0; }
+    .ct-proof li { margin-bottom: 4px; }
+
+    /* Precautions / errors two-col */
+    .ct-prec-grid { display: grid; gap: 12px; margin-top: 14px; }
+    @media (min-width: 640px) { .ct-prec-grid { grid-template-columns: 1fr 1fr; } }
+    .ct-prec-card { background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
+    .ct-prec-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--paper-ink); }
+    .ct-prec-card ul { margin: 0 0 0 18px; padding: 0; }
+    .ct-prec-card li { margin-bottom: 4px; }
+
+    /* Angle explorer */
+    .ct-pin-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 560px) { .ct-pin-track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ct-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .2); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 50px; padding: 7px 6px; font-weight: 700; font-size: 12.5px; line-height: 1.3; cursor: pointer; font-family: var(--font-mono); }
+    .ct-pin small { font-weight: 500; opacity: .8; font-size: 11px; }
+    .ct-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .ct-pin-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 13px 15px; font-size: 14px; min-height: 82px; line-height: 1.55; }
+    .ct-pin-info b { color: var(--crimson); }
+
+    /* Zoom counters */
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+
+    /* Bridge */
+    .ct-bridge { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq:first-child { margin-top: 0; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 14.5px; line-height: 1.4; }
+    .ct-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-bq .opts button { min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 8px 0 0; font-size: 13px; color: var(--fg-soft); display: none; line-height: 1.45; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); font-size: 14px; line-height: 1.55; }
+    .vt-verdict.on { display: block; }
+
+    /* Footer pager */
+    .ct-pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--paper-line); }
+    .ct-pager .btn-prev { color: var(--paper-ink); border-color: rgba(var(--paper-ink-rgb), .25); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l04">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <nav class="ct-sibs" aria-label="Switch lesson">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html" aria-current="page">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 04 · Interactive 2D theorem lab + formal RHS proof · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Tangents to a Circle: <em>90° &amp; Equal Tangents</em></h1>
+        <p class="question reveal">How long are the two floodlight cable ducts running from tower K to the stage rim — and why must both lengths match?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>State and apply the tangent–radius rule: a tangent to a circle is perpendicular (<strong>90°</strong>) to the radius drawn to the point of contact.</span></li>
+          <li><b>02</b><span>Prove by <strong>RHS congruence</strong> that two tangents drawn from an external point to a circle have equal length (<strong>KM = KN</strong>).</span></li>
+          <li><b>03</b><span>Use the symmetry of twin-tangent kite <strong>OMKN</strong>: OK bisects ∠MKN and ∠MON, <strong>∠MKN + ∠MON = 180°</strong>, and △KMN is isosceles.</span></li>
+          <li><b>04</b><span>Calculate unknown tangent lengths and angles using <strong>Pythagoras' theorem</strong> and kite angle sums.</span></li>
+          <li><b>05</b><span>Apply equal-tangents reasoning to <strong>inscribed circles</strong> in triangles and polygons.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="ct-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="ct-hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 220" role="img">
+          <circle cx="115" cy="110" r="68" fill="none" stroke="rgba(var(--teal-rgb, 62, 230, 196), .45)" stroke-width="2.2"/>
+          <line x1="115" y1="110" x2="142" y2="48" stroke="var(--amber)" stroke-width="2.2"/>
+          <line x1="115" y1="110" x2="142" y2="172" stroke="var(--amber)" stroke-width="2.2"/>
+          <line x1="142" y1="48" x2="286" y2="110" stroke="var(--teal)" stroke-width="2.4"/>
+          <line x1="142" y1="172" x2="286" y2="110" stroke="var(--teal)" stroke-width="2.4"/>
+          <line x1="115" y1="110" x2="286" y2="110" stroke="var(--sky)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <circle cx="115" cy="110" r="4" fill="var(--amber)"/>
+          <circle cx="142" cy="48" r="4" fill="var(--amber)"/>
+          <circle cx="142" cy="172" r="4" fill="var(--amber)"/>
+          <circle cx="286" cy="110" r="4.5" fill="var(--teal)"/>
+          <text x="100" y="114" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" font-weight="700">O</text>
+          <text x="142" y="38" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" font-weight="700">M</text>
+          <text x="142" y="192" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" font-weight="700">N</text>
+          <text x="294" y="114" fill="var(--teal)" font-family="var(--font-mono)" font-size="13" font-weight="700">K</text>
+          <text x="218" y="68" fill="var(--fg)" font-family="var(--font-mono)" font-size="12">KM = KN = 24 m</text>
+          <text x="210" y="198" fill="var(--fg-soft)" font-family="var(--font-mono)" font-size="11.5">∠OMK = ∠ONK = 90°</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Facts vs traps</a></li>
+        <li><a href="#practical">Tangent–Kite lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">RHS proof zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The big idea</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up your toolkit</em></h2>
+        <p class="intro">Four quick cards from Lessons 1–3 on Pythagoras, RHS congruence, quadrilateral angle sums, and tangents versus secants. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>Twin ducts from <em>floodlight tower K</em></h2>
+        <p class="intro">At the Oke-Ado Youth Centre circular stage (radius 10 m), Uncle Musa must bury two armoured floodlight ducts from tower K (26 m from centre O) so each duct just grazes the stage rim. Bola guesses they need different lengths — is he right?</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story: Uncle Musa, Bola, Kemi, and Engr. Olatunji inspecting floodlight tower K and the twin armoured tangent ducts at the Oke-Ado circular stage, then reviewing the kite blueprint in the studio."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado Youth Centre, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story couldn't start on this device. Read the dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa</strong> (beside floodlight tower K, OK = 26 m, r = 10 m): <em>“We have to bury two armoured floodlight ducts straight from tower K so each one just skims the circular rim — one at M on the left, one at N on the right.”</em></p>
+            <p><strong>Scene 2 · Bola</strong> (squinting at his clipboard): <em>“Tower K looks angled towards the north fence — maybe duct KM needs 22 m of steel conduit and KN needs 25 m?”</em></p>
+            <p><strong>Scene 3 · Kemi</strong> (holding a set-square against the tangent at M): <em>“Every tangent meets the radius to its contact point at 90°. Look at the two right triangles △OMK and △ONK — they share the exact same 26 m hypotenuse and 10 m radius!”</em></p>
+            <p><strong>Scene 4 · Engr. Olatunji:</strong> <em>“And check the secondary spotlight pole G where both tangent rails meet at 52°. Can you find the central angle ∠MON and chord angle ∠GMN without stepping off the drafting bench?”</em></p>
+            <p><strong>Scene 5 · Kemi</strong> (in the geometry studio): <em>“Once you see the twin-tangent kite, every side and angle falls straight out!”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">Before we measure: if an external tower K sits closer to one side of a fence than another, could one tangent to the circular stage ever be longer than the other? Pin your prediction.</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think the two tangents from K…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">If the tower sits tilted to one side, one tangent looks longer! — Bola</button>
+            <button type="button">No — the circle is symmetric from every direction around O, so both tangents must match! — Kemi</button>
+            <button type="button">Wait: does a tangent always make 90° with EVERY chord at the contact point, or only the radius? — Tolu</button>
+            <button type="button">Is kite OMKN always a cyclic quadrilateral too? — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 2A. SORT -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Tangent facts <em>vs traps</em></h2>
+        <p class="intro">Classify each statement about tangents from an external point. Drag a card into a bin, or tap a card then tap a bin.</p>
+        <div class="sort" id="ct-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="tangent-radius" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Tangent perpendicular to radius bin">
+              <h4><i></i>Tangent ⊥ Radius Rule</h4><small>90° at contact &amp; Pythagoras</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="twin-tangents" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="Equal tangents and kite symmetry bin">
+              <h4><i></i>Equal Tangents &amp; Kite</h4><small>KM = KN &amp; kite symmetry</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="false-trap" style="--bc:var(--crimson)" tabindex="0" role="button" aria-label="False statement or trap bin">
+              <h4><i></i>False Statement / Trap</h4><small>classic exam errors</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 2B. PRACTICAL (2D PAPER.JS TANGENT-KITE LAB) -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Geometry Lab · 25 min</span>
+        <h2>The Tangent–Kite bench: <em>test 90° &amp; equal tangents</em></h2>
+        <p class="intro">Drag external point K anywhere outside the r = 10 m stage rim, or load the Oke-Ado presets. Watch KM, KN, the right-angle squares, and kite angles update live from coordinates.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Check 90° at M and N</h4><p>Verify ∠OMK = ∠ONK = 90° as K moves round the rim.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Slide OK (12–30 m)</h4><p>Compare KM and KN at three different distances.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Rotate K around O</h4><p>Swing K to any side; test if KM = KN ever breaks.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Inspect kite &amp; chord MN</h4><p>Check ∠MKN + ∠MON and base angles ∠KMN = ∠KNM.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js Tangent-Kite lab: circle of radius 10 m with centre O, draggable external point K, automatic tangent points M and N, 90 degree squares, equal ticks, symmetry axis OK, and chord MN."></canvas>
+            <div class="stage-label"><i></i>2D Tangent–Kite · drag K freely</div>
+            <div class="stage-fallback"><p>The 2D canvas couldn't start on this device. Use the controls and expected table below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="ct-bar">
+            <div class="ct-seg" id="bench-presets" role="group" aria-label="Tangent-Kite presets">
+              <button type="button" data-preset="tower-k" aria-pressed="true">OK = 26 m</button>
+              <button type="button" data-preset="pole-g" aria-pressed="false">Pole G (52°)</button>
+              <button type="button" data-preset="3-4-5" aria-pressed="false">3–4–5 (12.5 m)</button>
+            </div>
+          </div>
+          <div class="ct-bar">
+            <label class="ct-slider">OK
+              <input type="range" id="bench-ok" min="12" max="30" step="0.5" value="26" aria-label="Distance OK from centre O to external tower K in metres">
+              <b id="bench-ok-val">26.0 m</b>
+            </label>
+          </div>
+          <div class="ct-bar">
+            <button class="ct-chip" type="button" id="bench-axis" aria-pressed="true">Symmetry Axis OK</button>
+            <button class="ct-chip" type="button" id="bench-chord" aria-pressed="false">Chord MN</button>
+            <div class="ct-actions">
+              <button class="vt-btn zobo" type="button" id="bench-record">Record Case</button>
+              <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            </div>
+            <span class="ct-hint" id="bench-hint">Recorded 0 of 3 distances · try Pole G (52°)</span>
+          </div>
+        </div>
+
+        <h3>Record your investigation</h3>
+        <p>Record at least three distances (including Tower K = 26 m and Pole G = 52°) and inspect how KM, KN, and the kite angles behave.</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead><tr><th>Setup / OK</th><th>KM (m)</th><th>KN (m)</th><th>∠MKN</th><th>∠MON</th><th>∠KMN</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="ct-sheet-note" id="results-line">Cases recorded: 0</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results (r = 10.0 m) <small>open after you record yours</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Setup / OK (m)</th><th>KM (m)</th><th>KN (m)</th><th>∠MKN (°)</th><th>∠MON (°)</th><th>∠KMN (°)</th></tr></thead>
+                <tbody>
+                  <tr><td>Tower K · 26.0</td><td>24.0</td><td>24.0</td><td>45°</td><td>135°</td><td>67°</td></tr>
+                  <tr><td>3–4–5 · 12.5</td><td>7.5</td><td>7.5</td><td>106°</td><td>74°</td><td>37°</td></tr>
+                  <tr><td>Pole G · 22.8</td><td>20.5</td><td>20.5</td><td>52°</td><td>128°</td><td>64°</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Notice that in every row <strong>KM = KN</strong>, <strong>∠MKN + ∠MON = 180°</strong>, and <strong>∠KMN = (180° − ∠MKN) ÷ 2</strong> (whole-degree rounded).</p>
+          </div>
+        </details>
+
+        <div class="ct-prec-grid">
+          <div class="ct-prec-card">
+            <h4>Diagram reading precautions (past tense)</h4>
+            <ul>
+              <li>The 90° right-angle symbol was marked at the contact point before applying Pythagoras.</li>
+              <li>The hypotenuse was identified as the side <strong>opposite 90°</strong> (OK, from centre to external point).</li>
+              <li>Equal-length tick marks were placed on both tangents KM = KN as soon as two tangents met outside the circle.</li>
+            </ul>
+          </div>
+          <div class="ct-prec-card">
+            <h4>Common errors &amp; consequences</h4>
+            <ul>
+              <li>Treating tangent KM as the hypotenuse instead of OK gave √(r² + OK²), making the answer <strong>too large</strong>.</li>
+              <li>Missing KM = KN failed to spot isosceles △KMN and stalled base-angle calculations.</li>
+              <li>Assuming ∠OMK = 90° applies to any chord instead of the radius produced false 90° triangles.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Investigation analysis questions</h3>
+        <div class="aq" data-answer="l04-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>Why is OK always the hypotenuse in △OMK, never KM or OM?</li>
+            <li>Explain why swinging external point K around the circle never changes KM = KN.</li>
+            <li>Why do ∠MKN and ∠MON always sum to 180° (making OMKN cyclic too)?</li>
+            <li>In kite OMKN, what single triangle fact immediately gives ∠KMN = (180° − ∠MKN) ÷ 2?</li>
+            <li>Why does the symmetry line OK cross chord MN at 90° and cut MN in half?</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your answers here…" aria-label="Investigation analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>Because tangent ⊥ radius locks ∠OMK = 90°, and the hypotenuse is always the side opposite the 90° right angle — which is OK.</li>
+                <li>A circle is rotationally symmetric around its centre O, so rotating K changes the direction of the kite without changing radius r or distance OK, leaving KM = KN = √(OK² − r²).</li>
+                <li>Interior angles of quadrilateral OMKN sum to 360°. Since ∠OMK + ∠ONK = 90° + 90° = 180°, the remaining opposite pair ∠MKN + ∠MON = 360° − 180° = 180°, which also proves OMKN is cyclic (with diameter OK).</li>
+                <li>Because KM = KN (tangents from an external point are equal), △KMN is isosceles, so its two base angles ∠KMN and ∠KNM are equal and share (180° − ∠MKN) equally.</li>
+                <li>Congruent triangles △OMK ≡ △ONK make OK the axis of reflection symmetry of kite OMKN, reflecting M onto N across OK; therefore OK meets MN at 90° at its midpoint.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 3. MAKE SENSE (CORE CONCEPTS) -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Phase 3 · Make sense · 15 min</span>
+        <h2>Tangent theorems &amp; <em>kite symmetry</em></h2>
+        <p class="intro">Now lock in the two tangent theorems, the formal WAEC 4-part RHS proof, and the kite symmetry corollaries that unlock every rider.</p>
+
+        <div class="callout big reveal" id="movement-break">
+          <p><strong>Movement break (45 min mark, 5 minutes) — “Twin-Tangent Kite”:</strong> stand up with three classmates. One stands at centre O holding two equal-length sticks to M and N on a circular chalk stage; one stands outside at K stretching two equal strings to graze M and N. Feel the two 90° corners and the symmetric kite, then sit down.</p>
+        </div>
+
+        <div class="callout big reveal" id="fact-perp">
+          <p><strong>Tangent Fact 1:</strong> A tangent to a circle is <strong>perpendicular (90°)</strong> to the radius drawn to the point of contact.<br><strong>WAEC reason:</strong> <em>tangent ⊥ radius at point of contact</em> (∠OMK = 90°).</p>
+        </div>
+
+        <div class="callout big reveal" id="fact-equal">
+          <p><strong>Tangent Fact 2:</strong> The lengths of two tangents drawn from an external point to a circle are <strong>equal (KM = KN)</strong>.<br><strong>WAEC reason:</strong> <em>tangents from an external point are equal</em>.</p>
+        </div>
+
+        <h3>Formal WAEC 4-part proof of Equal Tangents (RHS)</h3>
+        <div class="ct-proof">
+          <p><strong>Given:</strong> Circle with centre O; tangents KM and KN from external point K touching the circle at M and N.</p>
+          <p><strong>To Prove:</strong> KM = KN.</p>
+          <p><strong>Construction:</strong> Join OM, ON, and OK.</p>
+          <p><strong>Proof:</strong> In △OMK and △ONK:</p>
+          <ol>
+            <li>∠OMK = ∠ONK = 90° (<em>tangent ⊥ radius at point of contact</em>).</li>
+            <li>OK = OK (common hypotenuse).</li>
+            <li>OM = ON (radii of the same circle).</li>
+          </ol>
+          <p>Therefore <strong>△OMK ≡ △ONK (RHS)</strong>, giving <strong>KM = KN</strong>, ∠MKO = ∠NKO, and ∠MOK = ∠NOK. <em>Proved.</em></p>
+        </div>
+
+        <h3>Kite symmetry corollaries</h3>
+        <ul>
+          <li><strong>Supplementary kite angles:</strong> ∠MKN + ∠MON = 180° (since ∠OMK + ∠ONK = 180° in quad OMKN — so OMKN is also cyclic with diameter OK).</li>
+          <li><strong>Isosceles tangent triangle:</strong> △KMN is isosceles (KM = KN), so base angles ∠KMN = ∠KNM = (180° − ∠MKN) ÷ 2.</li>
+          <li><strong>Perpendicular bisector:</strong> Symmetry axis OK bisects ∠MKN and ∠MON and is the perpendicular bisector of chord MN.</li>
+        </ul>
+
+        <div class="eq" id="eq-tangent" data-hook data-note="With radius r perpendicular to tangent k at the contact point, distance d = OK from centre O is the hypotenuse; twin tangents from K are equal and leave kite angles supplementary.">k = √(d² − r²) &nbsp;·&nbsp; KM = KN &nbsp;·&nbsp; ∠MKN + ∠MON = 180°</div>
+
+        <h3>Comparing the three shapes inside every tangent diagram</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead><tr><th>Shape</th><th>Key Equality</th><th>Key Angle Rule</th><th>Symmetry / Typical Unknown</th></tr></thead>
+            <tbody>
+              <tr><td><strong>△OMK</strong> (Right triangle)</td><td>OK² = OM² + KM²</td><td>∠OMK = 90° (tangent ⊥ radius)</td><td>Length KM, radius r, or hypotenuse OK</td></tr>
+              <tr><td><strong>△KMN</strong> (Isosceles)</td><td>KM = KN</td><td>∠KMN = ∠KNM = (180° − ∠MKN) ÷ 2</td><td>Base angles or chord angle ∠OMN = 90° − ∠KMN</td></tr>
+              <tr><td><strong>Kite OMKN</strong></td><td>OM = ON, KM = KN</td><td>∠MKN + ∠MON = 180° (cyclic, diam. OK)</td><td>OK bisects ∠MKN, ∠MON &amp; ⊥ bisects MN</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="pos-h">External tangent-angle explorer</h3>
+        <p>Tap an external tangent-angle pin (∠MGN = 40°, 52°, 68°, 90°) to see how it immediately locks the central angle ∠MON, isosceles base angle ∠GMN, and radius–chord angle ∠OMN.</p>
+        <div id="pos-explorer">
+          <div class="ct-pin-track" id="pos-track"></div>
+          <div class="ct-pin-info" id="pos-info" aria-live="polite">Tap a pin to inspect how ∠MGN controls ∠MON, ∠GMN, and ∠OMN.</div>
+        </div>
+      </section>
+
+      <!-- 3B. ZOOM (2D PAPER.JS RHS PROOF ZOOM) -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof Zoom</span>
+        <h2>RHS congruence fold &amp; <em>isosceles △KMN</em></h2>
+        <p class="intro">Step through the 3-step RHS proof folding △OMK onto △ONK across axis OK, then switch to Isosceles △KMN mode to inspect chord MN and its base angles.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="Interactive 2D Paper.js RHS congruence proof: 3-step proof showing 90 degree angles at M and N, shared hypotenuse OK, equal radii OM and ON, and isosceles triangle KMN mode."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · RHS &amp; Isosceles △KMN</div>
+            <div class="stage-fallback"><p>The 2D proof zoom couldn't start on this device.</p></div>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <p class="ct-cap" id="zoom-cap" aria-live="polite"></p>
+          <div class="ct-bar">
+            <div class="ct-seg" id="zoom-sub" role="group" aria-label="Proof view mode">
+              <button type="button" data-sub="rhs" aria-pressed="true">RHS Proof (Steps 1–3)</button>
+              <button type="button" data-sub="isosceles" aria-pressed="false">Isosceles △KMN Mode</button>
+            </div>
+          </div>
+          <div class="ct-bar" id="zoom-steps" role="group" aria-label="RHS proof steps">
+            <button class="ct-chip" type="button" data-step="1" aria-pressed="true">Step 1: 90°</button>
+            <button class="ct-chip" type="button" data-step="2" aria-pressed="false">Step 2: Shared OK</button>
+            <button class="ct-chip" type="button" data-step="3" aria-pressed="false">Step 3: RHS ≡</button>
+            <button class="vt-btn zobo" type="button" id="zoom-next">Next Step</button>
+            <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4A. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Sketch each diagram and mark 90° and equal ticks on paper first, then compare with the full working.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Stage floodlight cable length (Pythagoras + equal tangents)</h4></div>
+          <div class="example-body">
+            <p class="q">Floodlight tower K stands 26 m from stage centre O (r = 10 m). Two cable ducts KM and KN run tangent to the rim at M and N. Calculate the length of each duct.</p>
+            <ol class="steps-sol">
+              <li>By <em>tangent ⊥ radius at point of contact</em>, ∠OMK = 90°, making OK = 26 m the hypotenuse of right-angled △OMK.</li>
+              <li>Calculate KM: <code>k = √(26² − 10²) = √(676 − 100) = √576 = 24 m</code>.</li>
+              <li>By <em>tangents from an external point are equal</em>, KN = KM = 24 m.</li>
+            </ol>
+            <div class="answer-line">KM = 24 m · KN = 24 m</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Twin-tangent kite &amp; base angles</h4></div>
+          <div class="example-body">
+            <p class="q">Tangents PQ and PR from external point P touch a circle (centre O) at Q and R. Given ∠QPR = 52°, calculate (a) ∠QOR, (b) ∠PQR, and (c) ∠OQR.</p>
+            <ol class="steps-sol">
+              <li>∠OQP = ∠ORP = 90° (<em>tangent ⊥ radius</em>). In quadrilateral OQPR (<em>angle sum of quad = 360°</em>), ∠QOR is: <code>x = 180° − 52° = 128°</code>.</li>
+              <li>Since PQ = PR (<em>tangents from an external point are equal</em>), △PQR is isosceles, so ∠PQR is: <code>b = (180° − 52°) ÷ 2 = 128° ÷ 2 = 64°</code>.</li>
+              <li>Since ∠OQP = 90°, subtract ∠PQR to get ∠OQR: <code>c = 90° − 64° = 26°</code> (checks in isosceles △OQR).</li>
+            </ol>
+            <div class="answer-line">∠QOR = 128° · ∠PQR = 64° · ∠OQR = 26°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Twin tangents + major-arc circumference angle</h4></div>
+          <div class="example-body">
+            <p class="q">Tangents TA and TB from T touch a circle (centre O) at A and B, and C lies on the major arc AB. If ∠ATB = 44°, calculate ∠AOB and ∠ACB.</p>
+            <ol class="steps-sol">
+              <li>∠OAT = ∠OBT = 90° (<em>tangent ⊥ radius</em>). In quad OATB, central angle ∠AOB is: <code>a = 180° − 44° = 136°</code>.</li>
+              <li>Since C lies on the major arc facing minor arc AB (<em>angle at centre = 2 × angle at circumference</em>): <code>c = 136° ÷ 2 = 68°</code>.</li>
+            </ol>
+            <div class="answer-line">∠AOB = 136° · ∠ACB = 68°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Inscribed circle triangle perimeter (JAMB classic)</h4></div>
+          <div class="example-body">
+            <p class="q">A circle is inscribed inside △PQR, touching sides PQ, QR, and RP at X, Y, and Z respectively. Given PX = 5 cm, QY = 7 cm, and RZ = 4 cm, calculate the perimeter of △PQR.</p>
+            <ol class="steps-sol">
+              <li>Pair equal tangents from each vertex (<em>tangents from an external point are equal</em>): PZ = PX = 5 cm, QX = QY = 7 cm, and RY = RZ = 4 cm.</li>
+              <li>Sum all six segments around the perimeter: <code>p = 2 × (5 + 7 + 4) = 2 × 16 = 32 cm</code>.</li>
+            </ol>
+            <div class="answer-line">Perimeter = 32 cm</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4B. BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · The big idea</span>
+        <h2>Back to Oke-Ado: <em>verify Tower K &amp; Pole G</em></h2>
+        <p class="intro">Use what you discovered on the Tangent–Kite bench to settle Bola's conduit order for tower K (OK = 26 m, r = 10 m) and Engr. Olatunji's angle check at pole G (∠MGN = 52°).</p>
+        <div class="ct-bridge" id="bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 4:</strong> A tangent meets its radius at 90°, and twin tangents from any external point are equal — creating a symmetric kite whose sides and angles are completely locked.</p>
+        </div>
+      </section>
+
+      <!-- 4C. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">Twelve Lesson 4 questions plus two spaced-retrieval cards from Lesson 3. Tap an option for instant feedback and a full explanation.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 5A. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 4.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I always mark ∠OMK = 90° at a tangent's point of contact and treat OK as the hypotenuse.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can prove KM = KN using RHS congruence (△OMK ≡ △ONK).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I recognise twin tangents immediately as forming an isosceles triangle △KMN and supplementary kite angles.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can link external tangent angles to central and circumference angles on the same chord.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can solve perimeter problems involving an inscribed circle in a triangle.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <div class="callout tip reveal" id="recall-box">
+          <p><strong>Key checkpoints for blank-page recall below:</strong> tangent ⊥ radius (90°) · KM = KN (RHS proof) · △KMN isosceles · ∠MKN + ∠MON = 180° · OK bisects ∠MKN, ∠MON &amp; ⊥ bisects MN · inscribed circle triangle perimeter.</p>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>A tangent PA of length 15 cm touches a circle of radius OA = 8 cm at A. Calculate OP.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Write your step-by-step working…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body"><p>∠OAP = 90° (<em>tangent ⊥ radius at point of contact</em>) <b>(1)</b>.<br><code>d = √(15² + 8²) = √(225 + 64) = √289 = 17 cm</code> <b>(1)</b>.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 5B. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>Tangents &amp; Equal-Tangent Riders</em></h2>
+        <p class="intro">Complete Part A (home practical) and all eight Part B exam questions (30 marks). Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home investigation</h3>
+        <div class="aq" data-answer="l04-a1">
+          <div class="aq-top"><h4>String-and-plate tangent symmetry check: trace a round plate (r ≈ 9–12 cm), locate centre O using two perpendicular chord bisectors, mark external point K about 2.5r from O, stretch a taut thread from K to graze each side at M and N, and measure KM, KN, ∠OMK, ∠ONK, ∠MKN, ∠MON, and ∠KMN. Compare KM with √(OK² − r²).</h4><span class="marks">Practical task</span></div>
+          <textarea class="l-textarea" placeholder="Record your r, OK, KM, KN, measured angles, and one possible error direction…" aria-label="Part A home investigation answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample results &amp; guide <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Quantity measured (r = 10.0 cm, OK = 26.0 cm)</th><th>Left (M)</th><th>Right (N)</th><th>Expected</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tangent length (cm)</td><td>24.1</td><td>23.9</td><td>24.0</td></tr>
+                    <tr><td>Radius–tangent angle (°)</td><td>90</td><td>89</td><td>90</td></tr>
+                    <tr><td>Kite sum ∠MKN + ∠MON (°)</td><td>—</td><td>—</td><td>45 + 135 = 180</td></tr>
+                    <tr><td>Base angles ∠KMN, ∠KNM (°)</td><td>67</td><td>68</td><td>67.5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>What a good answer shows:</strong> KM and KN match within 1–2 mm, both radius–tangent corners measure close to 90°, ∠MKN + ∠MON sums to ~180°, and base angles at M and N match — mirroring the equal 24 m floodlight ducts from tower K on the Oke-Ado blueprint. Error direction: letting the thread cut slightly inside the circle at M turns KM into a secant instead of a tangent, so measured ∠OMK falls <strong>below</strong> 90°.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l04-b1">
+          <div class="aq-top"><h4>b1. (a) State the angle formed between a tangent and the radius drawn to its point of contact. (b) Explain why a tangent does not generally make 90° with a chord drawn from the contact point. (c) State two symmetry properties of twin-tangent kite OMKN.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) 90° (<em>tangent ⊥ radius at point of contact</em>). <b>(1)</b><br>(b) Only the radius (or diameter) through the contact point runs perpendicular to the tangent; any off-centre chord turns away from the radius by a non-zero angle, making its angle with the tangent acute or obtuse rather than 90°. <b>(1)</b><br>(c) Any two: OK bisects ∠MKN and ∠MON · OK is the perpendicular bisector of chord MN · ∠MKN + ∠MON = 180° · △KMN is isosceles with KM = KN. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b2">
+          <div class="aq-top"><h4>b2. A circle with centre O has radius 12 cm, and external point P lies 20 cm from O. Bola calculates tangent length PT as √(20² + 12²) ≈ 23.3 cm. (a) Identify the geometric error in Bola's working. (b) Calculate the exact length of PT and state whether Bola's result was too high or too low.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since ∠OTP = 90° (<em>tangent ⊥ radius</em>), OP (20 cm) is the hypotenuse opposite the right angle, not tangent PT; Bola wrongly treated PT as the hypotenuse. <b>(1)</b><br>(b) Calculate PT correctly: <code>t = √(20² − 12²) = √(400 − 144) = √256 = 16 cm</code> <b>(1)</b>. Bola's 23.3 cm value is <strong>too high</strong> (by 7.3 cm, exceeding even OP = 20 cm). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b3">
+          <div class="aq-top"><h4>b3. Prove formally that two tangents KM and KN drawn from an external point K to a circle with centre O have equal length.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="Given … To Prove … Construction … Proof …" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Given:</strong> Circle centre O, tangents KM and KN from external point K touching at M and N. <strong>To Prove:</strong> KM = KN. <strong>Construction:</strong> Join OM, ON, and OK. <b>(1)</b><br><strong>Proof:</strong> In △OMK and △ONK: ∠OMK = ∠ONK = 90° (<em>tangent ⊥ radius at point of contact</em>) <b>(1)</b>; OK = OK (common hypotenuse) <b>(1)</b>; OM = ON (radii of the same circle) <b>(1)</b>. Therefore △OMK ≡ △ONK (<strong>RHS</strong>), giving KM = KN. <em>Proved.</em> <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b4">
+          <div class="aq-top"><h4>b4. Tangents PA and PB from external point P touch a circle with centre O at A and B, and point C lies on the major arc AB. Given ∠OAB = 22°, calculate with reasons: (a) ∠AOB; (b) ∠APB; (c) ∠PAB; (d) ∠ACB.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) … (d) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Equal radii OA = OB make △OAB isosceles, so ∠OBA = 22° (<em>base angles of isosceles triangle</em>); central angle ∠AOB is <code>o = 180° − (2 × 22°) = 180° − 44° = 136°</code> <b>(1)</b>.<br>(b) Since ∠OAP = ∠OBP = 90° (<em>tangent ⊥ radius</em>), in quad OAPB: <code>p = 360° − (180° + 136°) = 360° − 316° = 44°</code> <b>(1)</b>.<br>(c) Since ∠OAP = 90°, subtract ∠OAB: <code>a = 90° − 22° = 68°</code> <b>(1)</b>.<br>(d) On major arc AB (<em>angle at centre = 2 × angle at circumference</em>): <code>c = 136° ÷ 2 = 68°</code> <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b5">
+          <div class="aq-top"><h4>b5. A circle is inscribed inside △PQR, touching sides PQ, QR, and RP at X, Y, and Z respectively. Given PX = 6 cm, QY = 8 cm, and the perimeter of △PQR is 38 cm, calculate: (a) RZ; (b) the lengths of sides PQ, QR, and RP.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) By <em>tangents from an external point are equal</em>, PZ = PX = 6 cm, QX = QY = 8 cm, and RY = RZ <b>(1)</b>. Semiperimeter: <code>s = 38 cm ÷ 2 = 19 cm</code>, giving RZ: <code>z = 19 cm − (6 cm + 8 cm) = 19 cm − 14 cm = 5 cm</code> <b>(1)</b>.<br>(b) Side lengths: PQ is <code>p = 6 cm + 8 cm = 14 cm</code>, QR is <code>q = 8 cm + 5 cm = 13 cm</code> <b>(1)</b>, and RP is <code>r = 5 cm + 6 cm = 11 cm</code> (check: 14 + 13 + 11 = 38 cm) <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b6">
+          <div class="aq-top"><h4>b6. On a circular stage of radius r = 10.0 m (centre O), engineers check four external tangent setups from poles K: Setup A (OK = 26.0 m: find KM and KN); Setup B (OK = 12.5 m: find KM); Setup C (∠MKN = 68°: find ∠MON and ∠KMN); Setup D (state why OMKN is always cyclic).</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="Setup A … Setup B … Setup C … Setup D …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Setup A:</strong> Since ∠OMK = 90°, KM is <code>k = √(26² − 10²) = √(676 − 100) = √576 = 24 m</code>, and KN = 24 m (<em>tangents from an external point are equal</em>). <b>(1)</b><br><strong>Setup B:</strong> KM is <code>m = √(12.5² − 10²) = √(156.25 − 100) = √56.25 = 7.5 m</code>. <b>(1)</b><br><strong>Setup C:</strong> In quad OMKN, ∠MON is <code>o = 360° − (180° + 68°) = 360° − 248° = 112°</code> <b>(1)</b>; in isosceles △KMN, base angle ∠KMN is <code>b = (180° − 68°) ÷ 2 = 112° ÷ 2 = 56°</code> <b>(1)</b>.<br><strong>Setup D:</strong> Opposite angles ∠OMK + ∠ONK = 90° + 90° = 180°, so by the cyclic quadrilateral converse, O, M, K, and N are concyclic (with diameter OK). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b7">
+          <div class="aq-top"><h4>b7. (a) State two precautions taken when checking tangent properties using thread and a traced circle on paper. (b) If the line cuts the circle at two distinct points M and M' (0.5 cm apart, with M, M', and K in that order along the line) instead of touching at one single point, state whether ∠OMK is 90°, less than 90°, or greater than 90°, giving a geometric reason.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two, in past tense: the 90° right-angle square was placed squarely at the contact point before calculating Pythagoras lengths <b>(1)</b>; the hypotenuse was confirmed to be segment OK (joining centre O to external point K), opposite the 90° angle <b>(1)</b>.<br>(b) <strong>Less than 90°</strong> (acute), because the 90° perpendicular from O meets the midpoint of chord MM', leaving acute base angles at M and M' in isosceles △OMM' (so ∠OMK at the chord endpoint cannot be 90°). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b8">
+          <div class="aq-top"><h4>b8. On the Oke-Ado circular stage (r = 10 m, centre O), floodlight tower K stands 26 m from O with armoured tangent ducts KM and KN, while secondary pole G has tangent rays meeting at ∠MGN = 52°. (a) Calculate KM and KN, explaining why Bola's unequal estimates (22 m and 25 m) are impossible. (b) Calculate ∠MON and chord base angle ∠GMN for pole G.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since ∠OMK = 90° (<em>tangent ⊥ radius</em>), KM is <code>k = √(26² − 10²) = √(676 − 100) = √576 = 24 m</code> <b>(1)</b>; by <em>tangents from an external point are equal</em>, KN = 24 m also, disproving Bola's unequal estimates <b>(1)</b>.<br>(b) In kite OMGN, ∠MON is <code>o = 360° − (180° + 52°) = 360° − 232° = 128°</code>, and base angle ∠GMN in isosceles △GMN is <code>b = (180° − 52°) ÷ 2 = 128° ÷ 2 = 64°</code> <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <details class="reveal-box" id="teacher-notes">
+          <summary>Teacher notes &amp; timetable <small>80 min · SS2 Mathematics</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + Tangent–Kite Lab) · <strong>45–50 Active Movement Break</strong> (“Twin-Tangent Kite” string-and-radius demonstration) · 50–65 Make Sense &amp; RHS Proof Zoom · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support learners by highlighting right-angled △OMK in colour before applying Pythagoras; stretch fast finishers by proving OMKN is always cyclic with diameter OK.</p>
+            <p><strong>Transversal Competences:</strong> <strong>L1</strong> (testing invariance under rotation), <strong>L3</strong> (safe electrical duct routing), <strong>L4</strong> (diagrams + RHS proof), <strong>L6</strong> (preventing waste in conduit ordering).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost btn-prev" href="../lesson-03/index.html">← Lesson 3: Cyclic Quadrilaterals</a>
+          <a class="btn btn-tour" href="../lesson-05/index.html">Next: Lesson 5 — Alternate Segment Theorem →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

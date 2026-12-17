@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 1 · Parts of a Circle, Subtended Angles &amp; Chord–Centre Symmetry · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2): parts of a circle, subtended angles, RHS chord-bisector proof, equal chords, and recovering a buried centre using 2D Paper.js.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23f3b23a' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%235ad1c0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* Lesson 01 local layout (tokens only, no reserved shared class collisions) */
+    .ct-nav-sibs { display: flex; gap: 4px; align-items: center; overflow-x: auto; max-width: 100%; }
+    .ct-nav-sibs a {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line);
+      color: var(--fg-soft); text-decoration: none; white-space: nowrap;
+    }
+    .ct-nav-sibs a[aria-current="page"] { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+
+    .ct-hero-art {
+      position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 35%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px;
+    }
+    .ct-hero-art svg { width: 100%; height: auto; max-width: 310px; }
+
+    .ct-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .ct-timeline span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .ct-timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* Compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    /* Compact 2D Paper.js bench & zoom */
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(270px, 76vw, 350px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 13.5px; display: block; line-height: 1.2; }
+    #bench-stage .bench-readout b.sm { font-size: 11.5px; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+
+    .ct-seg { display: flex; width: 100%; border-radius: 999px; border: 1px solid var(--line-strong); overflow: hidden; background: rgba(255,255,255,.04); }
+    .ct-seg button {
+      flex: 1; min-height: 36px; padding: 5px 8px; border: 0; background: transparent;
+      color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .ct-seg button[aria-pressed="true"] { background: var(--amber); color: var(--ink-950); }
+
+    .ct-chiprow { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; width: 100%; }
+    .ct-chipbtn {
+      min-height: 34px; padding: 4px 10px; border-radius: 999px;
+      border: 1.5px solid var(--line-strong); background: transparent;
+      color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .ct-chipbtn[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+
+    .ct-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; width: 100%; }
+    .ct-actions .vt-btn { flex: 1; min-width: 110px; }
+    .ct-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); width: 100%; margin: 2px 0 0; }
+
+    /* Compact results table */
+    #results-table td .rc-sub { display: block; font-size: 10.5px; color: var(--paper-muted); margin-top: 1px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+    .ct-sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 6px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr, #results-table tbody tr { display: grid; grid-template-columns: 0.9fr 1fr 1fr 1fr 1.1fr; padding: 6px 8px; gap: 4px; }
+      #results-table thead tr { background: rgba(var(--paper-ink-rgb), .04); }
+      #results-table tbody tr { border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 12.5px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* Distance preset explorer */
+    .ct-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+    @media (min-width: 560px) { .ct-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .ct-pin {
+      border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card);
+      color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1));
+      min-height: 48px; padding: 6px 4px; font-weight: 700; font-size: 11.5px; line-height: 1.25;
+      cursor: pointer; font-family: var(--font-mono);
+    }
+    .ct-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .ct-pin-info {
+      margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line);
+      border-radius: var(--radius); padding: 12px 14px; font-size: 14.5px; min-height: 82px; line-height: 1.5;
+    }
+    .ct-pin-info b { color: var(--crimson); }
+
+    /* Proof box */
+    .ct-proof {
+      background: var(--paper-card); border: 1px solid var(--paper-line);
+      border-left: 4px solid var(--amber); border-radius: var(--radius);
+      padding: 14px 16px; margin: 14px 0; font-size: 15px; line-height: 1.65;
+    }
+    .ct-proof p { margin: 0 0 8px; }
+    .ct-proof p:last-child { margin-bottom: 0; }
+
+    /* Zoom counters & slider */
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    .ct-slider { display: flex; align-items: center; gap: 8px; flex: 1; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); }
+    .ct-slider input { flex: 1; }
+    .ct-zcap { padding: 6px 12px 0; font-size: 12.5px; color: var(--fg-soft); font-family: var(--font-mono); line-height: 1.4; }
+
+    /* Bridge */
+    .ct-bridge { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 14.5px; }
+    .ct-bopts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-bopts button {
+      min-height: 42px; padding: 8px 13px; border-radius: 12px;
+      border: 1.5px solid var(--line-strong); background: transparent;
+      color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left;
+    }
+    .ct-bopts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bopts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bopts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bwhy { margin: 8px 0 0; font-size: 13px; color: var(--fg-soft); display: none; }
+    .ct-bwhy.on { display: block; }
+    .vt-verdict {
+      margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius);
+      background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg);
+    }
+    .vt-verdict.on { display: block; }
+
+    /* Footer pager */
+    .ct-pager {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--paper-line);
+    }
+    .ct-pager .btn-ghost { color: var(--paper-ink); border-color: rgba(var(--paper-ink-rgb), .24); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l01">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <nav class="ct-nav-sibs" aria-label="Unit lessons">
+        <a href="index.html" aria-current="page">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 01 · Interactive 2D construction + inquiry · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Parts of a Circle, Subtended Angles &amp; <em>Chord–Centre Symmetry</em></h1>
+        <p class="question reveal">Why does a 16 m straight timber baffle sit 6 m from the centre peg — and how can two chalk chords recover a buried centre?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Identify and distinguish all parts of a circle (<strong>centre, radius, diameter, chord, minor/major arc, sector, segment, semicircle, tangent, secant</strong>).</span></li>
+          <li><b>02</b><span>Interpret geometric phrases accurately: explain what <strong>"chord AB subtends ∠ACB at C"</strong> and <strong>"concyclic points"</strong> mean.</span></li>
+          <li><b>03</b><span>State and prove (by <strong>RHS congruence</strong>) that the perpendicular from the centre bisects a chord, and apply its <strong>SSS converse</strong>.</span></li>
+          <li><b>04</b><span>Apply the rule that <strong>equal chords are equidistant from the centre</strong>, and recover an unknown centre using perpendicular bisectors of two non-parallel chords.</span></li>
+          <li><b>05</b><span>Calculate chord lengths, radii, and perpendicular distances using <strong>r² = d² + (c ÷ 2)²</strong>.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="ct-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="ct-hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 240" role="img">
+          <circle cx="150" cy="118" r="88" fill="none" stroke="var(--fg)" stroke-opacity=".55" stroke-width="2.2"/>
+          <line x1="80" y1="171" x2="220" y2="171" stroke="var(--teal)" stroke-width="3"/>
+          <line x1="150" y1="118" x2="150" y2="171" stroke="var(--amber)" stroke-width="2.4"/>
+          <line x1="150" y1="118" x2="80" y2="171" stroke="var(--amber)" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="150" y1="118" x2="220" y2="171" stroke="var(--amber)" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <polyline points="150,159 162,159 162,171" fill="none" stroke="var(--amber)" stroke-width="1.8"/>
+          <circle cx="150" cy="118" r="4.5" fill="var(--amber)"/>
+          <text x="150" y="106" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" text-anchor="middle">O (r = 10 m)</text>
+          <text x="178" y="148" fill="var(--amber)" font-family="var(--font-mono)" font-size="12">d = 6 m</text>
+          <text x="150" y="191" fill="var(--teal)" font-family="var(--font-mono)" font-size="12" text-anchor="middle">AB = 16 m (AM = MB = 8 m)</text>
+          <text x="150" y="222" fill="var(--fg-soft)" font-family="var(--font-mono)" font-size="12" text-anchor="middle">r² = d² + (c ÷ 2)²</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Circle parts</a></li>
+        <li><a href="#practical">2D Chord lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Proof zoom</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#bridge">The Bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up your geometry toolkit</em></h2>
+        <p class="intro">Four quick cards on straight-line angles, isosceles triangles, Pythagoras' theorem, and congruence. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>The buried centre peg at <em>Oke-Ado Stage</em></h2>
+        <p class="intro">At the Oke-Ado Youth Centre in Ibadan, fresh mortar has covered brass centre peg O on the r = 10 m circular concrete stage. Can Kemi locate O and check Bola's 4 m baffle guess without breaking concrete?</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story at Oke-Ado Youth Centre circular stage in Ibadan: Uncle Musa, Bola, Kemi, and Engr. Olatunji investigating the buried centre peg and 16 m timber baffle."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story could not start on this device. Read the full dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>accessible fallback for any device</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa:</strong> pointing to the 10 m-radius circular concrete apron where fresh mortar covers the central brass peg O. <em>"The plasterers buried our brass centre peg before we chalked the stage layout. All we know is the rim radius is 10 metres and this front timber baffle chord AB measures 16 metres."</em></p>
+            <p><strong>Scene 2 · Bola:</strong> tapping the baffle plank carelessly with a chalk stick. <em>"Easy! A radius is 10 metres, half the plank is 8 metres, and any line from the rim to the plank cuts it in two — so it sits about 4 metres from the middle."</em></p>
+            <p><strong>Scene 3 · Kemi:</strong> shaking her head and holding up a carpenter's square. <em>"Only a line drawn perpendicular from the centre cuts a chord cleanly in half! A slanted line cuts it unevenly — and you didn't form a right-angled triangle."</em></p>
+            <p><strong>Scene 4 · Engr. Olatunji:</strong> stepping onto the rim with two long tape chords. <em>"Before we break any fresh concrete looking for peg O, prove how far the baffle really sits from the centre — and show Uncle Musa how two chords on the rim pinpoint a lost centre."</em></p>
+            <p><strong>Scene 5 · Kemi (Geometry Studio):</strong> projecting the 2D circle blueprint. <em>"First let's lock down the exact names — chord, arc, sector, segment, secant, tangent — so nobody mixes them up."</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">Before measuring on the floorplan: what must be true about a line from the centre so it cuts a chord exactly in half — and can just two chords locate a hidden centre peg?</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think a line bisects a chord only when…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">Any line from the middle splits a chord in half? — Bola</button>
+            <button type="button">It must meet the chord at 90 degrees so you get two matching right triangles. — Kemi</button>
+            <button type="button">Is a segment the same slice as a pizza-wedge sector? — Tolu</button>
+            <button type="button">If two chords are parallel, do their middle lines cross at the centre? — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3A. SORT -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Know your <em>circle parts</em></h2>
+        <p class="intro">Drag each geometric feature into the right category (or tap a card, then tap a bin) before proving any theorem.</p>
+        <div class="sort" id="ct-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Circle part cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="lines" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Straight Lines and Line Segments bin">
+              <h4><i></i>Straight Lines &amp; Segments</h4><small>1D straight features</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="regions" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="2D Regions Inside the Circle bin">
+              <h4><i></i>2D Regions Inside</h4><small>shaded areas</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="curves" style="--bc:var(--sky)" tabindex="0" role="button" aria-label="Curved Boundary Parts bin">
+              <h4><i></i>Curved Boundary Parts</h4><small>pieces of the rim</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B. PRACTICAL 2D PAPER.JS LAB -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Paper.js Lab · 25 min</span>
+        <h2>Chord–centre lab: <em>drag, bisect &amp; recover peg O</em></h2>
+        <p class="intro">Explore the r = 10.0 m Oke-Ado blueprint. Drag endpoints A and B, compare slanted OK against perpendicular OM, test equal chords, and recover a buried centre.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Inspect parts &amp; subtending arms</h4><p>Tap each vocabulary chip to see its exact boundary.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Test perpendicular vs slanted</h4><p>Drag chord AB and compare slanted OK against OM ⊥ AB.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Compare two equal chords</h4><p>Show chord CD and match its length to AB.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Recover the hidden centre</h4><p>Hide O and construct perpendicular bisectors of two chords.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js circle geometry lab on r = 10 m stage with draggable chord endpoints A and B, perpendicular OM, optional chord CD, and buried centre recovery."></canvas>
+            <div class="stage-label"><i></i>2D Paper.js · drag rim points</div>
+            <div class="stage-fallback"><p>The 2D canvas could not start on this device. Use the expected table and worked examples below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="ct-seg" id="bench-sub" role="group" aria-label="Lab mode">
+              <button type="button" data-sub="vocab" aria-pressed="false">Vocab</button>
+              <button type="button" data-sub="bisector" aria-pressed="true">Chord Bisector</button>
+              <button type="button" data-sub="recover" aria-pressed="false">Recover O</button>
+            </div>
+          </div>
+          <div class="stage-bar ct-chiprow" id="bench-vocab" role="group" aria-label="Vocabulary highlight" hidden>
+            <button class="ct-chipbtn" type="button" data-vocab="chord" aria-pressed="true">Chord</button>
+            <button class="ct-chipbtn" type="button" data-vocab="radius" aria-pressed="false">Radius</button>
+            <button class="ct-chipbtn" type="button" data-vocab="diameter" aria-pressed="false">Diameter</button>
+            <button class="ct-chipbtn" type="button" data-vocab="sector" aria-pressed="false">Sector</button>
+            <button class="ct-chipbtn" type="button" data-vocab="segment" aria-pressed="false">Segment</button>
+            <button class="ct-chipbtn" type="button" data-vocab="tangent" aria-pressed="false">Tangent</button>
+            <button class="ct-chipbtn" type="button" data-vocab="secant" aria-pressed="false">Secant</button>
+            <button class="ct-chipbtn" type="button" data-vocab="subtend" aria-pressed="false">Subtend</button>
+          </div>
+          <div class="stage-bar ct-chiprow" id="bench-presets" role="group" aria-label="Chord controls">
+            <button class="ct-chipbtn" type="button" data-preset="chord-12" aria-pressed="false">12 m</button>
+            <button class="ct-chipbtn" type="button" data-preset="oke-ado" aria-pressed="true">16 m Baffle</button>
+            <button class="ct-chipbtn" type="button" data-preset="chord-19.2" aria-pressed="false">19.2 m</button>
+            <button class="ct-chipbtn" type="button" data-preset="diameter" aria-pressed="false">20 m Diam.</button>
+            <button class="ct-chipbtn" type="button" id="bench-slant" aria-pressed="false">Test slanted OK</button>
+            <button class="ct-chipbtn" type="button" id="bench-cd" aria-pressed="false">Show chord CD</button>
+          </div>
+          <div class="stage-bar ct-chiprow" id="bench-recover" role="group" aria-label="Recover centre controls" hidden>
+            <button class="ct-chipbtn" type="button" id="bench-hideo" aria-pressed="true">Hide O</button>
+            <button class="ct-chipbtn" type="button" id="bench-bisectors" aria-pressed="false">Construct Bisectors</button>
+            <button class="ct-chipbtn" type="button" id="bench-parallel" aria-pressed="false">Test Parallel Chords</button>
+          </div>
+          <div class="stage-bar ct-actions">
+            <button class="vt-btn zobo" type="button" id="bench-record">Record Row</button>
+            <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            <p class="ct-hint" id="bench-hint">Recorded 0 of 3 chords · 6.0² + 8.0² = 100 = r²</p>
+          </div>
+        </div>
+
+        <h3>Record your chord trials</h3>
+        <p>Test at least 3 different chord lengths with OM ⊥ AB, then recover buried centre O.</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead><tr><th>Trial</th><th>c (m)</th><th>AM (m)</th><th>d (m)</th><th>d²+(c/2)²</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="ct-sheet-note" id="results-line">Trials recorded: 0 (target: 3+ chords)</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results &amp; drafting precautions <small>open after recording yours</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Trial</th><th>Chord c (m)</th><th>Half AM (m)</th><th>Distance d (m)</th><th>d² + (c/2)² (m²)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>12.0</td><td>6.0</td><td>8.0</td><td>100.0 (= r²)</td></tr>
+                  <tr><td>2 (Baffle)</td><td>16.0</td><td>8.0</td><td>6.0</td><td>100.0 (= r²)</td></tr>
+                  <tr><td>3</td><td>19.2</td><td>9.6</td><td>2.8</td><td>100.0 (= r²)</td></tr>
+                  <tr><td>4 (Diameter)</td><td>20.0</td><td>10.0</td><td>0.0</td><td>100.0 (= r²)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Pattern:</strong> as chord AB moves <strong>closer</strong> to centre O (d decreases), chord length c = 2√(r² − d²) <strong>increases</strong>, reaching maximum 2r = 20.0 m at d = 0 m.</p>
+            <p><strong>Drafting precautions (past tense):</strong> Construction arcs for each perpendicular bisector were drawn with a fixed compass radius greater than half the chord length; the two chosen chords were made non-parallel so their bisectors intersected cleanly at a single point; right angles and scale lengths were checked before taking readings.</p>
+            <p><strong>Common errors (with consequence):</strong> Using a slanted line OK instead of perpendicular OM left AK ≠ KB and made the recorded distance larger than the true perpendicular leg; using two nearly parallel chords stretched the bisector crossing into a wide smear; mixing up a sector (two radii + arc) with a segment (chord + arc) caused wrong boundary identification.</p>
+          </div>
+        </details>
+
+        <h3>Investigation analysis questions</h3>
+        <div class="aq" data-answer="l01-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>When OK is slanted (∠OKA ≠ 90°), why does K fail to bisect AB?</li>
+            <li>What happens to the chord length when d shrinks towards 0, and what special name does the chord take at d = 0?</li>
+            <li>Two chords AB and CD both measure 14 m inside the same circle. What must be true about their distances from O?</li>
+            <li>Why must the two chords used to recover a buried centre O NOT be parallel?</li>
+            <li>Explain in one clear sentence the difference between a <strong>segment</strong> and a <strong>sector</strong>, and explain what <em>"chord PQ subtends ∠PRQ at R"</em> means.</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your answers here…" aria-label="Investigation analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>Only when ∠OMA = ∠OMB = 90° do equal radii OA = OB and shared side OM form congruent right triangles △OAM ≡ △OBM (RHS). A slanted line breaks the 90° symmetry, so AK ≠ KB.</li>
+                <li>As d shrinks towards 0, the chord grows longer; at d = 0 it passes through O and becomes a <strong>diameter</strong> (length 2r).</li>
+                <li>They must be <strong>equidistant from O</strong> (OM = ON), because equal chords of a circle sit at equal perpendicular distances from the centre.</li>
+                <li>Parallel chords have perpendicular bisectors that are parallel or lie along the exact same line, so they cannot cross at a single unique point O.</li>
+                <li>A <strong>sector</strong> is bounded by two radii and an arc whereas a <strong>segment</strong> is bounded by a chord and an arc; <em>"chord PQ subtends ∠PRQ at R"</em> means straight segments from both endpoints P and Q meet at R to form ∠PRQ.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. MAKE SENSE (CONCEPTS) -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)">Phase 3 · Make sense</span>
+        <h2>Circle language &amp; <em>chord–centre theorems</em></h2>
+        <p class="intro">Connect what you observed on the 2D blueprint to the formal proofs, WAEC bracketed reasons, and Pythagoras relations.</p>
+
+        <div class="callout big reveal" id="movement-break">
+          <p><strong>Movement break (45 min mark, 5 minutes — "Human Chord &amp; Peg"):</strong> Stand up. Imagine one classmate at the middle as peg O. Hold out your arms as a straight rope chord; step closer to O and feel the chord widen to a diameter, then step back and feel it shrink. Shake out your shoulders and sit back down.</p>
+        </div>
+
+        <h3 id="concepts-lang">Key geometric language</h3>
+        <ul>
+          <li><strong>Subtends:</strong> Chord AB (or arc AB) <em>subtends</em> angle ∠ACB at point C when two straight segments run from endpoints A and B to meet at C.</li>
+          <li><strong>Concyclic points:</strong> Points that all lie on the <strong>same circumference</strong> are called concyclic.</li>
+          <li><strong>Chord vs Secant vs Tangent:</strong> A <em>chord</em> stops on the rim (two endpoints on the circle); a <em>secant</em> extends past both intersection points; a <em>tangent</em> stays outside and touches the rim at one point only.</li>
+        </ul>
+
+        <div class="callout big reveal" id="chord-theorem-a">
+          <p><strong>Chord Theorem A:</strong> A straight line drawn from the centre of a circle perpendicular to a chord bisects the chord. <em>(WAEC reason: perpendicular from centre bisects chord.)</em></p>
+        </div>
+
+        <div class="ct-proof" id="formal-proof-a">
+          <p><strong>Given:</strong> Circle with centre O, chord AB, and OM ⊥ AB meeting AB at M.</p>
+          <p><strong>To Prove:</strong> AM = MB.</p>
+          <p><strong>Construction:</strong> Join OA and OB.</p>
+          <p><strong>Proof:</strong> In △OAM and △OBM: (1) ∠OMA = ∠OMB = 90° (given OM ⊥ AB); (2) OA = OB (radii of the same circle); (3) OM = OM (common side). Hence △OAM ≡ △OBM (<strong>RHS</strong>), so AM = MB. <em>Proved.</em></p>
+        </div>
+
+        <p><strong>Converse (SSS):</strong> The line joining the centre of a circle to the midpoint of a chord is perpendicular to the chord (proved by <strong>SSS</strong> congruence: OA = OB, AM = BM, OM = OM).</p>
+        <p><strong>Chord Theorem B:</strong> Equal chords of a circle are equidistant from the centre — and conversely, chords equidistant from the centre are equal in length.</p>
+
+        <div class="eq" id="eq-chord" data-hook data-note="Pythagoras links the radius r (hypotenuse), perpendicular centre distance d, and half-chord c ÷ 2.">r² = d² + (c ÷ 2)² &nbsp;·&nbsp; c = 2 × √(r² − d²) &nbsp;·&nbsp; d = √(r² − (c ÷ 2)²)</div>
+
+        <h3>Quick comparison table</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead><tr><th>Feature</th><th>Boundary / Path</th><th>Through O?</th><th>Rim points</th><th>Everyday model</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sector</strong></td><td>2 radii + arc</td><td>Vertex at O</td><td>2 endpoints</td><td>Pizza / cake wedge</td></tr>
+              <tr><td><strong>Segment</strong></td><td>1 chord + arc</td><td>Only if semicircle</td><td>2 endpoints</td><td>Calabash slice</td></tr>
+              <tr><td><strong>Chord</strong></td><td>Finite line inside</td><td>Only if diameter</td><td>2 endpoints</td><td>Timber baffle AB</td></tr>
+              <tr><td><strong>Secant</strong></td><td>Line extending out</td><td>Optional</td><td>2 cut points</td><td>Road cutting roundabout</td></tr>
+              <tr><td><strong>Tangent</strong></td><td>Line outside rim</td><td>Never</td><td>1 touch point</td><td>Wheel touching tarmac</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Stage chord–distance explorer (r = 10.0 m)</h3>
+        <p>Tap a distance pin d from peg O to read the half-chord c/2, full chord c, and geometric limit.</p>
+        <div id="pos-explorer">
+          <div class="ct-track" id="pos-track"></div>
+          <div class="ct-pin-info" id="pos-info" aria-live="polite">Tap a distance pin to inspect the chord length.</div>
+        </div>
+      </section>
+
+      <!-- 5. 2D PAPER.JS PROOF ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof Zoom</span>
+        <h2>Inside the proof: <em>RHS congruence &amp; buried peg</em></h2>
+        <p class="intro">Step through the four RHS congruence locks on △OAM and △OBM, then switch to <strong>Buried Peg</strong> to watch two chord bisectors pinpoint O.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="2D Paper.js proof zoom showing RHS congruence of triangles OAM and OBM and two perpendicular bisectors crossing at buried peg O."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · step through</div>
+            <div class="stage-fallback"><p>The 2D proof zoom could not start on this device.</p></div>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <div class="ct-zcap" id="zoom-caption" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="ct-seg" id="zoom-tabs" role="group" aria-label="Proof view">
+              <button type="button" data-ztab="rhs" aria-pressed="true">RHS Congruence Proof</button>
+              <button type="button" data-ztab="buried-peg" aria-pressed="false">Buried Peg (2 Bisectors)</button>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <label class="ct-slider">Proof step
+              <input type="range" id="zoom-step" min="1" max="4" step="1" value="1" aria-label="Proof step slider">
+              <b id="zoom-step-val">Step 1 / 4</b>
+            </label>
+            <button class="vt-btn zobo" type="button" id="zoom-next">Next step</button>
+            <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each question on paper first, quoting the WAEC reason in brackets, then check your steps.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Oke-Ado stage baffle distance</h4></div>
+          <div class="example-body">
+            <p class="q">On the Oke-Ado circular stage of radius 10 m (centre O), straight baffle chord AB has length 16 m. Calculate the perpendicular distance OM from O to AB.</p>
+            <ol class="steps-sol">
+              <li>Since OM ⊥ AB, OM bisects AB (<em>perpendicular from centre bisects chord</em>), giving half-chord AM: <code>h = 16 ÷ 2 = 8 m</code>.</li>
+              <li>In right-angled △OMA, apply Pythagoras' theorem with OA = 10 m: <code>d = √(10² − 8²) = √(100 − 64) = √36 = 6 m</code>.</li>
+            </ol>
+            <div class="answer-line">OM = 6 m</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Chord length from radius &amp; distance</h4></div>
+          <div class="example-body">
+            <p class="q">A circular courtyard fountain on an architect's scale plan has radius 13 cm. A stone edging chord lies 5 cm from the centre O. Calculate the length of the chord.</p>
+            <ol class="steps-sol">
+              <li>Drop OM ⊥ PQ so OM = 5 cm and PQ = 2 × PM (<em>perpendicular from centre bisects chord</em>).</li>
+              <li>Find half-chord PM: <code>h = √(13² − 5²) = √(169 − 25) = √144 = 12 cm</code>.</li>
+              <li>Double the half-chord to get full chord PQ: <code>c = 2 × 12 cm = 24 cm</code>.</li>
+            </ol>
+            <div class="answer-line">Chord PQ = 24 cm</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Distance between two parallel chords</h4></div>
+          <div class="example-body">
+            <p class="q">Two parallel chords of lengths 16 cm and 12 cm lie on <strong>opposite</strong> sides of the centre O of a circle of radius 10 cm. Find the perpendicular distance between the two chords.</p>
+            <ol class="steps-sol">
+              <li>Half-length of the 16 cm chord: <code>h₁ = 16 ÷ 2 = 8 cm</code>. Distance from O (<em>perpendicular from centre bisects chord</em>): <code>d₁ = √(10² − 8²) = √(100 − 64) = √36 = 6 cm</code>.</li>
+              <li>Half-length of the 12 cm chord: <code>h₂ = 12 ÷ 2 = 6 cm</code>. Distance from O: <code>d₂ = √(10² − 6²) = √(100 − 36) = √64 = 8 cm</code>.</li>
+              <li>Because the chords sit on opposite sides of O, add their distances: <code>D = 6 cm + 8 cm = 14 cm</code>. <em>(Note: on the same side, subtract: 8 − 6 = 2 cm.)</em></li>
+            </ol>
+            <div class="answer-line">Distance between chords = 14 cm</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Radius &amp; isosceles chord angle</h4></div>
+          <div class="example-body">
+            <p class="q">A chord XY of length 30 cm lies 8 cm from the centre O of a circle. Find (a) the radius of the circle, and (b) ∠OXY if ∠XOY = 124°.</p>
+            <ol class="steps-sol">
+              <li>Half-chord XM (<em>perpendicular from centre bisects chord</em>): <code>h = 30 ÷ 2 = 15 cm</code>.</li>
+              <li>Radius OX: <code>r = √(8² + 15²) = √(64 + 225) = √289 = 17 cm</code>.</li>
+              <li>Since OX = OY (radii), △OXY is isosceles, so ∠OXY = ∠OYX: <code>a = (180° − 124°) ÷ 2 = 56° ÷ 2 = 28°</code>.</li>
+            </ol>
+            <div class="answer-line">r = 17 cm · ∠OXY = 28°</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. THE BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · The Bridge</span>
+        <h2>Back to Oke-Ado: <em>recover peg O &amp; check Bola's guess</em></h2>
+        <p class="intro">Use what you proved to settle Uncle Musa's floorplan snag before any concrete is broken.</p>
+        <div class="ct-bridge" id="bridge-card">
+          <button class="vt-btn zobo" type="button" id="bridge-run-bench">Open Recover O on the 2D bench ↑</button>
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 1:</strong> Only the perpendicular from the centre bisects a chord — turning every chord problem into two congruent right-angled triangles with the radius as hypotenuse.</p>
+        </div>
+      </section>
+
+      <!-- 8. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">Twelve original exam-style questions. Tap an option for instant feedback and a full worked explanation.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 12</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 9. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each objective of Lesson 1.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can identify and distinguish chord, diameter, arc, sector, segment, tangent, and secant without mixing them up.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can explain precisely what "chord AB subtends ∠ACB" and "concyclic" mean.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can prove and use the rule that the perpendicular from the centre bisects a chord (and its converse).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can calculate a radius, chord length, or distance from O using r² = d² + (c ÷ 2)².</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can recover the centre of any given circle or circular arc using perpendicular bisectors of two chords.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>A chord of length 16 cm sits 15 cm from the centre O of a circle. Calculate the radius of the circle.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Show your working and reason…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Half-chord (<em>perpendicular from centre bisects chord</em>): <code>h = 16 ÷ 2 = 8 cm</code> <b>(1)</b>.</p>
+              <p>By Pythagoras' theorem: <code>r = √(15² + 8²) = √(225 + 64) = √289 = 17 cm</code> <b>(1)</b>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout tip reveal" id="recall-box">
+          <p><strong>Key terms to check on your blank page:</strong> sector vs segment · chord vs secant vs tangent · meaning of <em>subtend</em> &amp; <em>concyclic</em> · perpendicular from centre bisects chord (RHS) · converse (SSS) · equal chords equidistant from O · r² = d² + (c ÷ 2)².</p>
+        </div>
+      </section>
+
+      <!-- 10. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>Chord Symmetry &amp; Circle Parts</em></h2>
+        <p class="intro">Complete Part A (hands-on tin-lid construction) and Part B (30-mark structured WAEC/NECO paper). Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home investigation</h3>
+        <div class="aq" data-answer="l01-a1">
+          <div class="aq-top"><h4>Locating the hidden centre of a tin lid</h4><span class="marks">Practical task</span></div>
+          <p>Trace round a circular tin lid or small bowl (10–14 cm across) on plain paper without marking the centre. Draw two clearly <strong>non-parallel</strong> chords PQ and RS, construct their perpendicular bisectors (with compasses or careful folding) to pinpoint O, measure radius r, then test three new chords (length c and distance d from O) and check d² + (c/2)² against r².</p>
+          <textarea class="l-textarea" placeholder="Record your r, three trials of (c, d, d² + (c/2)²), and one error source…" aria-label="Part A home investigation answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample results &amp; guide <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Trial</th><th>c (cm)</th><th>c/2 (cm)</th><th>d (cm)</th><th>d² + (c/2)² (cm²)</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>8.0</td><td>4.0</td><td>3.0</td><td>25.0</td></tr>
+                    <tr><td>2</td><td>6.0</td><td>3.0</td><td>4.0</td><td>25.0</td></tr>
+                    <tr><td>3</td><td>9.2</td><td>4.6</td><td>1.9</td><td>24.8</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>For a lid of radius r = 5.0 cm (r² = 25.0 cm²), the two non-parallel bisectors cross cleanly at one point O; smaller d gives larger c; and d² + (c/2)² matches r² within ±0.5 cm². Measuring d along a slightly slanted line instead of a true 90° perpendicular makes d read slightly <strong>too high</strong>, pushing d² + (c/2)² above r².</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l01-b1">
+          <div class="aq-top"><h4>b1. (a) Distinguish clearly between a <em>sector</em> and a <em>segment</em> of a circle. (b) Distinguish between a <em>chord</em> and a <em>secant</em>. (c) Explain what is meant by <em>"chord AB subtends ∠ACB at C"</em>.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) A sector is the region bounded by two radii and an arc, whereas a segment is the region bounded by a chord and an arc. <b>(1)</b></p>
+            <p>(b) A chord is a finite straight line segment joining two points on the circumference, whereas a secant is a straight line that cuts the circle at two points and extends beyond the circumference. <b>(1)</b></p>
+            <p>(c) Two straight line segments drawn from the endpoints A and B of the chord meet at point C to form ∠ACB. <b>(1)</b></p>
+            <p><em>Examiner note:</em> Both boundary pairs are needed in (a); "a slice of a circle" alone earns zero.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b2">
+          <div class="aq-top"><h4>b2. (a) State the theorem connecting equal chords of a circle and their distances from the centre. (b) Straight line OM joins centre O to the midpoint M of chord PQ (not a diameter). Prove that OM ⊥ PQ.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Equal chords of a circle are equidistant from the centre (and conversely, chords equidistant from the centre are equal in length). <b>(1)</b></p>
+            <p>(b) Join OP and OQ. In △OPM and △OQM: OP = OQ (radii of the same circle), PM = QM (given M is the midpoint), and OM = OM (common side), so △OPM ≡ △OQM (<strong>SSS</strong>). <b>(1)</b> Therefore ∠OMP = ∠OMQ; since PMQ is a straight line (angles on a straight line = 180°), ∠OMP = ∠OMQ = 90°, so OM ⊥ PQ. <b>(1)</b></p>
+            <p><em>Examiner note:</em> Using RHS in (b) is circular (90° is what must be proved) and loses both proof marks; SSS must be used.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b3">
+          <div class="aq-top"><h4>b3. Prove that a straight line drawn from the centre of a circle perpendicular to a chord bisects the chord.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Given … To Prove … Construction … Proof …" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Given:</strong> A circle with centre O, chord AB, and OM ⊥ AB meeting AB at M. <strong>To Prove:</strong> AM = MB. <strong>Construction:</strong> Join OA and OB. <b>(1)</b></p>
+            <p><strong>Proof:</strong> In △OAM and △OBM: ∠OMA = ∠OMB = 90° (given OM ⊥ AB) <b>(1)</b>; OA = OB (radii of the same circle) and OM = OM (common side) <b>(1)</b>. Hence △OAM ≡ △OBM (<strong>RHS</strong>), so AM = MB. <em>Proved.</em> <b>(1)</b></p>
+            <p><em>Examiner note:</em> All four headings and explicit naming of RHS are required; "by symmetry" earns at most 1 mark.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b4">
+          <div class="aq-top"><h4>b4. In a circle of centre O and radius 17 cm, two parallel chords PQ = 30 cm and RS = 16 cm are drawn. Calculate, giving reasons, the perpendicular distance between PQ and RS when they lie: (a) on <strong>opposite</strong> sides of O; (b) on the <strong>same</strong> side of O.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Drop OM ⊥ PQ and ON ⊥ RS; each bisects its chord (<em>perpendicular from centre bisects chord</em>), giving half-chords 15 cm and 8 cm. <b>(1)</b></p>
+            <p>Distance OM: <code>a = √(17² − 15²) = √(289 − 225) = √64 = 8 cm</code> <b>(1)</b>.</p>
+            <p>Distance ON: <code>b = √(17² − 8²) = √(289 − 64) = √225 = 15 cm</code>. Opposite sides of O, add: <code>D = 8 cm + 15 cm = 23 cm</code> <b>(1)</b>.</p>
+            <p>(b) On the same side of O, subtract: <code>s = 15 cm − 8 cm = 7 cm</code> <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b5">
+          <div class="aq-top"><h4>b5. In a circle with centre O and radius 15 cm, chord XY lies at a perpendicular distance OM = 9 cm from O. Calculate: (a) chord XY; (b) perimeter of △OXY; (c) area of △OXY. (d) Another chord PQ in the same circle measures 24 cm; state its distance from O, giving a reason.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) … (d) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since OM ⊥ XY, M bisects XY (<em>perpendicular from centre bisects chord</em>). Half-chord XM: <code>h = √(15² − 9²) = √(225 − 81) = √144 = 12 cm</code> <b>(1)</b>. Full chord XY: <code>c = 2 × 12 cm = 24 cm</code> <b>(1)</b>.</p>
+            <p>(b) Radii OX = OY = 15 cm, so perimeter: <code>P = 15 cm + 15 cm + 24 cm = 54 cm</code> <b>(1)</b>.</p>
+            <p>(c) Height OM = 9 cm and base XY = 24 cm: <code>A = (0.5 × 24 cm) × 9 cm = 12 cm × 9 cm = 108 cm²</code> <b>(1)</b>.</p>
+            <p>(d) 9 cm (<em>equal chords of a circle are equidistant from the centre</em>). <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b6">
+          <div class="aq-top"><h4>b6. Kemi tests four chords on a circular drawing of radius r = 10.0 cm (r² = 100.0 cm²): Chord 1 (c = 12.0, d = 8.0), Chord 2 (c = 16.0, d = 6.0), Chord 3 (c = 19.2, d = 2.8), Chord 4 (c = 10.0, d = 9.5). (a) Find c/2 and d² + (c/2)² for all four. (b) Which chord has an error? State whether d is too large or too small and explain why geometrically. (c) Why can perpendicular bisectors of Chords 1 and 2 locate O only if they are non-parallel?</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Half-chords c/2: 6.0, 8.0, 9.6, 5.0 cm <b>(1)</b>; d² + (c/2)²: Chord 1 = 100.0, Chord 2 = 100.0, Chord 3 = 100.0, Chord 4 = 115.25 cm² <b>(1)</b>.</p>
+            <p>(b) Chord 4 contains an error because 115.25 cm² ≠ 100.0 cm² <b>(1)</b>. Recorded d = 9.5 cm is <strong>too large</strong> (true value <code>d = √(100 − 25) = √75 = 8.66 cm</code>); this happens when d is measured along a slanted line rather than a true 90° perpendicular, because the slanted hypotenuse is always longer than the perpendicular leg. <b>(1)</b></p>
+            <p>(c) Non-parallel chords have perpendicular bisectors with different directions that intersect at one unique point O, whereas parallel chords have parallel or coinciding bisectors. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b7">
+          <div class="aq-top"><h4>b7. (a) State <strong>two</strong> precautions taken when using ruler and compasses to locate the centre of a drawn circle from two chords. (b) Explain what happens to the intersection point O if the two chosen chords are nearly parallel (for example, 5° apart).</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two in past tense: compass arcs for each perpendicular bisector were struck with a fixed radius greater than half the chord length <b>(1)</b>; two clearly non-parallel chords were drawn so their bisectors intersected sharply <b>(1)</b> (also accept: a sharp pencil was used and compass hinges were tightened so the radius did not slip).</p>
+            <p>(b) Nearly parallel chords produce bisectors that cross at a very shallow angle, stretching the crossing into a long blur and making the location of O inaccurate. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b8">
+          <div class="aq-top"><h4>b8. On the Oke-Ado circular stage (r = 10 m), fresh mortar hides centre peg O, and Uncle Musa installs a straight timber baffle chord AB of length 16 m. Bola guesses AB sits 4 m from O. (a) Calculate the exact perpendicular distance OM, stating the theorem used. (b) Describe how Kemi can pinpoint buried peg O without digging up the whole mortar slab.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Drop OM ⊥ AB; by <em>perpendicular from centre bisects chord</em>, half-chord: <code>h = 16 ÷ 2 = 8 m</code> <b>(1)</b>. In right-angled △OMA with OA = 10 m: <code>d = √(10² − 8²) = √(100 − 64) = √36 = 6 m</code> (Bola's 4 m guess is 2 m too low). <b>(1)</b></p>
+            <p>(b) Draw any two non-parallel chords across the circular rim and construct their perpendicular bisectors; their single intersection point marks buried peg O. <b>(1)</b></p>
+          </div></details>
+        </div>
+
+        <details class="reveal-box" id="teacher-notes" style="margin-top:22px">
+          <summary>Teacher notes &amp; 80-minute lesson plan <small>for classroom facilitators</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + 2D Paper.js Chord Lab) · <strong>45–50 Active Movement Break</strong> ("Human Chord &amp; Peg") · 50–65 Make Sense · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support with pre-drawn right-triangle templates highlighting radius r as hypotenuse; stretch with parallel-chords same-side vs opposite-side two-case problems.</p>
+            <p><strong>Transversal Competences:</strong> L1 (predicting before testing bisector conditions), L2 (linking geometry vocabulary to clear English explanations and the Ibadan stage layout), L4 (reading 2D vector diagrams and tables), L5 (manipulating live points on Paper.js).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost" href="../../index.html">← Unit Overview</a>
+          <a class="btn btn-tour" href="../lesson-02/index.html">Next: Lesson 2 — Angle at Centre &amp; Semicircle →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

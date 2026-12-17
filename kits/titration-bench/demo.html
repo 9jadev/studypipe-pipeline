@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: titration-bench</title>
+<style>
+  html,body{margin:0;background:#0e1620;color:#e8eef6;font:14px/1.35 sans-serif}
+  .wrap{display:flex;flex-direction:column;min-height:100%}
+  #stage{position:relative;height:clamp(340px,100vw,480px)}
+  #cv{width:100%;height:100%;display:block}
+  .bar{padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px;background:#16212e}
+  .bar b{width:100%;font-size:12px;color:#9fb3c8;font-weight:600}
+  button{background:#26384d;color:#fff;border:0;border-radius:6px;padding:7px 9px;font-size:13px;min-height:34px}
+  button.on{background:#e0762a}
+  pre{margin:0;padding:8px 10px;background:#101a26;font:12px/1.4 monospace;white-space:pre-wrap;word-break:break-word}
+  #checks .pass{color:#7fd88a} #checks .fail{color:#ff7b7b}
+  #pick{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:6px;font-size:12px;visibility:hidden}
+  .stage-zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+  .stage-zoom button{min-height:30px;width:32px;padding:0}
+  .stage-zoom svg{width:16px;height:16px}
+</style>
+</head><body>
+<div class="wrap">
+  <div id="stage"><canvas id="cv"></canvas><div id="pick"></div></div>
+  <pre id="verdict">self-test running…</pre>
+  <div class="bar" id="modes"><b>Mode</b></div>
+  <div class="bar" id="presets"><b>Presets (Expected values from 02-lesson.md)</b></div>
+  <div class="bar" id="ctl"><b>Actions</b></div>
+  <pre id="out"></pre>
+  <pre id="checks"></pre>
+</div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/scene-kit.js"></script>
+<script src="titration-bench.js"></script>
+<script>
+(function () {
+  "use strict";
+  var TB = window.TitrationBench, $ = function (id) { return document.getElementById(id); };
+
+  /* ================= self-test: fresh kit instances driven through the public API ================= */
+  var results = [];
+  function check(name, got, want) {
+    var ok = typeof want === "function" ? !!want(got) : String(got) === String(want);
+    results.push({ name: name, ok: ok, got: got, want: typeof want === "function" ? "(rule)" : want });
+  }
+  function kit(o) { return TB.create(Object.assign({ quality: "low", bench: false }, o)); }
+  function selfTest() {
+    var k, r, i;
+    /* L01 rack */
+    k = kit({ mode: "rack", zobo: true });
+    function T(tube, ind) { return k.action("test", { tube: tube, indicator: ind, instant: true }); }
+    ["hcl", "lime"].forEach(function (t) {
+      r = T(t, "litmus"); check("L01 " + t + " blue litmus", r.blueLitmus, "red"); check("L01 " + t + " red litmus", r.redLitmus, "unchanged");
+      check("L01 " + t + " MO", T(t, "mo").colour, "red"); check("L01 " + t + " PP", T(t, "pp").colour, "colourless");
+    });
+    check("L01 vinegar MO", T("vinegar", "mo").colour, "red"); check("L01 vinegar PP", T("vinegar", "pp").colour, "colourless");
+    r = T("naoh", "litmus"); check("L01 NaOH red litmus", r.redLitmus, "blue");
+    check("L01 NaOH MO", T("naoh", "mo").colour, "yellow"); check("L01 NaOH PP", T("naoh", "pp").colour, "pink");
+    r = T("water", "litmus"); check("L01 water litmus", r.colour + "/" + r.redLitmus + "/" + r.blueLitmus, "purple/unchanged/unchanged");
+    check("L01 water MO", T("water", "mo").colour, "yellow-orange"); check("L01 water PP", T("water", "pp").colour, "colourless");
+    check("L01 zobo acid", T("hcl", "zobo").colour, "red"); check("L01 zobo soapy water", T("soap", "zobo").colour, "greenish-blue");
+    check("L01 zobo strong NaOH", T("naoh", "zobo").colour, "yellow-green");
+    check("L01 allTested (MO+PP on five)", k.reading().allTested, true);
+    /* L02 standard */
+    k = kit({ mode: "standard", solid: "na2co3", mass_g: 5.30 });
+    ["weigh", "dissolve", "transfer", "rinse", "fill", "toMark", "invert", "dilute"].forEach(function (a) { k.action(a, { instant: true }); });
+    r = k.reading();
+    check("L02 Na2CO3 balance", r.fmt.balance, "5.30"); check("L02 Na2CO3 n", r.fmt.n, "0.0500"); check("L02 Na2CO3 C", r.fmt.C, "0.200");
+    check("L02 Na2CO3 rho", r.fmt.rho, "21.2"); check("L02 V", r.fmt.V_dm3, "0.250"); check("L02 dilution 25.0→100", r.fmt.dilutionC, "0.0500");
+    check("L02 primary standard", r.primaryStandard, true);
+    k.setState({ solid: "naoh", mass_g: 4.00 }); r = k.reading();
+    check("L02 NaOH n", r.fmt.n, "0.100"); check("L02 NaOH C", r.fmt.C, "0.400"); check("L02 NaOH rho", r.fmt.rho, "16.0"); check("L02 NaOH not primary", r.primaryStandard, false);
+    k = kit({ mode: "standard", solid: "na2co3", fault: "overshoot" });
+    ["weigh", "dissolve", "transfer", "rinse", "fill", "toMark"].forEach(function (a) { k.action(a, { instant: true }); });
+    r = k.reading(); check("L02 overshoot 2 cm³ → ~0.8 % low", r.fmt.errPct, "-0.8"); check("L02 overshoot flag", r.flags.overshoot, true);
+    /* L03 titrate */
+    k = kit({ mode: "titrate" });
+    var tob = [0, 1, 2, 3].map(function (n) { return k.action("preset", { tobi: n, instant: true }); });
+    check("L03 rough", tob[0].fmt.titre, "20.80"); check("L03 rough overshot", tob[0].overshot, true);
+    check("L03 accurate 1", tob[1].fmt.titre, "20.10"); check("L03 accurate 2", tob[2].fmt.titre, "20.00"); check("L03 accurate 3", tob[3].fmt.titre, "20.10");
+    r = k.reading(); check("L03 mean", r.fmt.mean, "20.07"); check("L03 mean → C", r.fmt.Cmean, "0.0803");
+    k = kit({ mode: "titrate", indicator: "mo" }); k.action("run", { instant: true }); r = k.reading();
+    check("L03 MO run titre", r.fmt.titre, "20.00"); check("L03 MO end colour", r.colour, "orange"); check("L03 MO at end-point", r.atEndpoint, true); check("L03 permanent 30 s", r.permanent, true);
+    k = kit({ mode: "titrate", indicator: "pp" }); k.action("run", { instant: true }); r = k.reading();
+    check("L03 PP run titre", r.fmt.titre, "20.00"); check("L03 PP pink→colourless", r.colour, "colourless");
+    k = kit({ mode: "titrate", indicator: "mo" }); k.action("runTo", { reading: 19.95, instant: true });
+    check("L03 19.95 still yellow", k.reading().colour, "yellow"); k.action("drip", { instant: true });
+    check("L03 drop to 20.00", k.reading().fmt.final, "20.00"); k.action("drip", { instant: true }); check("L03 next drop 20.05 orange", k.reading().colour, "orange");
+    /* L04 pairs */
+    [["hcl-naoh", "20.00", "0.0800", "3.20"], ["hcl-na2co3", "22.50", "0.0450", "4.77"], ["h2so4-naoh", "30.00", "0.0600", "5.88"]].forEach(function (c) {
+      k = kit({ mode: "titrate", pair: c[0], board: true }); k.action("preset", { pair: c[0], instant: true }); r = k.reading();
+      check("L04 " + c[0] + " titre", r.fmt.titre, c[1]); check("L04 " + c[0] + " C", r.fmt.C, c[2]); check("L04 " + c[0] + " rho", r.fmt.rho, c[3]);
+    });
+    /* L05 analysis */
+    [["pellets", { titre: "22.50", C_aliquot: "0.180", massFound: "1.80", pct: "90.0", scaleMoles: "10" }],
+     ["mixture", { titre: "20.00", C_aliquot: "0.0800", massFound: "1.60", pct: "32.0", otherMass: "3.40" }],
+     ["vinegar", { titre: "20.00", C_aliquot: "0.0800", C_original: "0.800", rho: "48.0" }]].forEach(function (c) {
+      k = kit({ mode: "analysis", sample: c[0] });
+      ["dissolve", "pipette", "titrate", "showScaleUp", "calculate"].forEach(function (a) { k.action(a, { instant: true }); });
+      r = k.reading();
+      Object.keys(c[1]).forEach(function (f) { check("L05 " + c[0] + " " + f, r.fmt.analysis[f], c[1][f]); });
+      if (c[0] === "vinegar") check("L05 vinegar uses phenolphthalein", r.indicator, "pp");
+    });
+    /* L06 clinic */
+    function F(f, extra) { k = kit(Object.assign({ mode: "clinic", fault: f }, extra || {})); k.action("run", { instant: true }); return k.reading(); }
+    r = F("none"); check("L06 none titre", r.fmt.titre, "20.00"); check("L06 none C", r.fmt.C, "0.0800");
+    r = F("wetBurette"); check("L06 wet burette exact", r.fmt.titreExact, "22.222"); check("L06 wet burette read", r.fmt.titre, "22.20");
+    check("L06 wet burette C", r.fmt.C, "0.0889"); check("L06 wet burette %", r.fmt.errPct, "11.1"); check("L06 wet burette dir", r.direction, "higher");
+    check("L06 wet pipette dir", F("wetPipette").direction, "lower"); check("L06 funnel left dir (LOW)", F("funnelLeft").direction, "lower");
+    check("L06 bubble dir", F("bubble").direction, "higher"); r = F("overshoot"); check("L06 overshoot dir", r.direction, "higher"); check("L06 overshoot titre", r.fmt.titre, "20.80");
+    r = F("wrongIndicator"); check("L06 PP with Na2CO3 ≈ half", r.titre / 22.50, function (x) { return x > 0.45 && x < 0.55; }); check("L06 wrong indicator dir", r.direction, "lower");
+    check("L06 parallax eye above", F("parallax", { eye_cm: 5 }).direction, "lower"); check("L06 parallax eye below", F("parallax", { eye_cm: -5 }).direction, "higher");
+    check("L06 uncertainty ±0.10 = 0.50 %", F("none").fmt.uncertaintyPct, "0.50");
+    /* contract */
+    k = kit({ mode: "titrate" });
+    check("contract group/parts/update/setState", !!(k.isObject3D && k.group === k && k.parts.burette && k.update === k.tick && typeof k.setState === "function"), true);
+    var tagged = true; Object.keys(k.parts).forEach(function (p) { var o = k.parts[p]; if (o && o.userData.partId !== p) tagged = false; }); check("contract partId tags", tagged, true);
+    check("contract viewFor", !!k.viewFor("burette"), true); check("contract highlight", k.highlight("tap"), true);
+    return results;
+  }
+  try { selfTest(); } catch (e) { results.push({ name: "self-test threw: " + e.message, ok: false, got: "", want: "" }); console.warn(e); }
+  var nPass = results.filter(function (x) { return x.ok; }).length;
+  $("verdict").textContent = (nPass === results.length ? "PASS " : "FAIL ") + nPass + "/" + results.length + " Expected-value checks";
+  $("verdict").style.color = nPass === results.length ? "#7fd88a" : "#ff7b7b";
+  $("checks").innerHTML = results.map(function (x) { return '<span class="' + (x.ok ? "pass" : "fail") + '">' + (x.ok ? "PASS " : "FAIL ") + x.name + " = " + x.got + (x.ok ? "" : " (want " + x.want + ")") + "</span>"; }).join("\n");
+  window.TB_SELFTEST = { pass: nPass, total: results.length, results: results };
+
+  /* ================= live stage ================= */
+  var kitLive = TB.create({ mode: "titrate", labels: false });
+  var stage = SceneKit.createStage({ root: $("stage"), canvas: $("cv"), fov: 32, yaw: 0.28, pitch: 0.16, distance: 3, target: new THREE.Vector3(0, 0.35, 0),
+    portraitPitch: 0.08, adaptiveHeight: false, onFrame: function (dt, t) { kitLive.update(dt, t); dump(); } });
+  window.kit = kitLive; window.demoStage = stage;
+  if (!stage) { $("out").textContent = "WebGL not available: 3D disabled (the self-test above still ran)."; return; }
+  stage.rig.add(kitLive);
+  stage.start();
+
+  function btn(parent, text, fn, cls) {
+    var b = document.createElement("button"); b.textContent = text; if (cls) b.className = cls;
+    b.onclick = function () { fn(b); }; parent.appendChild(b); return b;
+  }
+  var last = "", tick = 0;
+  function dump() {
+    if ((tick++ % 10) !== 0) return;
+    var r = kitLive.reading(), s;
+    if (r.mode === "rack") s = "last: " + (r.last ? r.last.label + " + " + r.last.indicator + " → " + r.last.text : "—") + "\nallTested: " + r.allTested;
+    else if (r.mode === "standard") s = "balance " + r.fmt.balance + " g · n " + r.fmt.n + " mol · C " + r.fmt.C + " mol dm⁻³ · ρ " + r.fmt.rho + " g dm⁻³\nflask " + Math.round(r.flaskVolume) + " cm³ · true C " + r.fmt.Ctrue + " (" + r.fmt.errPct + " %) · flags " + JSON.stringify(r.flags);
+    else {
+      s = "initial " + r.fmt.initial + " · final " + r.fmt.final + " · titre " + r.fmt.titre + " cm³ · colour " + r.colour + " · pH " + r.fmt.pH +
+        "\natEndpoint " + r.atEndpoint + " · overshot " + r.overshot + " · permanent " + r.permanent + " · C(" + r.unknown + ") " + r.fmt.C + " · ρ " + r.fmt.rho +
+        "\nequivalence " + r.equivalence.toFixed(2) + " · end-point " + (r.endpoint != null ? r.endpoint.toFixed(3) : "—") + " · rows " + r.rows.map(function (x) { return x.trial + ":" + x.titre.toFixed(2); }).join(" ") + " · mean " + r.fmt.mean;
+      if (r.mode === "analysis") s += "\n" + JSON.stringify(r.fmt.analysis);
+      if (r.mode === "clinic") s += "\nfault " + r.fault + " · C " + r.fmt.C + " vs true " + r.fmt.Ctrue + " · " + r.fmt.errPct + " % · " + r.direction;
+    }
+    s += "\ntriangles " + kitLive.triangles() + " · draw calls " + kitLive.drawCalls();
+    if (s !== last) { last = s; $("out").textContent = s; }
+  }
+
+  var PRESETS = {
+    rack: [["MO all", function () { ["hcl", "vinegar", "naoh", "lime", "water"].forEach(function (t) { kitLive.action("test", { tube: t, indicator: "mo" }); }); kitLive.finish(); }],
+           ["PP all", function () { ["hcl", "vinegar", "naoh", "lime", "water"].forEach(function (t) { kitLive.action("test", { tube: t, indicator: "pp" }); }); kitLive.finish(); }],
+           ["Litmus all", function () { ["hcl", "vinegar", "naoh", "lime", "water"].forEach(function (t) { kitLive.action("dip", { tube: t }); }); kitLive.finish(); }],
+           ["Zobo", function () { kitLive.setState({ zobo: true }); ["hcl", "soap", "naoh"].forEach(function (t) { kitLive.action("test", { tube: t, indicator: "zobo" }); }); kitLive.finish(); refit(); }]],
+    standard: [["Na₂CO₃ 5.30 g", function () { kitLive.setState({ solid: "na2co3", mass_g: 5.30, fault: "none" }); }],
+               ["NaOH 4.00 g", function () { kitLive.setState({ solid: "naoh", mass_g: 4.00, fault: "none" }); }],
+               ["Overshoot", function () { kitLive.setState({ fault: "overshoot" }); }]],
+    titrate: [["Tobi rough", function () { kitLive.action("preset", { tobi: 0 }); }], ["Tobi 1", function () { kitLive.action("preset", { tobi: 1 }); }],
+              ["Tobi 2", function () { kitLive.action("preset", { tobi: 2 }); }], ["Tobi 3", function () { kitLive.action("preset", { tobi: 3 }); }],
+              ["HCl/NaOH", function () { kitLive.setState({ board: true }); kitLive.action("preset", { pair: "hcl-naoh" }); refit(); }],
+              ["HCl/Na₂CO₃", function () { kitLive.setState({ board: true }); kitLive.action("preset", { pair: "hcl-na2co3" }); refit(); }],
+              ["NaOH/H₂SO₄", function () { kitLive.setState({ board: true }); kitLive.action("preset", { pair: "h2so4-naoh" }); refit(); }]],
+    analysis: ["pellets", "mixture", "vinegar"].map(function (s) { return [s, function () { kitLive.setState({ sample: s }); ["dissolve", "pipette", "titrate", "showScaleUp", "calculate"].forEach(function (a) { kitLive.action(a); }); }]; }),
+    clinic: ["none", "bubble", "wetBurette", "wetPipette", "funnelLeft", "parallax", "overshoot", "wrongIndicator"].map(function (f) { return [f, function () { kitLive.setState({ fault: f }); kitLive.action("run"); }]; })
+  };
+  var ACTIONS = {
+    rack: [["Drop MO", "test", { indicator: "mo" }], ["Drop PP", "test", { indicator: "pp" }], ["Dip litmus", "dip"], ["Clear", "clearRack"]],
+    standard: [["Weigh", "weigh"], ["Dissolve", "dissolve"], ["Transfer", "transfer"], ["Rinse", "rinse"], ["Fill", "fill"], ["To mark", "toMark"], ["Invert", "invert"], ["Dilute", "dilute"]],
+    titrate: [["Rinse", "rinse"], ["Fill", "fill"], ["Run to jet", "runToJet"], ["Funnel out", "removeFunnel"], ["Pipette 25.0", "pipette"], ["Indicator", "addIndicator"],
+              ["Fast", "open", { rate: "fast", by: 5 }], ["Slow", "open", { rate: "slow", by: 0.5 }], ["Drop", "drip"], ["Swirl", "swirl"], ["Read", "read"], ["Record", "record"], ["Refill", "refill"]],
+    analysis: [["Dissolve", "dissolve"], ["Pipette", "pipette"], ["Titrate", "titrate"], ["Scale-up", "showScaleUp"], ["Calculate", "calculate"]],
+    clinic: [["Run", "run"], ["Read", "read"], ["Record", "record"], ["Eye above", null, function () { kitLive.setState({ fault: "parallax", eye_cm: 5 }); kitLive.action("run"); }],
+             ["Eye below", null, function () { kitLive.setState({ fault: "parallax", eye_cm: -5 }); kitLive.action("run"); }]]
+  };
+  function refit() { setTimeout(function () { stage.refit(); }, 30); }
+  function build(mode) {
+    var pr = $("presets"), ct = $("ctl");
+    pr.innerHTML = "<b>Presets (Expected values from 02-lesson.md)</b>"; ct.innerHTML = "<b>Actions</b>";
+    PRESETS[mode].forEach(function (p) { btn(pr, p[0], function () { p[1](); }); });
+    ACTIONS[mode].forEach(function (a) { btn(ct, a[0], function () { if (a[2] && typeof a[2] === "function") a[2](); else kitLive.action(a[1], a[2]); }); });
+    btn(ct, "Reset", function () { kitLive.reset(); });
+    btn(ct, "Labels", function (b) { var on = !kitLive.settings().labels; kitLive.setState({ labels: on }); kitLive.setState({ mode: mode === "rack" ? "standard" : "rack" }); kitLive.setState({ mode: mode }); b.classList.toggle("on", on); refit(); });
+    btn(ct, "Highlight", function () { var ids = Object.keys(kitLive.parts); var id = ids[(build.h = ((build.h || 0) + 1)) % ids.length]; kitLive.highlight(id); showPick(id); });
+  }
+  TB.modes.forEach(function (m) {
+    btn($("modes"), m, function (b) {
+      Array.prototype.forEach.call($("modes").querySelectorAll("button"), function (x) { x.classList.toggle("on", x === b); });
+      kitLive.setState({ mode: m }); build(m); refit();
+    }, m === "titrate" ? "on" : "");
+  });
+  build("titrate");
+
+  // tap a part to highlight it
+  var pick = $("pick"), down = null;
+  function showPick(id) { pick.textContent = id; pick.style.visibility = "visible"; clearTimeout(showPick.t); showPick.t = setTimeout(function () { pick.style.visibility = "hidden"; }, 2200); }
+  $("cv").addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY }; });
+  $("cv").addEventListener("pointerup", function (e) {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return; down = null;
+    var objs = Object.keys(kitLive.parts).map(function (k) { return kitLive.parts[k]; }).filter(Boolean);
+    var hit = stage.pick(e, objs);
+    if (hit) { var id = hit.object.userData.partId; if (kitLive.parts[id]) { kitLive.highlight(id); showPick(id); } }
+  });
+})();
+</script>
+</body></html>

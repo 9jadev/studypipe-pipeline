@@ -1,0 +1,81 @@
+# QA report: topics/ss3-chem-qualitative-analysis
+date: 2026-11-20 08:24
+verdict: PASS
+theme: exam-classic
+lessons checked: 7
+sections checked: 98
+
+## Issues
+- none
+
+## Screenshots (review these visually)
+- topics/ss3-chem-qualitative-analysis/qa/welcome-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-mystery.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-journey.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-explorer.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-master.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-method.png
+- topics/ss3-chem-qualitative-analysis/qa/welcome-99-narrator.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-01-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-02-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-03-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-04-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-05-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-06-99-narrator-spotlight.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-00-hero.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-02-story.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-04-sort.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-07-concepts.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-08-zoom.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-09-examples.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-10-bridge.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-11-quiz.png
+- topics/ss3-chem-qualitative-analysis/qa/lesson-07-99-narrator-spotlight.png

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 4 · Qualitative Analysis · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS3): qualitative analysis of ions, gases and foods, with a 3D analysis bench, a cation and anion matrix, and a full unknown practical.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%23c8281e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l04">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb" id="lesson-crumb">Lesson 1 of 7 · <b>Qualitative Analysis</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal" id="lesson-eyebrow">SS3 Chemistry · Lesson 1 of 7 · 80 minutes</span>
+        <h1 class="display reveal" data-hook id="lesson-title">Qualitative Analysis</h1>
+        <p class="question reveal" id="lesson-question">How do we name an invisible ion?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives"></ul>
+        <div class="l-meta reveal" id="lesson-meta"></div>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable"></div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="ha-big" id="hero-art-big">A · B · C · D · E</div>
+        <div class="ha-sm" id="hero-art-small">Five samples. One bench. Evidence, not guesses.</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="l-main" id="main">
+    <div class="wrap l-layout">
+      <nav class="l-rail" aria-label="Lesson sections">
+        <a href="#donow">Do Now</a>
+        <a href="#story">Story</a>
+        <a href="#wonder">Wonder</a>
+        <a href="#sort">Sort</a>
+        <a href="#practical">Lab</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#zoom">Zoom</a>
+        <a href="#examples">Examples</a>
+        <a href="#bridge">Bridge</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#reflect">Reflect</a>
+        <a href="#assignment">Assignment</a>
+      </nav>
+      <div class="l-content">
+
+        <section class="l-sec" id="donow">
+          <span class="phase">Phase 0 · Warm-up · 5 min</span>
+          <h2>Do Now <small>from memory</small></h2>
+          <p class="lead">Four quick retrieval cards. Answer from memory, then reveal. The links take you back to the lesson that taught it.</p>
+          <div class="donow" id="donow-list"></div>
+          <p class="sheet-note" data-donow-score></p>
+        </section>
+
+        <section class="l-sec" id="story">
+          <span class="phase">Phase 1 · Wonder · 8–10 min</span>
+          <h2>The story <small>the case file opens</small></h2>
+          <div class="stage" id="story-stage">
+            <div class="stage-canvas">
+              <canvas id="story-canvas" aria-label="3D story scene of the water factory and the school laboratory"></canvas>
+            </div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <p class="story-caption" id="story-caption"></p>
+            <div class="stage-bar">
+              <button type="button" class="btn-chip" data-story-prev aria-label="Previous scene">‹</button>
+              <span class="story-count"></span>
+              <button type="button" class="btn-chip" data-story-next aria-label="Next scene">›</button>
+              <button type="button" class="btn-chip" data-story-play>▶ Play story</button>
+              <div class="story-dots" aria-label="Story scenes"></div>
+            </div>
+          </div>
+          <details class="reveal-box" id="story-text">
+            <summary>Read the full dialogue</summary>
+            <div class="reveal-body" id="story-transcript"></div>
+          </details>
+        </section>
+
+        <section class="l-sec" id="wonder">
+          <span class="phase">Wonder Wall</span>
+          <h2>What do you think? <small>pin it before we test</small></h2>
+          <div class="wonder" data-wall="lesson">
+            <p class="wonder-prompt" id="wonder-prompt"></p>
+            <form class="wall-form" id="wonder-form">
+              <input type="text" id="wonder-input" placeholder="Type your idea or question…" aria-label="Your wonder note">
+              <button class="btn btn-ink btn-sm" type="submit" id="wonder-add">Pin note</button>
+            </form>
+            <div class="seed-qs" id="wonder-seeds"></div>
+            <div class="wall" id="wonder-board" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="l-sec" id="sort">
+          <span class="phase">Phase 2 · Investigate · 25 min</span>
+          <h2>Sort it out <small>before the bench</small></h2>
+          <p class="lead" id="sort-intro"></p>
+          <div class="sort" id="an-sort">
+            <div class="sort-tray" id="sort-tray" aria-label="Items to sort"></div>
+            <div class="sort-bins" id="sort-bins"></div>
+            <div class="sort-actions">
+              <button class="btn btn-ink btn-sm" type="button" id="sort-check">Check</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Reset</button>
+              <span class="sort-score" id="sort-score" aria-live="polite"></span>
+            </div>
+            <div class="sort-feedback" id="sort-feedback"></div>
+          </div>
+        </section>
+
+        <section class="l-sec" id="practical">
+          <span class="phase">Phase 2 · Investigate · Virtual bench</span>
+          <h2>The analysis bench <small>make the ions show themselves</small></h2>
+          <p class="lead" id="bench-intro"></p>
+          <div class="methods" id="method-cards"></div>
+          <div class="stage" id="bench-stage">
+            <div class="stage-canvas">
+              <canvas id="bench-canvas" aria-label="3D analysis bench with test tubes, droppers, burner and filter funnel"></canvas>
+            </div>
+            <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+            <div class="an-bench-controls" id="bench-controls"></div>
+            <p class="stage-hint" id="bench-hint" aria-live="polite"></p>
+          </div>
+          <p class="sheet-note" id="results-line">Tests recorded: 0</p>
+          <div class="tbl-wrap">
+            <table class="tbl" id="results-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <details class="reveal-box" id="expected">
+            <summary>Expected results <small>open after you have tried</small></summary>
+            <div class="reveal-body" id="expected-body"></div>
+          </details>
+          <div class="an-aq" id="aq-list"></div>
+        </section>
+
+        <section class="l-sec" id="break">
+          <div class="callout big">
+            <h3>Movement break · 45–50 min</h3>
+            <p>Stand up, roll your shoulders, shake out your hands and take five slow breaths. Look away from the screen at something far across the room. Then come back for the explanation.</p>
+          </div>
+        </section>
+
+        <section class="l-sec" id="concepts">
+          <span class="phase">Phase 3 · Make sense · 15 min</span>
+          <h2>What the evidence means</h2>
+          <div id="defs"></div>
+          <div id="eqs"></div>
+          <div class="callout big" id="big-rule"></div>
+          <div class="tbl-wrap">
+            <table class="tbl" id="props-table"><thead></thead><tbody></tbody></table>
+          </div>
+          <div id="ph-explorer">
+            <h3>Tap a clue</h3>
+            <div class="an-pins" id="ph-track" role="group" aria-label="Concept pins"></div>
+            <div class="an-info" id="ph-info" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="l-sec" id="zoom">
+          <span class="phase">Phase 3 · Zoom</span>
+          <h2>Zoom in <small>what the eye cannot see</small></h2>
+          <p class="lead" id="zoom-intro"></p>
+          <div class="stage" id="zoom-stage">
+            <div class="stage-canvas">
+              <canvas id="zoom-canvas" aria-label="3D particle-level zoom of ions, precipitates and gas tests"></canvas>
+            </div>
+            <div class="counters" id="zoom-counters" aria-live="polite"></div>
+            <div class="an-bench-controls" id="zoom-controls"></div>
+          </div>
+        </section>
+
+        <section class="l-sec" id="examples">
+          <span class="phase">Phase 4 · Apply · 20 min</span>
+          <h2>Worked examples <small>show every line</small></h2>
+          <div id="examples-list"></div>
+        </section>
+
+        <section class="l-sec" id="bridge">
+          <span class="phase">Phase 4 · The Bridge</span>
+          <h2>Solve the case <small>use the evidence</small></h2>
+          <div class="bridge-card" id="bridge-body"></div>
+          <div class="callout big" id="big-idea" style="margin-top:18px;"></div>
+        </section>
+
+        <section class="l-sec" id="quiz">
+          <span class="phase">Phase 4 · Quiz · 12 questions</span>
+          <h2>Check yourself <small>instant feedback</small></h2>
+          <div class="quiz-head"><p class="lead">Choose one option. The explanation appears at once.</p><p class="quiz-score" data-quiz-score></p></div>
+          <div class="quiz" id="quiz-list"></div>
+          <div class="quiz-actions"><button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Reset quiz</button></div>
+        </section>
+
+        <section class="l-sec" id="reflect">
+          <span class="phase">Phase 5 · Reflect · 10 min</span>
+          <h2>How did you do? <small>rate yourself honestly</small></h2>
+          <div class="rate-list" id="rate-list"></div>
+          <div id="exit-ticket"></div>
+          <div id="recall-box"></div>
+        </section>
+
+        <section class="l-sec" id="assignment">
+          <span class="phase">Phase 5 · Assignment · 40 min home</span>
+          <h2>Home assignment <small>practical + 30 marks</small></h2>
+          <div id="assignment-body"></div>
+        </section>
+
+        <section class="l-sec" id="teacher-notes">
+          <h2>For teachers <small>timetable, support and competences</small></h2>
+          <details class="reveal-box" id="teacher-notes-box">
+            <summary>Open the teacher notes</summary>
+            <div class="reveal-body" id="teacher-body"></div>
+          </details>
+        </section>
+
+        <footer class="l-foot">
+          <a class="btn btn-ghost btn-sm" id="prev-lesson" href="../../index.html">← Previous</a>
+          <a class="btn btn-ink btn-sm" id="next-lesson" href="../../index.html">Next lesson →</a>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/analysis-bench.js"></script>
+  <script src="../../assets/js/analysis-zoom.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="../../assets/js/sachet-factory-props.js"></script>
+  <script src="../../assets/js/story-run.js"></script>
+  <script src="../../assets/js/bench-run.js"></script>
+  <script src="../../assets/js/zoom-run.js"></script>
+  <script src="../../assets/js/concept-canvas.js"></script>
+  <script src="../../assets/js/lesson-runtime.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="quiz.js"></script>
+  <script src="data.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

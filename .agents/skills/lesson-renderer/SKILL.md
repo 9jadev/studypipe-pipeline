@@ -39,7 +39,7 @@ topics/<slug>/html/
 │       ├── story-scene.js            # Shared 3D Nigerian character & story stage builder
 │       ├── lesson-kit.js             # Shared inquiry widgets (Do Now, Wonder Wall, Quiz, Rubric, Locked Solutions)
 │       ├── narrator.js               # Nigerian English (en-NG priority) spotlight narrator engine
-│       ├── math-kit.js               # Offline LaTeX renderer & atomic step-by-step calculation explainer (window.StudyMath)
+│       ├── study-math.js             # StudyMath v3 runtime: shows the calculation cards compiled by scripts/compile-math.mjs (KaTeX, offline; parses nothing)
 │       ├── welcome.js                # Welcome Hub tabs, scroll-reveal, myth flip cards
 │       ├── welcome-lab.js            # Welcome Hub Hero 3D Lab (window.StudyLab)
 │       ├── welcome-narration.js      # Welcome Hub guided tour script (window.NARRATION)
@@ -80,10 +80,10 @@ topics/<slug>/html/
 5. Build **every individual lesson (`topics/<slug>/html/lessons/lesson-01/` … `lesson-0N/`)**:
    - Each lesson folder contains `index.html`, `data.js`, `story.js`, `bench.js`, `zoom.js`, `lesson.js`, and `narration.js`.
    - Inside `lessons/lesson-0X/index.html`, reference shared assets via `../../assets/css/*.css` (`fonts.css`, `style.css`, `lesson.css`, `narrator.css`, `math.css`) and `../../assets/js/*.js` (`three.min.js`, `scene-kit.js`, `story-scene.js`, `lesson-kit.js`, `retrieval-bank.js`, `narrator.js`, `math-kit.js`), and link the top nav & footer prev/next buttons to `../../index.html` and sibling lessons (`../lesson-0Y/index.html`).
-   - Run `node scripts/apply-math.mjs topics/<slug>` to ensure `math.css` and `math-kit.js` (`window.StudyMath`) are installed and linked across the Welcome Hub and all lessons so every formula, worked example, quiz explanation, Do Now answer, and assignment solution renders in LaTeX with all calculation steps expanded and an explainer note underneath every line.
+   - Run `node scripts/apply-math.mjs topics/<slug>` (it runs `scripts/compile-math.mjs`) **after the lesson text is final and again after any text edit**. It installs KaTeX (`assets/katex/`), `assets/js/study-math.js` and `math.css`, links them in the Welcome Hub and every lesson, checks every calculation numerically, writes each page's `math.js` and `qa/math-report.md`. If it prints `verdict: FAIL`, fix the lesson text (and the matching `02-lesson.md` / `03-questions.md`) and re-run; never edit `math.js`, never hand-write LaTeX or step notes for calculations. Formula banners (`.eq`) carry their guide in `data-note="…"`.
 6. **Apply the theme:** `node scripts/apply-theme.mjs topics/<slug>` (after every page exists, and again whenever pages are added). It installs `fonts.css` + fonts + `theme.css`, links `theme.css` last on every page, and tokenises any literal colours. Write topic-specific CSS with tokens (`var(--paper-card)`, `rgba(var(--ok-rgb), .1)`, `var(--font-mono)`) so it follows any theme.
 6b. **Explainer videos** (step 5v) are added later by `node scripts/apply-video.mjs topics/<slug>`. It installs `assets/video/`, `assets/js/video-embed.js` and `assets/css/lesson-video.css`, and embeds each video at the start of the lesson's Make Sense section. Keep a `<span class="phase">…Make sense…</span>` label and an `<h2>` in that section so it can be found, and keep `StudyNarrator.pause()` in `narrator.js`.
-7. Run `node scripts/qa.mjs topics/<slug>` to verify the Unit Welcome Hub and all `lessons/lesson-0X/index.html` pages pass offline, theme (theme.css linked, theme fonts load), 3D canvas, StudyMath LaTeX step-by-step calculation, and narrator checks.
+7. Run `node scripts/qa.mjs topics/<slug>` to verify the Unit Welcome Hub and all `lessons/lesson-0X/index.html` pages pass offline, theme (theme.css linked, theme fonts load), 3D canvas, StudyMath calculation cards (compiled `math.js` up to date, KaTeX renders, `qa/math-report.md` verdict PASS), and narrator checks.
 
 ## Keep the bench compact (phone first) — and never reuse a shared class name
 

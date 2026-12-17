@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: soap-works-props</title>
+<style>
+  html,body{margin:0;background:#0e1620;color:#e8eef5;font:13px/1.35 system-ui,sans-serif}
+  .st{position:relative;width:100%;height:58vh;min-height:300px;overflow:hidden}
+  .st canvas{display:block;width:100%;height:100%;touch-action:none}
+  .story-bubble{position:absolute;left:0;top:0;transform:translate(-50%,-100%);max-width:220px;padding:6px 10px;border-radius:12px;background:#fff;color:#1b1813;font:12.5px/1.3 system-ui;opacity:0;pointer-events:none}
+  .story-bubble.on{opacity:1}
+  .story-bubble b{display:block;font-size:11px;color:#7a3418}
+  #ui{padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px}
+  #ui h4{width:100%;margin:6px 0 0;font:600 11px system-ui;color:#9fb2c4;text-transform:uppercase;letter-spacing:.06em}
+  button{min-height:38px;padding:0 10px;border-radius:19px;border:0;background:#35505f;color:#fff;font:600 12.5px system-ui;cursor:pointer}
+  button.on{background:#b4561b}
+  button.act{background:#1f5e8c}
+  #line{padding:4px 10px 14px;font:12px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head><body>
+<div id="st" class="st"><canvas id="sc"></canvas><div class="story-bubble"></div></div>
+<div id="ui"></div>
+<div id="line"></div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/scene-kit.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/story-scene.js"></script>
+<script src="soap-works-props.js"></script>
+<script>
+(function () {
+  var K = window.SoapWorksProps;
+  var QQ = (/[?&]q=(high|low)/.exec(location.search) || [])[1] || "auto", QS = K.quality(QQ);
+  var root = document.getElementById("st"), yard = null, lab = null, cast = null;
+  var NAMES = { sade: "Mama Sade", ngozi: "Mama Sade", kemi: "Mama Kemi", cust2: "Mama Kemi", tobi: "Tobi", uche: "Uche", ayo: "Mr Ayo", amaka: "Mr Ayo" };
+  var story = StoryStage.create({
+    root: root, canvas: document.getElementById("sc"), bubble: root.querySelector(".story-bubble"), beats: [], names: NAMES,
+    setup: function (api) {
+      yard = K.dressYard(api, { quality: QS });
+      lab = K.dressLab(api, { quality: QS });
+      cast = K.cast(api, yard, lab, {});
+      window.__api = api;
+    },
+    onTick: function (api, dt, t) { if (yard) yard.update(dt, t); if (lab) lab.update(dt, t); }
+  });
+  var api = story;
+
+  /* drag to orbit around the current look point (inspection only) */
+  var cur = null, orb = { yaw: 0, pitch: 0 }, drag = null;
+  function shotName(n) {
+    var s = yard.shots[n]; if (!s) return;
+    cur = { pos: new THREE.Vector3().fromArray(s[0]), look: new THREE.Vector3().fromArray(s[1]) }; orb.yaw = 0; orb.pitch = 0;
+    api.shot(s[0], s[1], true);
+  }
+  function applyOrbit() {
+    if (!cur) return;
+    var d = cur.pos.clone().sub(cur.look), r = d.length(), yaw0 = Math.atan2(d.x, d.z), p0 = Math.asin(d.y / r);
+    var y = yaw0 + orb.yaw, p = Math.max(-0.2, Math.min(1.3, p0 + orb.pitch));
+    var pos = [cur.look.x + Math.sin(y) * Math.cos(p) * r, cur.look.y + Math.sin(p) * r, cur.look.z + Math.cos(y) * Math.cos(p) * r];
+    api.shot(pos, cur.look.toArray(), true);
+  }
+  var cv = document.getElementById("sc");
+  cv.addEventListener("pointerdown", function (e) { drag = [e.clientX, e.clientY, orb.yaw, orb.pitch]; });
+  window.addEventListener("pointerup", function () { drag = null; });
+  cv.addEventListener("pointermove", function (e) { if (!drag) return; orb.yaw = drag[2] - (e.clientX - drag[0]) * 0.008; orb.pitch = drag[3] + (e.clientY - drag[1]) * 0.006; applyOrbit(); });
+
+  var ui = document.getElementById("ui");
+  function head(t) { var h = document.createElement("h4"); h.textContent = t; ui.appendChild(h); }
+  function btn(label, fn, cls) { var b = document.createElement("button"); b.textContent = label; if (cls) b.className = cls; b.onclick = function () { fn(b); }; ui.appendChild(b); return b; }
+  var shotBtns = [];
+  function shotBtn(label, n) { var b = btn(label, function () { shotName(n); shotBtns.forEach(function (x) { x.classList.toggle("on", x === b); }); }); shotBtns.push(b); }
+  head("Set 1 · soap yard (drag to orbit)");
+  [["Yard", "yard"], ["Wide", "yardWide"], ["Soap table", "soap"], ["Jerrycan", "jerrycan"], ["Three bottles", "bottles"], ["Sack", "sack"], ["Coal pot", "stove"], ["Kemi's stall", "stall"]].forEach(function (v) { shotBtn(v[0], v[1]); });
+  head("Set 2 · school lab");
+  [["Lab", "lab"], ["Bench", "bench"], ["Burette", "burette"], ["Board", "board"], ["Chart", "chart"], ["Tubes", "tubes"], ["Balance", "balance"], ["Vol. flask", "vflask"]].forEach(function (v) { shotBtn(v[0], v[1]); });
+  head("Story helpers");
+  btn("Pour pellets", function (b) { var on = !b.classList.contains("on"); yard.pour(on); b.classList.toggle("on", on); if (on) api.people.sade.set("work"); }, "act");
+  btn("Cap off", function (b) { var on = !b.classList.contains("on"); yard.capOff(on); b.classList.toggle("on", on); }, "act");
+  btn("Soap firm", function (b) { var on = !b.classList.contains("on"); yard.setSoap(on ? "firm" : "soft"); b.classList.toggle("on", on); }, "act");
+  btn("Sade lifts sack", function (b) { var on = !b.classList.contains("on"); if (on) yard.liftSack(api.people.sade); else { yard.putSack(); api.people.sade.set("idle"); } b.classList.toggle("on", on); }, "act");
+  btn("Titrate to 20.00", function () { lab.resetTitration(0); lab.runTitre(20.0, { rate: 3 }); api.people.tobi.set("work"); }, "act");
+  btn("Reset burette", function () { lab.resetTitration(0); }, "act");
+  btn("Indicator tubes", function (b) { var on = !b.classList.contains("on"); lab.setTubes(on ? ["#e0342a", "#e0342a", "#f2d22e", "#e0342a", "#f2a12e"] : ["#f4f6f8", "#f4f6f8", "#f4f6f8", "#f4f6f8", "#f4f6f8"]); b.classList.toggle("on", on); }, "act");
+  btn("Balance 4.00 g", function (b) { var on = !b.classList.contains("on"); lab.showBoat(on); lab.setBalance(on ? "4.00 g" : "0.00 g"); b.classList.toggle("on", on); }, "act");
+  btn("Board: equation", function (b) { var on = !b.classList.contains("on"); lab.setBoard(on ? ["HCl + NaOH → NaCl + H₂O", "1 mol acid : 1 mol alkali", "n = C × V"] : ["Acid + base → salt + water", "Do not taste. Do not guess.", "Measure."]); b.classList.toggle("on", on); }, "act");
+  btn("Kemi to lab", function (b) { var on = !b.classList.contains("on"); if (on) cast.toLab("kemi"); else cast.toYard("kemi"); b.classList.toggle("on", on); }, "act");
+  btn("Ayo to yard", function (b) { var on = !b.classList.contains("on"); if (on) cast.toYard("ayo"); else cast.toLab("ayo"); b.classList.toggle("on", on); }, "act");
+  btn("Tobi + Uche to lab", function (b) { var on = !b.classList.contains("on"); if (on) { cast.toLab("tobi"); cast.toLab("uche"); } else { cast.toYard("tobi"); cast.toYard("uche"); } b.classList.toggle("on", on); }, "act");
+  btn("Say (Sade)", function () { api.say("sade", "Look at this, Tobi. Greasy, no foam."); api.people.sade.set("talk"); }, "act");
+  btn("Highlight jerrycan", function (b) { var on = !b.classList.contains("on"); api.highlight(on ? "jerrycan" : null); b.classList.toggle("on", on); }, "act");
+  btn(QS === "low" ? "Detail: low → high" : "Detail: high → low", function () { location.search = "?q=" + (QS === "low" ? "high" : "low"); });
+
+  var line = document.getElementById("line"), last = "";
+  function f(x, d) { return x == null || !isFinite(x) ? "–" : x.toFixed(d); }
+  setInterval(function () {
+    if (!yard) return;
+    var r = lab.reading(), ren = api.stage.renderer.info.render;
+    var s = "quality " + QS + "  ·  burette " + f(r.reading, 2) + " cm³  tap " + f(r.tap, 1) + "  flask " + r.colour + (r.ended ? "  END-POINT" : "") +
+      "\nframe: " + ren.calls + " calls, " + ren.triangles + " tris" +
+      "\nSet 1 " + K.triangles(yard.set) + " tris / " + K.drawCalls(yard.set) + " calls  ·  Set 2 " + K.triangles(lab.set) + " tris / " + K.drawCalls(lab.set) + " calls";
+    if (s !== last) { last = s; line.textContent = s; }
+  }, 300);
+  shotName("yard"); shotBtns[0].classList.add("on");
+  window.__kit = K; window.__yard = yard; window.__lab = lab; window.__cast = cast; window.__shot = shotName;
+  window.__budget = function () { return { quality: QS, set1: { tris: K.triangles(yard.set), calls: K.drawCalls(yard.set) }, set2: { tris: K.triangles(lab.set), calls: K.drawCalls(lab.set) } }; };
+  console.log("budget", JSON.stringify(window.__budget()));
+})();
+</script>
+</body></html>

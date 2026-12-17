@@ -103,7 +103,7 @@ window.LESSON_QUIZ = [
     q: "Light travels at 2.25 × 10⁸ m s⁻¹ in liquid X and at 1.80 × 10⁸ m s⁻¹ in glass Y. When a ray passes from liquid X into glass Y with an angle of incidence of 53.1° (sin 53.1° = 0.800), what is the sin of the angle of refraction in glass Y?",
     opts: ["0.480", "0.600", "0.640", "0.750"],
     ans: 2,
-    exp: "Since sin θ₁ / sin θ₂ = v₁ / v₂, we have sin r = sin i × (v₂ / v₁) = 0.800 × (1.80 × 10⁸ / 2.25 × 10⁸) = 0.800 × 0.800 = 0.640."
+    exp: "Since sin θ₁ / sin θ₂ = v₁ / v₂, we have sin r = sin i × (v₂ / v₁) = 0.800 × ((1.80 × 10⁸) / (2.25 × 10⁸)) = 0.800 × 0.800 = 0.640."
   },
   {
     q: "Which of the following graphs gives a straight line passing through the origin whose gradient equals the refractive index n of the glass block?",

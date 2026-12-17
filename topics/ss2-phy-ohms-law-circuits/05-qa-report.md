@@ -1,12 +1,12 @@
 # QA report: topics/ss2-phy-ohms-law-circuits
-date: 2026-11-08 13:35
+date: 2026-11-12 13:57
 verdict: PASS
 theme: editorial-ink
 lessons checked: 5
 sections checked: 61
 
 ## Issues
-- none
+- **WARN** [math] 6 step(s) do too many operations at once and 0 chain(s) show rounding drift (see qa/math-report.md)
 
 ## Notes
 - [lesson-02:video] explainer video OK: 65 lines, world unit, iframe 639px. Deep checks: node .agents/skills/explainer-video/scripts/qa.cjs topics/ss2-phy-ohms-law-circuits/html/lessons/lesson-02/video.html

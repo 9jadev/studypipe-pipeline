@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 3 · Cyclic Quadrilaterals &amp; Concyclic Points · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2): Cyclic quadrilaterals, opposite angles summing to 180°, exterior angle = interior opposite angle, concyclic tests, and the centre-vertex trap.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%233ee6c4' stroke-width='5'/%3E%3Cpolygon points='16,20 46,16 48,46 18,44' fill='none' stroke='%23ffb84d' stroke-width='3.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* Lesson 03 scoped styles — theme tokens only, prefixed .ct- to avoid shell collisions */
+    .ct-nav-sib { display: flex; gap: 3px; align-items: center; }
+    .ct-nav-sib a { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: calc(6px * var(--corner, 1)); color: var(--fg-soft); border: 1px solid transparent; text-decoration: none; }
+    .ct-nav-sib a:hover { border-color: var(--line-strong); color: var(--fg); }
+    .ct-nav-sib a.is-cur { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+    @media (max-width: 520px) { .ct-nav-sib a { padding: 3px 4.5px; font-size: 10.5px; } }
+    @media (max-width: 480px) { .l-nav .offline-pill { display: none; } }
+
+    .hero-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 30%, rgba(var(--teal-rgb), .18), transparent 70%), var(--ink-900); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .hero-art svg { width: 100%; height: auto; max-width: 300px; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .timeline span { padding: 5px 10px; border-radius: 999px; background: rgba(var(--paper-rgb), .07); color: var(--fg-soft); border: 1px solid var(--line); }
+    .timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* Compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+
+    /* Compact 2D Paper.js bench & zoom */
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(290px, 84vw, 390px); }
+    #bench-canvas, #zoom-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 14px; display: block; line-height: 1.2; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    #bench-stage .bench-readout .is-bad b { color: var(--crimson); }
+
+    .ct-ctrl { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ct-seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    @media (min-width: 540px) { .ct-seg { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ct-seg button, .ct-chip { min-height: 36px; padding: 5px 8px; border-radius: calc(10px * var(--corner, 1)); border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; font-family: var(--font-body); }
+    .ct-seg button[aria-pressed="true"], .ct-chip[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .ct-seg button[data-preset="trap-pxoy"][aria-pressed="true"] { background: var(--crimson); color: var(--fg); border-color: var(--crimson); }
+    .ct-chip[disabled] { opacity: .45; cursor: not-allowed; }
+    .ct-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ct-row .ct-chip { flex: 1; min-width: 110px; }
+    .ct-status { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(var(--ok-rgb), .18); color: var(--ok); border: 1px solid rgba(var(--ok-rgb), .45); }
+    .ct-status.bad { background: rgba(var(--crimson-rgb), .2); color: var(--crimson); border-color: rgba(var(--crimson-rgb), .5); }
+    .ct-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .ct-actions .vt-btn { flex: 1; min-width: 108px; }
+    .ct-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); margin: 0; line-height: 1.4; }
+
+    /* Compact results table */
+    #results-table td .rc-sub { display: block; font-size: 10.5px; color: var(--paper-muted); margin-top: 1px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .14); }
+    .ct-sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr, #results-table tbody tr { display: grid; grid-template-columns: 1.45fr .75fr .75fr .85fr .75fr .85fr; padding: 6px 8px; gap: 3px; align-items: center; }
+      #results-table thead tr { background: rgba(var(--paper-ink-rgb), .04); }
+      #results-table tbody tr { border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 12px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* Radial concyclic explorer (#pos-explorer) */
+    .ct-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 520px) { .ct-track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .ct-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 48px; padding: 6px 4px; font-weight: 700; font-size: 12px; line-height: 1.3; cursor: pointer; font-family: var(--font-mono); }
+    .ct-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .ct-pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; min-height: 82px; line-height: 1.5; }
+    .ct-pos-info b { color: var(--crimson); }
+
+    /* Zoom counters & slider */
+    .ct-counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 0; }
+    @media (min-width: 540px) { .ct-counters { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .ct-counter { background: rgba(var(--paper-rgb), .05); border: 1px solid var(--line); border-radius: calc(8px * var(--corner, 1)); padding: 4px 6px; font-family: var(--font-mono); font-size: 10px; color: var(--fg-soft); }
+    .ct-counter b { display: block; color: var(--fg); font-size: 13px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .ct-slider { display: flex; align-items: center; gap: 10px; width: 100%; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); }
+    .ct-slider input { flex: 1; }
+    .ct-zseg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .ct-zsteps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .ct-zseg button, .ct-zsteps button { min-height: 36px; padding: 5px 8px; border-radius: calc(10px * var(--corner, 1)); border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; }
+    .ct-zseg button[aria-pressed="true"], .ct-zsteps button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+
+    /* Formal 4-part WAEC proof box */
+    .ct-proof { background: var(--paper-card); border: 1px solid var(--paper-line); border-left: 4px solid var(--teal); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; font-size: 14.5px; line-height: 1.65; }
+    .ct-proof h3 { margin: 0 0 8px; font-size: 16px; }
+    .ct-proof ol { margin: 6px 0 0; padding-left: 20px; }
+    .ct-proof li { margin-bottom: 6px; }
+
+    /* Bridge */
+    .ct-bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq:first-child { margin-top: 0; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 15px; line-height: 1.4; }
+    .ct-bq .opts { display: flex; flex-direction: column; gap: 7px; }
+    .ct-bq .opts button { min-height: 42px; padding: 8px 12px; border-radius: calc(10px * var(--corner, 1)); border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); background: rgba(var(--ok-rgb), .12); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); background: rgba(var(--crimson-rgb), .12); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 7px 0 0; font-size: 13px; color: var(--fg-soft); display: none; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); font-size: 14.5px; line-height: 1.55; }
+    .vt-verdict.on { display: block; }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l03">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <nav class="ct-nav-sib" aria-label="Lessons 1 to 7">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="index.html" class="is-cur" aria-current="page">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Mathematics · Lesson 3 of 7 · Interactive 2D theorem lab + formal proof · 80 min</span>
+        <h1 class="display reveal" data-hook>Cyclic Quadrilaterals &amp; <em>Concyclic Points</em></h1>
+        <p class="question reveal">Why do opposite canopy corners always add up to 180°, while Bola's centre-peg frame PXOY breaks the rule?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Define <strong>cyclic quadrilateral</strong> and <strong>concyclic points</strong>, and prove from Theorem 1 that opposite angles are supplementary (180°).</span></li>
+          <li><b>02</b><span>Deduce and apply the <strong>exterior-angle rule</strong>: an exterior angle of a cyclic quadrilateral equals the interior opposite angle.</span></li>
+          <li><b>03</b><span>Distinguish genuine cyclic quadrilaterals (<strong>all 4 vertices on the rim</strong>) from non-cyclic shapes touching centre O.</span></li>
+          <li><b>04</b><span>Apply the <strong>converse test</strong> (∠A + ∠C = 180° or ∠ABD = ∠ACD) to prove four points are concyclic.</span></li>
+          <li><b>05</b><span>Combine diameter, central angle, and cyclic-quadrilateral rules in multi-step WAEC and JAMB problems.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Investigate</span><span><b>45–50</b> Concyclic Freeze</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 230" role="img">
+          <circle cx="150" cy="115" r="82" fill="none" stroke="rgba(var(--teal-rgb),.55)" stroke-width="2.2"/>
+          <polygon points="94,54 222,74 196,184 96,174" fill="rgba(var(--teal-rgb),.12)" stroke="var(--fg)" stroke-width="2"/>
+          <line x1="196" y1="184" x2="152" y2="212" stroke="var(--amber)" stroke-width="2" stroke-dasharray="5 3"/>
+          <circle cx="94" cy="54" r="4.5" fill="var(--amber)"/>
+          <circle cx="222" cy="74" r="4.5" fill="var(--fg)"/>
+          <circle cx="196" cy="184" r="4.5" fill="var(--teal)"/>
+          <circle cx="96" cy="174" r="4.5" fill="var(--fg)"/>
+          <text x="80" y="46" fill="var(--amber)" font-family="var(--font-mono)" font-size="12" font-weight="700">P 76°</text>
+          <text x="206" y="196" fill="var(--teal)" font-family="var(--font-mono)" font-size="12" font-weight="700">R 104°</text>
+          <text x="150" y="222" fill="var(--amber)" font-family="var(--font-mono)" font-size="11.5" text-anchor="middle">∠P + ∠R = 180° · ∠SRT = 76°</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Cyclic or trap?</a></li>
+        <li><a href="#practical">Cyclic lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Proof zoom</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#bridge">The bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up your circle toolkit</em></h2>
+        <p class="intro">Four quick retrieval cards from Lessons 1 and 2. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>The 76° canopy &amp; <em>Bola's centre-peg frame</em></h2>
+        <p class="intro">At the Oke-Ado circular stage in Ibadan, four canopy bolts sit on the concrete rim—while Bola sketches an inner bracing frame touching the brass centre peg O. Only one frame obeys the 180° rule.</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story at the Oke-Ado circular stage courtyard and technical drawing studio: Uncle Musa, Kemi, Bola, and Engr. Olatunji debating canopy anchors P, Q, R, S and inner frame PXOY."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado Stage, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story could not start on this device. Read the full dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>full dialogue fallback</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa:</strong> pointing to four steel canopy anchor bolts P, Q, R, S around the stage rim: <em>“Our welder cut corner plate P to 76°. He wants to know corner R directly opposite—plus the exterior brace angle where side QR extends past R to post T.”</em></p>
+            <p><strong>Scene 2 · Kemi:</strong> marking 104° at R and 76° at exterior ∠SRT: <em>“Because all four anchors lie on the circular rim, opposite corners must total 180°, and extending side QR copies corner P straight outside.”</em></p>
+            <p><strong>Scene 3 · Bola:</strong> holding up his chalk sketch of an inner frame PXOY linking rim points P, X, Y straight to centre peg O: <em>“Then my inner bracing frame PXOY works the same way! Corner P is 62°, so opposite corner O must be 118°!”</em></p>
+            <p><strong>Scene 4 · Engr. Olatunji:</strong> shaking his head and drawing a quick central-angle check: <em>“Measure ∠XOY properly, Bola! Since P, X, Y lie on the rim and O is the centre, Theorem 1 forces ∠XOY = 2 × 62° = 124°—not 118°!”</em></p>
+            <p><strong>Scene 5 · Kemi (Studio):</strong> <em>“That's 62° + 124° = 186° ≠ 180°! Only four-corner figures with every single vertex on the circle obey the 180° cyclic law.”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">Why does a four-corner frame on the rim <strong>always</strong> lock opposite corners to 180°—and why does pulling just <strong>one</strong> corner inward to centre O break that lock? Pin your idea.</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think pulling one corner to O breaks 180° because…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">Wait—any four-sided shape inside the circle adds to 180° opposite, right? — Bola</button>
+            <button type="button">No! If one corner sits at O, that corner isn't on the circumference. — Kemi</button>
+            <button type="button">If opposite corners sum to 180°, then the exterior straight-line angle must match the far corner! — Tolu</button>
+            <button type="button">Can two opposite angles of a cyclic quad both be 90°? — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3. SORT GAME -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Cyclic <em>or Trap?</em></h2>
+        <p class="intro">Classify each quadrilateral claim or geometry test. Drag a card into a bin, or tap a card then tap its bin.</p>
+        <div class="sort" id="cyclic-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="cyclic-true" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="True Cyclic Quad Property bin">
+              <h4><i></i>True Cyclic Quad Property</h4><small>always holds when 4 corners lie on the rim</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="trap-false" style="--bc:var(--crimson)" tabindex="0" role="button" aria-label="Non-Cyclic / False Trap bin">
+              <h4><i></i>Non-Cyclic / False Trap</h4><small>missing rim vertex or wrong angle pair</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="concyclic-proof" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Valid Test Proving Points Are Concyclic bin">
+              <h4><i></i>Valid Concyclic Test</h4><small>converse rule proving 4 points share a circle</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-actions">
+            <button class="btn btn-amber btn-sm" type="button" id="sort-check">Check my sort</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Reset</button>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 4. PRACTICAL 2D LAB BENCH -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Paper.js Virtual Lab · 25 min</span>
+        <h2>Cyclic Quadrilateral &amp; <em>Non-Cyclic Trap Bench</em></h2>
+        <p class="intro">Follow the four steps below, record trials in your table, and watch which configurations hold 180°—and which flash red.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method" id="m1"><b>01</b><h4>Drag the 4 rim anchors</h4><p>Move P, Q, R, S on the rim; watch ∠P + ∠R stay at 180°.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Extend side QR → T</h4><p>Compare exterior ∠SRT directly against opposite interior ∠P.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Set diameter side PQ</h4><p>Check ∠PSQ = 90° and finish the cyclic supplement chain.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Spring Trap Mode PXOY</h4><p>Move vertex 4 to centre O; watch 62° + 124° = 186° flash red.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js cyclic quadrilateral proving board with draggable rim vertices P, Q, R, S, exterior ray QR to T, diameter preset, and non-cyclic trap PXOY."></canvas>
+            <div class="stage-label"><i></i>2D Geometry Bench · Cyclic Quad</div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite">
+            <div><span>∠P</span><b id="b-angP">76°</b></div>
+            <div><span>Opp. ∠R</span><b id="b-angR">104°</b></div>
+            <div><span>∠P + ∠R</span><b id="b-sumPR">180°</b></div>
+            <div><span>Ext. ∠SRT</span><b id="b-extSRT">—</b></div>
+          </div>
+          <div class="ct-ctrl">
+            <div class="ct-seg" role="group" aria-label="Bench presets">
+              <button type="button" data-preset="oke-ado" aria-pressed="true">Canopy 76°/104°</button>
+              <button type="button" data-preset="rotated" aria-pressed="false">Rotated Rim</button>
+              <button type="button" data-preset="diameter" aria-pressed="false">Diameter PQ</button>
+              <button type="button" data-preset="trap-pxoy" aria-pressed="false">Trap PXOY</button>
+            </div>
+            <div class="ct-row">
+              <button class="ct-chip" type="button" id="btn-extend-qr" aria-pressed="false">Extend QR → T</button>
+              <button class="ct-chip" type="button" id="btn-show-diag" aria-pressed="false">Diagonals</button>
+              <span class="ct-status ok" id="b-status">CYCLIC ✓</span>
+            </div>
+            <div class="ct-actions">
+              <button class="vt-btn zobo" type="button" id="btn-record">＋ Record trial</button>
+              <button class="vt-btn" type="button" id="btn-reset">Reset</button>
+            </div>
+            <p class="ct-hint" id="bench-hint">Drag P, Q, R, or S along the rim: ∠P + ∠R stays locked at 180°.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px">
+          <table class="tbl" id="results-table">
+            <thead>
+              <tr>
+                <th>Setup</th>
+                <th>∠P (°)</th>
+                <th>∠R (°)</th>
+                <th>Sum (°)</th>
+                <th>∠SRT (°)</th>
+                <th>Cyclic?</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="ct-sheet-note" id="results-line">Trials recorded: 0</p>
+        </div>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected investigation results &amp; diagram precautions <small>open after testing</small></summary>
+          <div class="reveal-body">
+            <ul>
+              <li><strong>Oke-Ado Canopy:</strong> ∠P = 76°, ∠R = 104°, Sum = 180°, ∠SRT = 76°, Cyclic: <strong>Yes</strong>.</li>
+              <li><strong>Rotated Rim Quad:</strong> ∠P = 58°, ∠R = 122°, Sum = 180°, ∠SRT = 58°, Cyclic: <strong>Yes</strong>.</li>
+              <li><strong>Diameter-Side Quad (PQ diameter, ∠PQS = 22°):</strong> ∠PSQ = 90°, ∠P = 68°, ∠R = 112°, Sum = 180°, ∠SRT = 68°, Cyclic: <strong>Yes</strong>.</li>
+              <li><strong>Non-Cyclic Trap (PXOY):</strong> ∠XPY = 62°, facing ∠XOY = 124° (interior reflex 236°), 62° + 124° = 186° ≠ 180°, Cyclic: <strong>No</strong>.</li>
+            </ul>
+            <p><strong>Precautions (past tense):</strong> Every vertex of a suspected cyclic quadrilateral was checked to verify it touched the circumference before applying the 180° rule; opposite pairs were paired diagonally across the quadrilateral rather than along shared sides; exterior angles were drawn only by extending a straight side cleanly past a vertex.</p>
+            <p><strong>Common Errors:</strong> Treating PXOY (with O at the centre) as cyclic gave a false angle (118° instead of 124°, wrong by 6°); summing <em>adjacent</em> angles instead of <em>opposite</em> angles when sides are not parallel produced bogus equations; stopping halfway after finding ∠QPS = 68° on a diameter question left the supplementary partner instead of 112°.</p>
+          </div>
+        </details>
+
+        <h3 style="margin-top:22px">Analysis questions</h3>
+        <div class="aq" data-answer="a1">
+          <div class="aq-top"><h4>1. Locked sum on the rim</h4><span class="marks">2 marks</span></div>
+          <p>When P, Q, R, and S moved along the rim, why did ∠P and ∠R change individually while ∠P + ∠R stayed locked at 180°?</p>
+          <textarea class="l-textarea" placeholder="Write your explanation here…"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>∠P and ∠R stand on the two complementary arcs (minor arc QRS and major arc QPS) that together make the whole circumference (360° at centre O). By Theorem 1, 2∠P + 2∠R = 360°, so as one arc grows the other shrinks by the exact same amount, keeping ∠P + ∠R = 180°.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="a2">
+          <div class="aq-top"><h4>2. Exterior angle match</h4><span class="marks">2 marks</span></div>
+          <p>Why is exterior ∠SRT always identical to interior opposite ∠SPQ?</p>
+          <textarea class="l-textarea" placeholder="Write your explanation here…"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>On straight line QRT, ∠SRT + ∠QRS = 180° (angles on a straight line). Inside cyclic quad PQRS, ∠SPQ + ∠QRS = 180° (opposite angles of a cyclic quadrilateral). Both ∠SRT and ∠SPQ equal 180° − ∠QRS, so ∠SRT = ∠SPQ.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="a3">
+          <div class="aq-top"><h4>3. Why PXOY failed</h4><span class="marks">2 marks</span></div>
+          <p>Why did Bola's frame PXOY fail the 180° test? What theorem <em>does</em> link ∠XPY and ∠XOY?</p>
+          <textarea class="l-textarea" placeholder="Write your explanation here…"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Vertex O sits at the centre of the circle, not on the circumference, so PXOY is not a cyclic quadrilateral. Theorem 1 (angle at centre = 2 × angle at circumference) links them instead: <code>o = 2 × 62° = 124°</code>, giving <code>s = 62° + 124° = 186°</code>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="a4">
+          <div class="aq-top"><h4>4. Cyclic parallelogram?</h4><span class="marks">2 marks</span></div>
+          <p>Can a non-rectangular parallelogram ever be a cyclic quadrilateral? Explain using opposite angles.</p>
+          <textarea class="l-textarea" placeholder="Write your explanation here…"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>No. In any parallelogram, opposite angles are equal (∠A = ∠C). If it were cyclic, opposite angles would also sum to 180° (2∠A = 180°), forcing every corner to equal 90°—which makes it a rectangle.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="a5">
+          <div class="aq-top"><h4>5. Proving concyclic points without a circle</h4><span class="marks">2 marks</span></div>
+          <p>How can you prove four given points A, B, C, D lie on one circle if no circle is drawn?</p>
+          <textarea class="l-textarea" placeholder="Write your explanation here…"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Show any one of three converse tests: (1) a pair of opposite angles sums to 180° (∠A + ∠C = 180°); (2) an exterior angle equals its interior opposite angle; or (3) two angles on the same side of a segment are equal (∠ABD = ∠ACD).</p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- 5. MAKE SENSE -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Phase 3 · Make sense · 15 min</span>
+        <h2>Theorem 2, Exterior Angles &amp; <em>Concyclic Tests</em></h2>
+        <p class="intro">A <strong>cyclic quadrilateral</strong> has all four vertices lying on the same circumference; those four vertices are called <strong>concyclic points</strong>.</p>
+
+        <div class="callout big" id="theorem2-box">
+          <strong>Theorem 2 (Cyclic Quadrilateral):</strong> The opposite angles of a cyclic quadrilateral are supplementary (they add up to <strong>180°</strong>).<br>
+          <small><strong>WAEC reason:</strong> <em>(opposite angles of a cyclic quadrilateral)</em> or <em>(angles in opposite segments are supplementary)</em>.</small>
+        </div>
+
+        <div class="ct-proof">
+          <h3>Formal WAEC 4-Part Proof of Theorem 2</h3>
+          <p><strong>Given:</strong> Cyclic quadrilateral PQRS inscribed in a circle with centre O.<br>
+          <strong>To Prove:</strong> ∠P + ∠R = 180° (and ∠Q + ∠S = 180°).<br>
+          <strong>Construction:</strong> Join radii OQ and OS.</p>
+          <ol>
+            <li>Let <em>x</em> be the central angle ∠QOS facing minor arc QRS (where R sits), and <em>y</em> be the reflex central angle ∠QOS facing major arc QPS (where P sits).</li>
+            <li>By Theorem 1 (<em>angle at centre = 2 × angle at circumference</em>): <em>x</em> = 2∠P and <em>y</em> = 2∠R.</li>
+            <li>Around centre O (<em>angles at a point</em>): <em>x</em> + <em>y</em> = 360°, so 2∠P + 2∠R = 360°.</li>
+            <li>Dividing both sides by 2 gives <strong>∠P + ∠R = 180°</strong>. Similarly, joining OP and OR gives <strong>∠Q + ∠S = 180°</strong>. <em>Proved.</em></li>
+          </ol>
+        </div>
+
+        <div class="callout" style="margin-top:14px">
+          <strong>Corollary (Exterior Angle):</strong> If one side of a cyclic quadrilateral is produced, the exterior angle equals the interior opposite angle (∠SRT = ∠SPQ).<br>
+          <small><strong>WAEC reason:</strong> <em>(exterior angle of a cyclic quadrilateral = interior opposite angle)</em>.</small>
+        </div>
+
+        <div class="callout" style="margin-top:10px">
+          <strong>Converse (Proving Concyclic Points):</strong> Four points lie on one circle if <strong>any</strong> pair of opposite angles sums to 180°, OR an exterior angle equals its interior opposite angle, OR two equal angles stand on the same side of one segment (∠ABD = ∠ACD).
+        </div>
+
+        <div class="eq" data-note="Opposite corners of a cyclic quadrilateral sum to 180° — all four vertices must touch the rim.">
+          <code>∠P + ∠R = 180°</code>
+        </div>
+        <div class="eq" data-note="The second pair of opposite corners also totals 180°.">
+          <code>∠Q + ∠S = 180°</code>
+        </div>
+        <div class="eq" data-note="Extending side QR to T gives an exterior angle equal to the opposite interior corner at P.">
+          <code>∠SRT = ∠SPQ</code>
+        </div>
+
+        <h3 style="margin-top:20px">Comparison: Cyclic vs Centre-Vertex vs General Quad</h3>
+        <div class="table-wrap">
+          <table class="tbl" id="props-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Cyclic Quad (PQRS)</th>
+                <th>Centre-Vertex (PXOY)</th>
+                <th>General Quad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Property"><strong>Vertices on rim</strong></td>
+                <td data-label="Cyclic">All 4 on circumference</td>
+                <td data-label="Centre-Vertex">Only 3 on rim (O at centre)</td>
+                <td data-label="General">Not all on one circle</td>
+              </tr>
+              <tr>
+                <td data-label="Property"><strong>Opposite sum</strong></td>
+                <td data-label="Cyclic">Always 180°</td>
+                <td data-label="Centre-Vertex">3∠P ≠ 180° (except at 60°)</td>
+                <td data-label="General">Not 180° (total 4 angles = 360°)</td>
+              </tr>
+              <tr>
+                <td data-label="Property"><strong>Valid theorem</strong></td>
+                <td data-label="Cyclic">Theorem 2 (opp. angles = 180°)</td>
+                <td data-label="Centre-Vertex">Theorem 1 (∠XOY = 2∠XPY)</td>
+                <td data-label="General">Interior angle sum = 360°</td>
+              </tr>
+              <tr>
+                <td data-label="Property"><strong>Exterior angle</strong></td>
+                <td data-label="Cyclic">Equals interior opposite</td>
+                <td data-label="Centre-Vertex">Does NOT equal opposite</td>
+                <td data-label="General">Only 180° − adjacent</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:22px">Interactive Radial Concyclic Explorer</h3>
+        <p class="intro">Hold P, Q, and S on the r = 10 m stage (∠P = 76°) and slide the fourth vertex V₄ along a ray from O. Watch when ∠P + ∠V₄ hits exactly 180°:</p>
+        <div id="pos-explorer">
+          <div class="ct-track" id="pos-track" role="group" aria-label="Radial distance positions for vertex V4"></div>
+          <div class="ct-pos-info" id="pos-info" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 6. PROOF & CONCYCLIC ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof &amp; Concyclic Zoom</span>
+        <h2>Inside the proof: <em>2∠P + 2∠R = 360°</em></h2>
+        <p class="intro">Step through the three-frame Theorem 2 proof, then switch to the Concyclic Slider to drag vertex V₄ inside, onto, and outside the circle.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="2D Paper.js proof zoom showing radii OQ and OS splitting 360° into 2∠P and 2∠R, exterior angle cancellation, and a concyclic radial slider."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · Theorem 2 &amp; Concyclic</div>
+          </div>
+          <div class="ct-counters" aria-live="polite">
+            <div class="ct-counter"><span>∠P</span><b id="z-c-p">76°</b></div>
+            <div class="ct-counter"><span>∠R / ∠V₄</span><b id="z-c-r">104°</b></div>
+            <div class="ct-counter"><span>2∠P</span><b id="z-c-2p">152°</b></div>
+            <div class="ct-counter"><span>2∠R</span><b id="z-c-2r">208°</b></div>
+            <div class="ct-counter"><span>Sum</span><b id="z-c-sum">180°</b></div>
+            <div class="ct-counter"><span>d / r</span><b id="z-c-dr">1.00</b></div>
+          </div>
+          <div class="ct-ctrl">
+            <div class="ct-zseg" role="group" aria-label="Zoom mode">
+              <button type="button" data-zmode="proof" aria-pressed="true">Theorem 2 Proof</button>
+              <button type="button" data-zmode="concyclic" aria-pressed="false">Concyclic Slider (d / r)</button>
+            </div>
+            <div class="ct-zsteps" id="zoom-proof-bar" role="group" aria-label="Proof steps">
+              <button type="button" data-zstep="1" aria-pressed="true">1 · Radii OQ, OS</button>
+              <button type="button" data-zstep="2" aria-pressed="false">2 · Full 360° turn</button>
+              <button type="button" data-zstep="3" aria-pressed="false">3 · Exterior ∠SRT</button>
+            </div>
+            <div class="ct-slider" id="zoom-concyclic-bar" hidden>
+              <span id="zoom-dr-val">d / r = 1.00</span>
+              <input type="range" id="zoom-dr-slider" min="0" max="1.45" step="0.05" value="1.00" aria-label="Radial ratio d over r for fourth vertex V4">
+            </div>
+            <p class="ct-hint" id="zoom-caption">Step 1: Join OQ and OS. By Theorem 1, central angles at O are 2∠P = 152° and reflex 2∠R = 208°.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Four WAEC &amp; JAMB <em>worked examples</em></h2>
+        <p class="intro">Notice how every numerical step carries a complete bracketed WAEC reason—and watch how Example 3 avoids the half-way diameter trap.</p>
+
+        <article class="ex-card" id="ex1">
+          <div class="ex-head"><span class="ex-tag">Example 1</span><h3>Anchor Canopy &amp; Exterior Brace</h3></div>
+          <p class="ex-q">In cyclic canopy PQRS, ∠SPQ = 76°, and side QR is produced to T. Calculate (a) ∠QRS and (b) exterior angle ∠SRT.</p>
+          <ol class="steps-sol">
+            <li>Use opposite angles of cyclic quad PQRS (<em>opposite angles of a cyclic quadrilateral</em>):<br>
+              <code>r = 180° − 76° = 104°</code></li>
+            <li>On straight line QRT (<em>angles on a straight line</em>, matching ∠SPQ by <em>exterior angle = interior opposite angle</em>):<br>
+              <code>e = 180° − 104° = 76°</code></li>
+          </ol>
+          <p class="answer-line">Answer: <strong>∠QRS = 104°</strong>, <strong>∠SRT = 76°</strong>.</p>
+        </article>
+
+        <article class="ex-card" id="ex2">
+          <div class="ex-head"><span class="ex-tag">Example 2</span><h3>Algebraic Opposite Angles</h3></div>
+          <p class="ex-q">In cyclic quadrilateral KLMN, ∠K = (3y + 14)° and opposite angle ∠M = (2y + 16)°. Calculate y, ∠K, and ∠M.</p>
+          <ol class="steps-sol">
+            <li>Since K and M are opposite angles (<em>opposite angles of a cyclic quadrilateral</em>), (3y + 14) + (2y + 16) = 180, simplifying to 5y + 30 = 180.</li>
+            <li>Solve for y:<br>
+              <code>y = (180 − 30) ÷ 5 = 150 ÷ 5 = 30</code></li>
+            <li>Substitute y = 30 into ∠K:<br>
+              <code>k = 3 × 30° + 14° = 90° + 14° = 104°</code></li>
+            <li>Substitute y = 30 into ∠M (check: 104° + 76° = 180°):<br>
+              <code>m = 2 × 30° + 16° = 60° + 16° = 76°</code></li>
+          </ol>
+          <p class="answer-line">Answer: <strong>y = 30</strong>, <strong>∠K = 104°</strong>, <strong>∠M = 76°</strong>.</p>
+        </article>
+
+        <article class="ex-card" id="ex3">
+          <div class="ex-head"><span class="ex-tag">Example 3</span><h3>Diameter + Cyclic Quad (Avoid the Half-Way Trap)</h3></div>
+          <p class="ex-q">Cyclic quadrilateral WXYZ has WX as a diameter and ∠WXZ = 22°. Calculate, with reasons, ∠ZWX and ∠ZYX.</p>
+          <ol class="steps-sol">
+            <li>Since WX is a diameter, <strong>∠WZX = 90°</strong> (<em>angle in a semicircle</em>).</li>
+            <li>In △WZX, find ∠ZWX (<em>angle sum of a triangle</em>):<br>
+              <code>w = 180° − (90° + 22°) = 180° − 112° = 68°</code></li>
+            <li>Because WXYZ is cyclic and Y sits opposite W (<em>opposite angles of a cyclic quadrilateral</em>):<br>
+              <code>y = 180° − 68° = 112°</code></li>
+          </ol>
+          <p class="answer-line">Answer: <strong>∠ZWX = 68°</strong>, <strong>∠ZYX = 112°</strong>.</p>
+        </article>
+
+        <article class="ex-card" id="ex4">
+          <div class="ex-head"><span class="ex-tag">Example 4</span><h3>Centre Angle + Cyclic Quad</h3></div>
+          <p class="ex-q">Points A, B, C, D lie in order around a circle with centre O, where B lies on the minor arc AC. Given non-reflex ∠AOC = 142°, calculate ∠ADC and ∠ABC.</p>
+          <ol class="steps-sol">
+            <li>Vertex D sits on the major arc facing ∠AOC = 142° (<em>angle at centre = 2 × angle at circumference</em>):<br>
+              <code>d = 142° ÷ 2 = 71°</code></li>
+            <li>Since ABCD is cyclic, ∠ABC is opposite ∠ADC (<em>opposite angles of a cyclic quadrilateral</em>):<br>
+              <code>b = 180° − 71° = 109°</code></li>
+          </ol>
+          <p class="answer-line">Answer: <strong>∠ADC = 71°</strong>, <strong>∠ABC = 109°</strong>.</p>
+        </article>
+      </section>
+
+      <!-- 8. THE BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Solving the Oke-Ado mystery</span>
+        <h2>The Bridge: <em>Canopy PQRS vs Frame PXOY</em></h2>
+        <p class="intro">Use your cyclic rules to audit Uncle Musa's canopy plates and expose why Bola's centre-peg sketch failed.</p>
+        <div class="ct-bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big" id="big-idea" style="margin-top:16px">
+          <strong>The Big Idea:</strong> Opposite angles of a cyclic quadrilateral sum to <strong>180°</strong> (and any exterior angle equals the interior opposite angle)—but <strong>ONLY when all four vertices sit directly on the circumference</strong>.
+        </div>
+      </section>
+
+      <!-- 9. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check your understanding</span>
+        <h2>12-Question <em>WAEC / NECO / JAMB Quiz</em></h2>
+        <p class="intro">Twelve original exam questions on cyclic quadrilaterals and concyclic points, plus two spaced-retrieval questions from Lesson 2.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Try quiz again</button>
+        </div>
+      </section>
+
+      <!-- 10. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How confident do you feel?</h2>
+        <p class="intro">Rate each objective honestly from 1 (need more practice) to 4 (ready for WAEC/JAMB).</p>
+        <ul class="rate-list" id="rate-list">
+          <li data-rate="r1"><span>I can prove ∠P + ∠R = 180° for a cyclic quadrilateral using Theorem 1.</span></li>
+          <li data-rate="r2"><span>I can find an unknown opposite angle or solve an algebraic cyclic-quad equation.</span></li>
+          <li data-rate="r3"><span>I can spot and apply <em>exterior angle = interior opposite angle</em> correctly.</span></li>
+          <li data-rate="r4"><span>I can verify whether all four vertices lie on the rim before using 180° (rejecting O-vertex traps).</span></li>
+          <li data-rate="r5"><span>I can use ∠P + ∠R = 180° or ∠ABD = ∠ACD to test whether four points are concyclic.</span></li>
+        </ul>
+
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>Exit Ticket</h4><span class="marks">2 marks</span></div>
+          <p>In cyclic quadrilateral EFGH, ∠EFG = 83° and side GH is produced to J. Calculate ∠EHG and ∠EHJ, stating reasons.</p>
+          <textarea class="l-textarea" placeholder="Write both angles and their WAEC reasons…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>(1 mark)</strong> By <em>opposite angles of a cyclic quadrilateral</em>: <code>g = 180° − 83° = 97°</code> (giving ∠EHG = 97°).</p>
+            <p><strong>(1 mark)</strong> By <em>angles on a straight line</em> (or <em>exterior angle = interior opposite angle</em>): <code>j = 180° − 97° = 83°</code> (giving ∠EHJ = 83°).</p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- 11. HOME ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Assignment · 40 min at home</span>
+        <h2>Home Investigation &amp; <em>30-Mark WAEC Paper</em></h2>
+
+        <h3>Part A · Home Investigation: Rim Frames vs Centre-Peg Frames</h3>
+        <div class="callout">
+          <strong>Apparatus:</strong> Compass (or circular bowl), plain paper, pencil, ruler, and protractor.<br>
+          1. Draw a circle of radius 7.0 cm and mark centre O.<br>
+          2. Mark four unevenly spaced rim points P, Q, R, S in order, draw cyclic quad PQRS, and extend side QR straight past R to T.<br>
+          3. Measure ∠P, ∠Q, ∠R, ∠S, and exterior ∠SRT with your protractor. Record ∠P + ∠R and ∠Q + ∠S.<br>
+          4. Draw a second figure inside the same circle using rim points P, X, Y and centre O (forming PXOY with P on major arc XY). Measure ∠XPY and facing non-reflex ∠XOY, and record ∠XPY + ∠XOY.
+        </div>
+        <details class="reveal-box" style="margin-top:10px">
+          <summary>Sample results &amp; what a strong answer shows</summary>
+          <div class="reveal-body">
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>Figure</th><th>First (°)</th><th>Facing (°)</th><th>Sum (°)</th><th>Ext. ∠SRT (°)</th><th>Cyclic?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="Figure">Rim quad PQRS (P, R)</td><td data-label="First">74</td><td data-label="Facing">106</td><td data-label="Sum">180</td><td data-label="Ext.">74</td><td data-label="Cyclic">Yes</td></tr>
+                  <tr><td data-label="Figure">Rim quad PQRS (Q, S)</td><td data-label="First">98</td><td data-label="Facing">82</td><td data-label="Sum">180</td><td data-label="Ext.">—</td><td data-label="Cyclic">Yes</td></tr>
+                  <tr><td data-label="Figure">Centre-peg PXOY</td><td data-label="First">52</td><td data-label="Facing">104</td><td data-label="Sum">156</td><td data-label="Ext.">—</td><td data-label="Cyclic">No</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin-top:8px">In PQRS, both opposite pairs sum to 180° within protractor tolerance (±1–2°) and exterior ∠SRT matches ∠P (~74°). In PXOY (with ∠XPY = 52°), the facing central angle is ~104° (twice 52° by Theorem 1), giving ~156° ≠ 180° (avoid choosing ∠XPY = 60°, where 60° + 120° = 180° happens by arithmetic coincidence only). State one drawing error—such as failing to draw ray QRT straight past R.</p>
+          </div>
+        </details>
+
+        <h3 style="margin-top:24px">Part B · Written Exam Paper (30 marks)</h3>
+
+        <div class="aq" data-answer="b1">
+          <div class="aq-top"><h4>b1 · Cyclic Definitions &amp; Exterior-Angle Proof</h4><span class="marks">3 marks</span></div>
+          <p>(a) Define <em>concyclic points</em>. (b) Define a <em>cyclic quadrilateral</em>. (c) In cyclic quadrilateral PQRS, side QR is extended past R to T. Show briefly why ∠SRT = ∠SPQ.</p>
+          <textarea class="l-textarea" placeholder="Write your answers for (a), (b), and (c)…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Points that all lie on the circumference of the same circle. <strong>(1)</strong></p>
+            <p>(b) A quadrilateral whose four vertices all lie on the circumference of a circle. <strong>(1)</strong></p>
+            <p>(c) On straight line QRT, ∠SRT + ∠QRS = 180° (<em>angles on a straight line</em>), and ∠SPQ + ∠QRS = 180° (<em>opposite angles of a cyclic quadrilateral</em>); hence ∠SRT = ∠SPQ. <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> In (b) saying “a quadrilateral inside a circle” without specifying all four vertices on the circumference scores zero.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b2">
+          <div class="aq-top"><h4>b2 · Formal Proof of Theorem 2</h4><span class="marks">4 marks</span></div>
+          <p>Prove that the opposite angles of a cyclic quadrilateral PQRS are supplementary.</p>
+          <textarea class="l-textarea" placeholder="Write Given, To Prove, Construction, and Proof…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Given:</strong> Cyclic quadrilateral PQRS inscribed in a circle with centre O. <strong>To Prove:</strong> ∠P + ∠R = 180°. <strong>Construction:</strong> Join radii OQ and OS. <strong>(1)</strong></p>
+            <p><strong>Proof:</strong> Let central angle ∠QOS facing minor arc QRS be x, and reflex central angle ∠QOS facing major arc QPS be y. By <em>angle at centre = 2 × angle at circumference</em>, x = 2∠P and y = 2∠R. <strong>(1)</strong> Around centre O, x + y = 360° (<em>angles at a point</em>), so 2∠P + 2∠R = 360°. <strong>(1)</strong> Dividing both sides by 2 gives ∠P + ∠R = 180°. <em>Proved.</em> <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> Using Theorem 1 on both arcs and citing <em>angles at a point</em> (x + y = 360°) are essential.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b3">
+          <div class="aq-top"><h4>b3 · Proving Four Points Are Concyclic (Converse)</h4><span class="marks">4 marks</span></div>
+          <p>In convex quadrilateral ABCD, diagonals AC and BD cross at X. Given ∠DAC = 37°, ∠DCA = 48°, and ∠DBC = 37° (with A and B on the same side of CD): (a) prove that A, B, C, and D are concyclic; (b) hence calculate ∠ABC, stating reasons.</p>
+          <textarea class="l-textarea" placeholder="Write your proof and calculation…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Both ∠DAC and ∠DBC stand on the same segment CD on the same side and are equal (37°). <strong>(1)</strong> By the converse of <em>angles in the same segment</em>, points A, B, C, and D lie on the same circle (are concyclic). <strong>(1)</strong></p>
+            <p>(b) In △ADC (<em>angle sum of triangle</em>): <code>d = 180° − (37° + 48°) = 180° − 85° = 95°</code> (giving ∠ADC = 95°). <strong>(1)</strong> Since ABCD is cyclic (<em>opposite angles of a cyclic quadrilateral</em>): <code>b = 180° − 95° = 85°</code> (giving ∠ABC = 85°). <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> In (a) assuming ABCD is cyclic without citing ∠DAC = ∠DBC = 37° earns zero.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b4">
+          <div class="aq-top"><h4>b4 · Diameter + Cyclic Quadrilateral Chain</h4><span class="marks">4 marks</span></div>
+          <p>PQRS is a cyclic quadrilateral in which PQ is a diameter of the circle and ∠PQS = 26°. (a) Calculate ∠PSQ and ∠QPS, giving reasons. (b) Calculate ∠QRS, giving a reason. (c) Why do many students lose the mark on part (b) by answering 64°?</p>
+          <textarea class="l-textarea" placeholder="Show all steps and reasons…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since PQ is a diameter, ∠PSQ = 90° (<em>angle in a semicircle</em>). <strong>(1)</strong> In △PQS (<em>angle sum of triangle</em>): <code>p = 180° − (90° + 26°) = 180° − 116° = 64°</code> (giving ∠QPS = 64°). <strong>(1)</strong></p>
+            <p>(b) In cyclic quadrilateral PQRS, ∠QRS is opposite ∠QPS (<em>opposite angles of a cyclic quadrilateral</em>): <code>r = 180° − 64° = 116°</code>. <strong>(1)</strong></p>
+            <p>(c) They stop after finding ∠QPS = 64° inside △PQS instead of taking its supplement (180° − 64°) for opposite corner R. <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> Error carried forward is allowed from (a) into (b) if the cyclic-quad reason is stated.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b5">
+          <div class="aq-top"><h4>b5 · Algebraic Cyclic Quadrilateral &amp; Exterior Brace</h4><span class="marks">5 marks</span></div>
+          <p>In cyclic quadrilateral EFGH (points in order), ∠E = (3y + 16)° and ∠G = (5y + 4)°. Side EH is extended past H to K, forming exterior angle ∠GHK = (4y + 28)°. Calculate: (a) y; (b) ∠E and ∠G; (c) ∠F and ∠EHG.</p>
+          <textarea class="l-textarea" placeholder="Solve step by step…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) By <em>opposite angles of a cyclic quadrilateral</em>, (3y + 16) + (5y + 4) = 180, so 8y + 20 = 180. <strong>(1)</strong> Solve for y: <code>y = (180 − 20) ÷ 8 = 160 ÷ 8 = 20</code>. <strong>(1)</strong></p>
+            <p>(b) Substitute y = 20 into ∠E: <code>e = 3 × 20° + 16° = 60° + 16° = 76°</code>; and into ∠G: <code>g = 5 × 20° + 4° = 100° + 4° = 104°</code>. <strong>(1)</strong></p>
+            <p>(c) By <em>exterior angle of a cyclic quadrilateral = interior opposite angle</em>, ∠F = ∠GHK: <code>f = 4 × 20° + 28° = 80° + 28° = 108°</code>. <strong>(1)</strong> On straight line EHK (<em>angles on a straight line</em>): <code>h = 180° − 108° = 72°</code> (giving ∠EHG = 72°). <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> Setting 3y + 16 = 5y + 4 loses both marks in (a); error carried forward is permitted into (b) and (c).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b6">
+          <div class="aq-top"><h4>b6 · Radial Concyclic Slider Data Analysis</h4><span class="marks">4 marks</span></div>
+          <p>A circle of radius 10.0 cm passes through P, Q, and S with fixed angle ∠P = 70°. A student slides vertex V₄ along a ray from O and measures ∠V₄ opposite ∠P:</p>
+          <div class="table-wrap" style="margin:8px 0">
+            <table class="tbl">
+              <thead><tr><th>Position of V₄</th><th>OV₄ (cm)</th><th>∠V₄ (°)</th><th>Sum ∠P + ∠V₄ (°)</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Position">Inside circle</td><td data-label="OV4">4.0</td><td data-label="∠V4">128</td><td data-label="Sum">?</td></tr>
+                <tr><td data-label="Position">On the rim</td><td data-label="OV4">10.0</td><td data-label="∠V4">?</td><td data-label="Sum">180</td></tr>
+                <tr><td data-label="Position">Outside circle</td><td data-label="OV4">14.0</td><td data-label="∠V4">94</td><td data-label="Sum">?</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>(a) Calculate the three missing entries. (b) State the rule connecting ∠P + ∠V₄ with whether V₄ lies inside, on, or outside the circle.</p>
+          <textarea class="l-textarea" placeholder="Write the three values and the rule…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Inside sum: <code>a = 70° + 128° = 198°</code> <strong>(1)</strong>; on-rim angle ∠V₄: <code>v = 180° − 70° = 110°</code> <strong>(1)</strong>; outside sum: <code>b = 70° + 94° = 164°</code>. <strong>(1)</strong></p>
+            <p>(b) The sum exceeds 180° when V₄ is inside the circle, equals 180° when V₄ lies on the circle, and is less than 180° when V₄ sits outside the circle. <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> All three transitions (inside &gt; 180°, on rim = 180°, outside &lt; 180°) are needed in (b).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b7">
+          <div class="aq-top"><h4>b7 · Precautions &amp; Cyclic-Rule Errors</h4><span class="marks">3 marks</span></div>
+          <p>(a) State <strong>two</strong> precautions taken when checking cyclic quadrilaterals on a diagram. (b) A student sets adjacent angles ∠P + ∠Q = 180° in a general cyclic quadrilateral PQRS (where PS is not parallel to QR). State why this is wrong and which pairs truly sum to 180°.</p>
+          <textarea class="l-textarea" placeholder="State two precautions in the past tense and explain part (b)…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two, in the past tense: every one of the four vertices was verified to lie directly on the circumference before using the 180° rule <strong>(1)</strong>; diagonally opposite angles were paired rather than adjacent angles <strong>(1)</strong> (also accept: exterior angles were checked along a straight produced side rather than a bent chord).</p>
+            <p>(b) Adjacent angles of a cyclic quadrilateral sum to 180° only when the opposite sides between them are parallel; in general only opposite pairs (∠P + ∠R = 180° and ∠Q + ∠S = 180°) are supplementary. <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> Imperative statements in (a) score zero.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="b8">
+          <div class="aq-top"><h4>b8 · The Bridge: Oke-Ado Canopy vs Bola's Frame PXOY</h4><span class="marks">3 marks</span></div>
+          <p>On the Oke-Ado stage, canopy anchors P, Q, R, and S all sit on the circular rim with ∠P = 76°, and side QR extends past R to post T. Meanwhile Bola draws inner frame PXOY touching centre peg O, with rim angle ∠XPY = 62°, and claims facing corner ∠XOY = 118°. (a) Calculate ∠QRS and exterior brace angle ∠SRT on the true canopy, stating reasons. (b) Calculate the actual facing central angle ∠XOY in PXOY and show numerically why Bola's cyclic claim fails.</p>
+          <textarea class="l-textarea" placeholder="Write both calculations and reasons…"></textarea>
+          <details class="reveal-box solution"><summary>Locked solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) By <em>opposite angles of a cyclic quadrilateral</em>: <code>r = 180° − 76° = 104°</code> (giving ∠QRS = 104°) <strong>(1)</strong>; by <em>exterior angle of a cyclic quadrilateral = interior opposite angle</em> (or <em>angles on a straight line</em>), ∠SRT = 76°. <strong>(1)</strong></p>
+            <p>(b) Since P, X, and Y lie on the circle and O is the centre, Theorem 1 gives facing ∠XOY: <code>o = 2 × 62° = 124°</code>; then <code>s = 62° + 124° = 186°</code> (not 180°, and interior reflex ∠XOY = 236° gives 62° + 236° = 298°), proving PXOY is not cyclic because O is not on the rim. <strong>(1)</strong></p>
+            <p><em>Mark scheme note:</em> Both the correct 124° value and the explicit numerical comparison showing why 180° fails are needed for the final mark.</p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- TEACHER NOTES -->
+      <section class="l-sec" id="teacher-notes">
+        <details class="reveal-box">
+          <summary>Teacher notes · 80-minute lesson plan &amp; differentiation</summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + Cyclic Quad &amp; Trap Bench) · <strong>45–50 Active Movement Break (“Concyclic Freeze”):</strong> four students hold corner cards around a circular chalk ring; when one steps inward to centre O, the class shouts “NOT CYCLIC!” and points to the broken rule; when all four step onto the rim, they shout “180!” and pair up diagonally across the ring · 50–65 Make Sense · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support learners by highlighting diagonally opposite pairs with matching coloured highlighters; stretch fast finishers to prove that any cyclic trapezium must be isosceles.</p>
+            <p><strong>Transversal Competences:</strong> <strong>L1</strong> (testing non-examples/counterexamples), <strong>L3</strong> (verifying structural safety tolerances), <strong>L4</strong> (translating between diagrams, equations, and proofs), <strong>L5</strong> (operating the concyclic radial slider).</p>
+          </div>
+        </details>
+      </section>
+
+      <nav class="l-foot" aria-label="Lesson navigation">
+        <a class="btn btn-ghost" href="../lesson-02/index.html">← Lesson 2 · Angle at Centre</a>
+        <a class="btn btn-amber" href="../lesson-04/index.html">Lesson 4 · Tangents →</a>
+      </nav>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

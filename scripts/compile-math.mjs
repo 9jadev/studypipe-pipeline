@@ -27,8 +27,9 @@ const katex = require("katex");
 const { chromium } = require("playwright");
 
 const args = process.argv.slice(2);
-const topic = path.resolve(args.find((a) => !a.startsWith("--")) || "");
-const pagesArg = (args[args.indexOf("--pages") + 1] || "").split(",").filter(Boolean);
+const topic = path.resolve(args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--pages") || "");
+const pi = args.indexOf("--pages");
+const pagesArg = pi >= 0 ? (args[pi + 1] || "").split(",").filter(Boolean) : [];
 const checkOnly = args.includes("--check");
 const html = path.join(topic, "html");
 if (!fs.existsSync(path.join(html, "index.html"))) { console.error("usage: node scripts/compile-math.mjs topics/<slug> [--pages lesson-02,hub] [--check]"); process.exit(2); }
@@ -95,6 +96,7 @@ function compileEntry(text, where, issues, forceSteps) {
   return { e };
 }
 
+if (!chosen.length) { console.error("No pages matched: nothing was checked."); process.exit(1); }
 const browser = await chromium.launch();
 const report = [];
 let blocking = 0;
@@ -110,11 +112,13 @@ for (const p of chosen) {
   await page.close();
   if (!got) { report.push({ p, fatal: "StudyMath v3 is not loaded on this page" }); blocking++; continue; }
 
-  const issues = [], misses = [], data = { c: {}, p: {} };
+  const issues = [], misses = [], data = { c: {}, p: {}, n: {} };
   for (const text of got.c) {
-    if (!text || !MATHY.test(text)) continue;
+    if (!text) continue;
+    if (!MATHY.test(text)) { data.n[text] = 1; continue; } // a symbol or word, not a calculation: plain on purpose
+    if (text.includes("\\")) { kcheck(text, p.id + " (authored LaTeX)", issues); data.n[text] = 1; continue; } // already LaTeX: must render
     const r = compileEntry(text, p.id, issues, false);
-    if (r.e) data.c[text] = r.e; else misses.push({ text, why: r.miss });
+    if (r.e) data.c[text] = r.e; else { misses.push({ text, why: r.miss }); data.n[text] = 1; }
   }
   for (const text of got.p) {
     const found = chainsInProse(text);
@@ -124,6 +128,8 @@ for (const p of chosen) {
       if (r.e) data.c[f.text] = r.e;
     }
   }
+  // sentence chains in paragraphs that also hold <code>: checked, not displayed as cards
+  for (const text of got.q || []) for (const f of chainsInProse(text)) compileEntry(f.text, p.id + " (solution text)", issues, true);
   for (const tex of got.l) kcheck(tex, p.id + " (authored LaTeX)", issues);
 
   const out = path.join(path.dirname(p.file), "math.js");

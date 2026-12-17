@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: sachet-factory-props</title>
+<style>
+  html,body{margin:0;background:#0e1620;color:#e8eef5;font:13px/1.35 system-ui,sans-serif}
+  .st{position:relative;width:100%;height:58vh;min-height:300px;overflow:hidden}
+  .st canvas{display:block;width:100%;height:100%;touch-action:none}
+  .story-bubble{position:absolute;left:0;top:0;transform:translate(-50%,-100%);max-width:220px;padding:6px 10px;border-radius:12px;background:#fff;color:#1b1813;font:12.5px/1.3 system-ui;opacity:0;pointer-events:none}
+  .story-bubble.on{opacity:1}
+  .story-bubble b{display:block;font-size:11px;color:#125c9e}
+  #ui{padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px}
+  #ui h4{width:100%;margin:6px 0 0;font:600 11px system-ui;color:#9fb2c4;text-transform:uppercase;letter-spacing:.06em}
+  button{min-height:38px;padding:0 10px;border-radius:19px;border:0;background:#35505f;color:#fff;font:600 12.5px system-ui;cursor:pointer}
+  button.on{background:#b4561b}
+  button.act{background:#1f5e8c}
+  #line{padding:4px 10px 14px;font:12px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head><body>
+<div id="st" class="st"><canvas id="sc"></canvas><div class="story-bubble"></div></div>
+<div id="ui"></div>
+<div id="line"></div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/scene-kit.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/story-scene.js"></script>
+<script src="sachet-factory-props.js"></script>
+<script>
+(function () {
+  var K = window.SachetFactoryProps;
+  var QQ = (/[?&]q=(high|low)/.exec(location.search) || [])[1] || "auto", QS = K.quality(QQ);
+  var root = document.getElementById("st"), factory = null, lab = null;
+  var NAMES = { cust2: "Zainab", amaka: "Mr Eze", cust1: "Mallam Audu", ngozi: "Mama Ngozi", chidi: "Chidi" };
+  var api = StoryStage.create({
+    root: root, canvas: document.getElementById("sc"), bubble: root.querySelector(".story-bubble"), beats: [], names: NAMES,
+    setup: function (w) {
+      factory = K.dressFactory(w, { quality: QS });
+      lab = K.dressLab(w, { quality: QS });
+      var chidi = StoryStage.person({ skin: "#8d5524", outfit: "#2b6cb0", pants: "#1c2433", hair: "short" });
+      w.props.market.add(chidi);
+      w.people.chidi = chidi;
+      var spots = factory.spots;
+      if (w.people.cust1) w.people.cust1.position.set(spots.audu[0], spots.audu[1], spots.audu[2]);
+      if (w.people.ngozi) w.people.ngozi.position.set(spots.ngozi[0], spots.ngozi[1], spots.ngozi[2]);
+      if (w.people.cust2) w.people.cust2.position.set(spots.zainab[0], spots.zainab[1], spots.zainab[2]);
+      chidi.position.set(spots.chidi[0], spots.chidi[1], spots.chidi[2]);
+      if (w.people.amaka) {
+        w.props.lab.add(w.people.amaka);
+        w.people.amaka.position.set(lab.spots.eze[0], lab.spots.eze[1], lab.spots.eze[2]);
+      }
+      window.__api = w;
+    },
+    onTick: function (w, dt, t) {
+      if (factory) factory.update(dt, t);
+      if (lab) lab.update(dt, t);
+    }
+  });
+
+  /* drag to orbit around current lookAt point */
+  var cur = null, orb = { yaw: 0, pitch: 0 }, drag = null;
+  function shotName(n) {
+    var s = factory.shots[n]; if (!s) return;
+    cur = { pos: new THREE.Vector3().fromArray(s[0]), look: new THREE.Vector3().fromArray(s[1]) };
+    orb.yaw = 0; orb.pitch = 0;
+    api.shot(s[0], s[1], true);
+  }
+  function applyOrbit() {
+    if (!cur) return;
+    var d = cur.pos.clone().sub(cur.look), r = d.length(), yaw0 = Math.atan2(d.x, d.z), p0 = Math.asin(d.y / r);
+    var y = yaw0 + orb.yaw, p = Math.max(-0.2, Math.min(1.3, p0 + orb.pitch));
+    var pos = [cur.look.x + Math.sin(y) * Math.cos(p) * r, cur.look.y + Math.sin(p) * r, cur.look.z + Math.cos(y) * Math.cos(p) * r];
+    api.shot(pos, cur.look.toArray(), true);
+  }
+  var cv = document.getElementById("sc");
+  cv.addEventListener("pointerdown", function (e) { drag = [e.clientX, e.clientY, orb.yaw, orb.pitch]; });
+  window.addEventListener("pointerup", function () { drag = null; });
+  cv.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    orb.yaw = drag[2] - (e.clientX - drag[0]) * 0.008;
+    orb.pitch = drag[3] + (e.clientY - drag[1]) * 0.006;
+    applyOrbit();
+  });
+
+  var ui = document.getElementById("ui");
+  function head(t) { var h = document.createElement("h4"); h.textContent = t; ui.appendChild(h); }
+  function btn(label, fn, cls) {
+    var b = document.createElement("button"); b.textContent = label;
+    if (cls) b.className = cls; b.onclick = function () { fn(b); };
+    ui.appendChild(b); return b;
+  }
+  var shotBtns = [];
+  function shotBtn(label, n) {
+    var b = btn(label, function () {
+      shotName(n);
+      shotBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+    });
+    shotBtns.push(b);
+  }
+
+  head("Set 1 · Mallam Audu's Factory & Mama Ngozi's Honey Stall (drag to orbit)");
+  [["Factory", "factory"], ["Wide", "factoryWide"], ["Water tank", "waterTank"], ["Sachet crate", "sachets"], ["Powder sack", "powderSack"], ["Drainage", "drainage"], ["Honey stall", "honeyStall"]].forEach(function (v) { shotBtn(v[0], v[1]); });
+
+  head("Set 2 · Mr Eze's SS3 Chemistry Laboratory");
+  [["Lab", "lab"], ["Lab station", "labStation"], ["Test tubes", "tubes"], ["Reagents", "reagents"], ["Bunsen", "bunsen"], ["Chalkboard", "board"]].forEach(function (v) { shotBtn(v[0], v[1]); });
+
+  head("Interactive states");
+  var rustyOn = true, flameOn = true, dripOn = true;
+  btn("Toggle rusty sachets", function (b) { rustyOn = !rustyOn; factory.setRusty(rustyOn); b.classList.toggle("on", !rustyOn); }, "act");
+  btn("Toggle Bunsen flame", function (b) { flameOn = !flameOn; lab.setFlame(flameOn); b.classList.toggle("on", !flameOn); }, "act");
+  btn("Toggle tank drip", function (b) { dripOn = !dripOn; factory.waterTank.setState({ drip: dripOn }); b.classList.toggle("on", !dripOn); }, "act");
+  btn("Highlight water tank", function (b) { var on = !b.classList.contains("on"); api.highlight(on ? "waterTank" : null); b.classList.toggle("on", on); }, "act");
+  btn("Highlight lab station", function (b) { var on = !b.classList.contains("on"); api.highlight(on ? "tubeRack" : null); b.classList.toggle("on", on); }, "act");
+
+  var line = document.getElementById("line"), last = "";
+  setInterval(function () {
+    if (!factory || !lab) return;
+    var ren = api.stage.renderer.info.render;
+    var s = "quality " + QS + "  ·  rusty=" + rustyOn + "  flame=" + flameOn + "  drip=" + dripOn +
+      "\nframe: " + ren.calls + " calls, " + ren.triangles + " tris" +
+      "\nSet 1 " + K.triangles(factory.set) + " tris / " + K.drawCalls(factory.set) + " calls  ·  Set 2 " + K.triangles(lab.set) + " tris / " + K.drawCalls(lab.set) + " calls";
+    if (s !== last) { last = s; line.textContent = s; }
+  }, 300);
+
+  shotName("factory"); shotBtns[0].classList.add("on");
+  window.__kit = K; window.__factory = factory; window.__lab = lab; window.__shot = shotName;
+  window.__budget = function () {
+    return {
+      quality: QS,
+      set1: { tris: K.triangles(factory.set), calls: K.drawCalls(factory.set) },
+      set2: { tris: K.triangles(lab.set), calls: K.drawCalls(lab.set) }
+    };
+  };
+  console.log("budget", JSON.stringify(window.__budget()));
+})();
+</script>
+</body></html>

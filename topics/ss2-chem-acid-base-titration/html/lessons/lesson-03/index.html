@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 3 · The Titration Practical · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2): Acid–base titration apparatus, rinsing rules, meniscus reading to 0.05 cm³, end-point colour changes, and concordant titres.">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* ---- hero art (tokens only) ---- */
+    .tt-hero-art {
+      position: relative;
+      height: 270px;
+      border-radius: var(--radius-lg, 18px);
+      border: 1px solid var(--line-strong);
+      background: radial-gradient(circle at 50% 25%, rgba(var(--teal-rgb), .16), transparent 70%), var(--ink-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 14px;
+    }
+    .tt-hero-art svg { width: 100%; height: auto; max-width: 280px; }
+    .tt-hero-art .glass { stroke: var(--fg-soft); stroke-width: 2; fill: none; }
+    .tt-hero-art .liq { fill: rgba(var(--amber-rgb), .45); }
+    .tt-hero-art .men { stroke: var(--teal); stroke-width: 2.5; fill: none; }
+    .tt-hero-art text { fill: var(--fg); font-family: var(--font-mono); font-size: 12px; }
+    .tt-hero-art text.sm { fill: var(--muted); font-size: 10.5px; }
+
+    /* ---- compact titration bench (phone first) ---- */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 14px; margin: 0; }
+    #method-cards div.method p { font-size: 12.5px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(340px, 100vw, 460px); }
+    #zoom-stage .stage-canvas { height: clamp(300px, 86vw, 400px); }
+    #bench-stage .bench-readout, #zoom-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    .bench-readout div { padding: 5px 6px; }
+    .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bench-readout b { font-size: 13.5px; white-space: nowrap; display: block; line-height: 1.2; font-variant-numeric: tabular-nums; }
+
+    .tt-ctl { padding: 8px 10px; display: grid; gap: 6px; }
+    .tt-top-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; }
+    .tt-ind { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: rgba(255,255,255,.06); border-radius: 999px; padding: 3px; }
+    .tt-ind button { min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--fg-soft); font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 8px; }
+    .tt-ind button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); }
+    .tt-grid5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    @media (max-width: 480px) { .tt-grid5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tt-grid6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    @media (min-width: 560px) { .tt-grid6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .tt-btn { min-height: 38px; padding: 6px 4px; border-radius: calc(10px * var(--corner, 1)); border: 1px solid var(--line-strong); background: rgba(255,255,255,.06); color: var(--fg); font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tt-btn:hover { background: rgba(255,255,255,.12); }
+    .tt-btn[aria-pressed="true"] { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    .tt-btn.pri { background: var(--teal); color: var(--ink-950); border-color: var(--teal); }
+    .tt-ctl .stage-hint { margin: 0; font-size: 12px; line-height: 1.35; }
+
+    #results-table td, #results-table th { padding: 6px 7px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #results-table tr.fresh td { background: rgba(var(--amber-rgb), .12); }
+    .tt-mean-bar { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius); background: var(--paper-card); border: 1px solid var(--paper-line); font-size: 14px; font-family: var(--font-mono); }
+
+    /* ---- 2D Paper.js optional zoom panels ---- */
+    .tt-2d-grid { display: grid; gap: 14px; margin-top: 18px; }
+    @media (min-width: 720px) { .tt-2d-grid { grid-template-columns: 1fr 1fr; } }
+    .tt-2d-card { background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px; }
+    .tt-2d-card h4 { margin: 0 0 6px; font-size: 15px; }
+    .tt-2d-wrap { position: relative; width: 100%; height: 210px; border-radius: 10px; overflow: hidden; background: var(--paper); border: 1px solid var(--paper-line); }
+    .tt-2d-wrap canvas { width: 100%; height: 100%; display: block; }
+    .tt-2d-ctl { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin-top: 8px; font-size: 12.5px; font-family: var(--font-mono); }
+    .tt-2d-out { margin-top: 6px; font-size: 12.5px; color: var(--paper-muted); font-family: var(--font-mono); }
+
+    /* ---- position explorer ---- */
+    .pos-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 44px; padding: 6px 4px; font-weight: 700; font-size: 12.5px; cursor: pointer; font-variant-numeric: tabular-nums; }
+    .pos-pin.ok-pin { border-color: var(--teal); }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; min-height: 84px; }
+    .pos-info b { color: var(--crimson); }
+    .pos-bars { display: grid; gap: 7px; margin-top: 12px; }
+    .pos-bars .pb { display: grid; grid-template-columns: 76px 1fr 92px; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); }
+    .pos-bars .pb i { display: block; height: 14px; border-radius: 999px; background: rgba(var(--paper-ink-rgb), .08); position: relative; overflow: hidden; }
+    .pos-bars .pb i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 999px; background: var(--c, var(--crimson)); transition: width .3s ease; }
+
+    /* ---- model note & bridge ---- */
+    .model-tag { display: block; margin-top: 8px; font-size: 13px; font-style: italic; opacity: .85; }
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 26px); margin-top: 22px; }
+    .bridge-card h4 { margin: 0 0 6px; color: var(--fg); }
+    .bridge-q { margin-top: 14px; }
+    .bridge-q p { margin: 0 0 8px; font-weight: 700; color: var(--fg); }
+    .bridge-q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bridge-q .opts button { min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 700; cursor: pointer; }
+    .bridge-q .opts button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .bridge-q .opts button.ok { box-shadow: 0 0 0 2px var(--ok); }
+    .bridge-q .opts button.no { box-shadow: 0 0 0 2px var(--pink); }
+    .bridge-input { width: 130px; min-height: 42px; padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: rgba(255,255,255,.07); color: var(--fg); font-family: var(--font-mono); font-size: 15px; }
+    .bridge-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); }
+    .bridge-verdict.on { display: block; }
+    .bridge-verdict.bad { background: rgba(var(--crimson-rgb), .14); border-color: var(--crimson); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l03">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 3 of 6 · <b>The Titration Practical</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow">SS2 Chemistry · Lesson 3 of 6 · 80 minutes</span>
+        <h1 class="display" data-hook>The Titration <em>Practical</em></h1>
+        <p class="question">How do we add just enough liquid, one drip at a time, and see exactly when to stop?</p>
+        <ul class="objectives" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Name each piece of titration apparatus and say what it does.</span></li>
+          <li><b>02</b><span>Carry out the correct preparation: rinse, fill, remove the air bubble, pipette, add indicator.</span></li>
+          <li><b>03</b><span>Perform a titration to the first permanent colour change and record readings to 2 d.p.</span></li>
+          <li><b>04</b><span>Tabulate rough and accurate titres, choose concordant titres and find their mean.</span></li>
+          <li><b>05</b><span>Say which colour change to expect, and why, for each indicator and each solution in the burette.</span></li>
+        </ul>
+        <div class="l-meta" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>L1 Predict colour change</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>L3 Lab safety &amp; filler</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>L4 Scale → table → mean</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>L5 Virtual tap &amp; meniscus</span>
+        </div>
+        <nav class="l-switch" aria-label="Lessons in this unit">
+          <a class="home" href="../../index.html">Hub</a>
+          <a href="../lesson-01/index.html">L1</a>
+          <a href="../lesson-02/index.html">L2</a>
+          <a href="index.html" aria-current="page">L3</a>
+          <a href="../lesson-04/index.html">L4</a>
+          <a href="../lesson-05/index.html">L5</a>
+          <a href="../lesson-06/index.html">L6</a>
+        </nav>
+        <div class="hero-cta">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="tt-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 220">
+          <rect x="102" y="10" width="36" height="105" rx="3" class="glass"/>
+          <rect x="104" y="46" width="32" height="67" class="liq"/>
+          <path d="M104 46 Q120 53 136 46" class="men"/>
+          <line x1="102" y1="30" x2="114" y2="30" class="glass"/>
+          <line x1="102" y1="48" x2="114" y2="48" class="glass"/>
+          <line x1="102" y1="66" x2="114" y2="66" class="glass"/>
+          <line x1="102" y1="84" x2="114" y2="84" class="glass"/>
+          <text x="144" y="51">20.00 cm³</text>
+          <text x="144" y="64" class="sm">bottom of meniscus</text>
+          <path d="M116 115 L124 115 L121 135 L119 135 Z" class="glass"/>
+          <circle cx="120" cy="144" r="3" fill="var(--amber)"/>
+          <path d="M98 158 L142 158 L156 202 L84 202 Z" class="glass"/>
+          <path d="M89 186 L151 186 L155 201 L85 201 Z" class="liq"/>
+          <rect x="72" y="204" width="96" height="7" rx="2" fill="var(--fg)"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Sort game</a></li>
+        <li><a href="#practical">Virtual bench</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Meniscus zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+    </nav>
+    <main class="l-main" id="main">
+
+  <!-- Phase 0 · Do Now -->
+  <section class="l-sec" id="donow">
+    <div class="wrap">
+      <span class="phase">Phase 0 · Do Now (5 min)</span>
+      <h2>Quick retrieval from <em>Lessons 1 &amp; 2</em></h2>
+      <p class="lead">Answer each card mentally or on paper, then tap <strong>Reveal answer</strong> to check yourself.</p>
+      <div id="donow-list" class="donow-grid"></div>
+    </div>
+  </section>
+
+  <!-- Phase 1 · Wonder -->
+  <section class="l-sec alt" id="story">
+    <div class="wrap">
+      <span class="phase">Phase 1 · Wonder (10 min)</span>
+      <h2>Tobi's first <em>practice run</em></h2>
+      <p class="lead">We are in the school chemistry laboratory with Tobi, Uche and Mr Ayo. Watch how they measure the strength of Mama Sade's jerrycan alkali.</p>
+      <div class="stage" id="story-stage">
+        <div class="stage-canvas"><canvas id="story-canvas"></canvas></div>
+        <div class="stage-toast" id="story-toast"></div>
+      </div>
+      <details class="reveal-box" id="story-text">
+        <summary>Read the full story dialogue (no-WebGL transcript)</summary>
+        <ol class="story-transcript">
+          <li><strong>Tobi:</strong> "The jerrycan is an alkali. Now how do I measure how strong?"</li>
+          <li><strong>Mr Ayo:</strong> "We use something we know, the standard 0.100 mol dm⁻³ HCl, and we count how much of it just cancels a known volume of the unknown."</li>
+          <li><strong>Uche:</strong> "So pour acid in until it changes colour and then we stop." — <strong>Mr Ayo:</strong> "Too fast: you will fly past the point. We go slowly, drop by drop."</li>
+          <li><strong>Mr Ayo</strong> pipettes 25.0 cm³ of the jerrycan liquid onto a white tile and adds two drops of methyl orange. The liquid is yellow. "Watch the colour as the acid lands."</li>
+          <li><strong>Tobi</strong> swirls and opens the tap; each drip makes a short orange streak that vanishes. Near 20 cm³ the streak stays a moment. "It is nearly there."</li>
+          <li><strong>Mr Ayo:</strong> "The first colour that stays for half a minute: that is the end-point. Read the burette and write it down."</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="l-sec" id="wonder">
+    <div class="wrap">
+      <span class="phase">Phase 1 · Wonder Wall</span>
+      <h2>Why go <em>drop by drop</em> near the end?</h2>
+      <p class="lead">Why must the acid be added drop by drop near the end, and how do we know exactly when to stop?</p>
+      <div id="wonder-wall" class="wonder-wall"></div>
+    </div>
+  </section>
+
+  <!-- Phase 2 · Investigate -->
+  <section class="l-sec alt" id="sort">
+    <div class="wrap">
+      <span class="phase">Phase 2A · Investigate · Sort Game</span>
+      <h2>Right, wrong, or <em>optional</em>?</h2>
+      <p class="lead">Drag each laboratory step (or tap a card, then tap a bin) into <strong>Do</strong>, <strong>Don't</strong>, or <strong>Optional</strong>.</p>
+      <div class="sort" id="titration-sort">
+        <div class="sort-tray" id="sort-tray"></div>
+        <div class="sort-bins">
+          <div class="bin" data-bin="do" tabindex="0"><h4>✓ Do</h4><div class="drop"></div></div>
+          <div class="bin" data-bin="dont" tabindex="0"><h4>✗ Don't</h4><div class="drop"></div></div>
+          <div class="bin" data-bin="optional" tabindex="0"><h4>⚡ Optional (recommended)</h4><div class="drop"></div></div>
+        </div>
+        <div class="sort-bar">
+          <button type="button" class="btn pri" id="sort-check">Check answers</button>
+          <button type="button" class="btn" id="sort-reset">Reset</button>
+          <span class="sort-score" id="sort-score" aria-live="polite"></span>
+        </div>
+        <div class="sort-fb" id="sort-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="practical">
+    <div class="wrap">
+      <span class="phase">Phase 2B · Investigate · Virtual Bench (25 min)</span>
+      <h2>Run the <em>titration bench</em></h2>
+      <p class="lead">Follow the four method cards below. Record one rough run and at least two accurate runs within <strong>0.10 cm³</strong>.</p>
+
+      <div class="methods" id="method-cards">
+        <div class="method now" id="m1"><b>01</b><h4>Prepare burette</h4><p>Rinse with HCl, fill, clear jet bubble, remove funnel.</p></div>
+        <div class="method" id="m2"><b>02</b><h4>Pipette &amp; indicator</h4><p>Rinse pipette, run 25.0 cm³ alkali, add 2 drops indicator.</p></div>
+        <div class="method" id="m3"><b>03</b><h4>Titrate &amp; swirl</h4><p>Run fast, then drop by drop to first permanent colour.</p></div>
+        <div class="method" id="m4"><b>04</b><h4>Repeat &amp; average</h4><p>Record to 0.05 cm³; average concordant runs within 0.10 cm³.</p></div>
+      </div>
+
+      <div class="stage" id="bench-stage">
+        <div class="stage-canvas"><canvas id="bench-canvas"></canvas></div>
+        <div class="stage-toast" id="bench-toast"></div>
+        <div class="bench-readout" id="bench-readout">
+          <div><span>Reading / cm³</span><b>0.00</b></div>
+          <div class="hot"><span>Titre / cm³</span><b>0.00</b></div>
+          <div><span>Colour</span><b>—</b></div>
+          <div><span>n(HCl) / mol</span><b>0.000</b></div>
+        </div>
+        <div class="tt-ctl">
+          <div class="tt-top-row">
+            <div class="tt-ind" id="bench-ind" role="group" aria-label="Indicator choice">
+              <button type="button" data-ind="mo" aria-pressed="true">Methyl orange</button>
+              <button type="button" data-ind="pp" aria-pressed="false">Phenolphthalein</button>
+            </div>
+            <button type="button" class="tt-btn" id="btn-reset">Reset</button>
+          </div>
+          <div class="tt-grid5" role="group" aria-label="Preparation controls">
+            <button type="button" class="tt-btn" id="btn-rinse">Rinse</button>
+            <button type="button" class="tt-btn" id="btn-fill">Fill</button>
+            <button type="button" class="tt-btn" id="btn-jet">Run to jet</button>
+            <button type="button" class="tt-btn" id="btn-pipette">Pipette 25.0</button>
+            <button type="button" class="tt-btn" id="btn-ind">Indicator</button>
+          </div>
+          <div class="tt-grid6" role="group" aria-label="Titration tap controls">
+            <button type="button" class="tt-btn" id="btn-fast" aria-pressed="false">Fast</button>
+            <button type="button" class="tt-btn" id="btn-slow" aria-pressed="false">Slow</button>
+            <button type="button" class="tt-btn" id="btn-drop">1 drop</button>
+            <button type="button" class="tt-btn" id="btn-swirl">Swirl</button>
+            <button type="button" class="tt-btn" id="btn-read">Read</button>
+            <button type="button" class="tt-btn pri" id="btn-record">Record</button>
+          </div>
+          <p class="stage-hint" id="bench-hint">Start with Rinse → Fill → Run to jet → Pipette 25.0 → Indicator, then titrate.</p>
+        </div>
+      </div>
+
+      <h3>Your titre table</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="results-table">
+          <thead>
+            <tr><th>Trial</th><th>Final / cm³</th><th>Initial / cm³</th><th>Titre / cm³</th><th>End-point colour</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="tt-mean-bar" id="results-mean">Concordant mean: —</div>
+
+      <div class="graph-card" id="graph-card">
+        <div class="graph-head">
+          <h4>Live Titre Dot Plot (Rough vs Accurate)</h4>
+          <span class="graph-badge wait" id="graph-badge">0 trials</span>
+        </div>
+        <div id="titre-graph" class="graph-box"></div>
+        <p class="graph-note" id="graph-note"></p>
+      </div>
+
+      <details class="reveal-box" id="expected">
+        <summary>Expected class &amp; Tobi's practice titres</summary>
+        <p>Tobi's practice runs with 0.100 mol dm⁻³ HCl against 25.0 cm³ of the jerrycan alkali (methyl orange): rough <strong>20.80 cm³</strong> (overshot), then accurate runs <strong>20.10</strong>, <strong>20.00</strong>, and <strong>20.10 cm³</strong> → concordant mean <strong>20.07 cm³</strong>. Mr Ayo's class value is <strong>20.00 cm³</strong>. With phenolphthalein, the same alkali turns from pink to colourless at the same 20.00 cm³ end-point.</p>
+      </details>
+
+      <h3>Precautions &amp; sources of error</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4>Precautions (past tense)</h4>
+          <ul>
+            <li>The burette and pipette were rinsed with the solutions they held; the conical flask was rinsed with distilled water only.</li>
+            <li>The funnel was removed and the jet filled before the initial reading was taken.</li>
+            <li>The pipette was filled to the mark with a filler, never by mouth.</li>
+            <li>The flask was swirled continuously on a white tile, and acid was added drop by drop near the end-point.</li>
+            <li>Readings were taken at eye level at the bottom of the meniscus to 0.05 cm³.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Sources of error (with direction)</h4>
+          <ul>
+            <li><strong>Air bubble in the jet:</strong> titre too high (liquid fills the bubble space).</li>
+            <li><strong>Overshooting the end-point:</strong> titre too high.</li>
+            <li><strong>Wet burette (not rinsed with acid):</strong> acid is diluted, so titre is too high.</li>
+            <li><strong>Parallax (wrong eye level):</strong> reading too high or too low.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Bench analysis questions (5)</h3>
+      <div class="aq-list">
+        <div class="aq" data-answer="l03-an1">
+          <div class="aq-top"><h4>1. Why was the conical flask rinsed only with distilled water?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 1"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>A film of distilled water does not change the number of moles of alkali delivered by the pipette, whereas rinsing with alkali would add extra, unmeasured moles.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l03-an2">
+          <div class="aq-top"><h4>2. Why was the first titration treated as a rough guide?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 2"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>The rough run is done quickly to find the approximate end-point so later accurate runs can slow down to drop-by-drop about 2 cm³ before that volume. Because it is usually overshot, it is left out of the mean.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l03-an3">
+          <div class="aq-top"><h4>3. What does "first permanent colour change" mean?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 3"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>It is the earliest colour change that does not fade back when the flask is swirled and remains steady for at least 30 seconds.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l03-an4">
+          <div class="aq-top"><h4>4. Why were two or three titres within 0.10 cm³ needed?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 4"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Concordant titres within 0.10 cm³ show that the measurement is repeatable and free of gross overshooting or air-bubble errors, giving a reliable mean.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l03-an5">
+          <div class="aq-top"><h4>5. Which solution was in the burette, and why does that matter for the colour change?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 5"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Hydrochloric acid was in the burette and the alkali was in the flask, so the mixture moved from alkaline to neutral/acidic: methyl orange changed from yellow to orange (not red to orange).</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 45-min Movement Break -->
+  <section class="l-sec alt">
+    <div class="wrap">
+      <div class="callout">
+        <strong>45-minute Movement Break (5 min):</strong> Stand up, roll your shoulders back, and mime swirling a conical flask with your right hand while your left hand controls an imaginary burette tap. Shake out your hands, then sit back down for Phase 3!
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 3 · Make Sense -->
+  <section class="l-sec" id="concepts">
+    <div class="wrap">
+      <span class="phase">Phase 3 · Make sense (15 min)</span>
+      <h2>Key terms, <em>colour direction</em> &amp; apparatus</h2>
+
+      <div class="def-grid">
+        <div class="def"><h4>Titration</h4><p>Adding one solution from a burette to a measured volume of another until the reaction is just complete.</p></div>
+        <div class="def"><h4>Titre</h4><p>The volume delivered from the burette (final reading minus initial reading), recorded to 2 d.p.</p></div>
+        <div class="def"><h4>End-point vs Equivalence point</h4><p>The equivalence point is the exact stoichiometric ratio; the end-point is where the chosen indicator changes colour. A good indicator makes them match.</p></div>
+        <div class="def"><h4>Concordant titres &amp; Aliquot</h4><p>Concordant titres agree within about 0.10 cm³. An aliquot is the fixed volume (e.g. 25.0 cm³) delivered by pipette.</p></div>
+      </div>
+
+      <div class="eq" data-note="Subtract the initial burette reading from the final burette reading.">V = V_final - V_initial</div>
+      <div class="eq" data-note="Average only the concordant accurate titres (never the rough titre).">mean = sum ÷ count</div>
+      <div class="eq" data-note="Convert volume V from cm³ to dm³ before multiplying by concentration C.">n = C × V</div>
+
+      <div class="callout big">
+        <strong>Direction matters!</strong> The colour change at the end-point depends on which solution is in the burette. Always write down what changes to what, in that direction.
+      </div>
+
+      <h3>Indicator colour changes</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="ind-table">
+          <thead>
+            <tr><th>Burette</th><th>Flask</th><th>Indicator</th><th>End-point change</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Acid (HCl)</td><td>Alkali (NaOH)</td><td>Methyl orange</td><td>Yellow → Orange (first permanent)</td></tr>
+            <tr><td>Acid (HCl)</td><td>Alkali (NaOH)</td><td>Phenolphthalein</td><td>Pink → Colourless</td></tr>
+            <tr><td>Alkali (NaOH)</td><td>Acid (HCl)</td><td>Phenolphthalein</td><td>Colourless → Faint pink</td></tr>
+            <tr><td>Alkali (NaOH)</td><td>Acid (HCl)</td><td>Methyl orange</td><td>Red → Orange</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead" style="font-size:14.5px;margin-top:8px;"><strong>Choosing an indicator:</strong> its colour-change range must lie inside the steep part of the titration curve (strong acid + strong alkali: methyl orange or phenolphthalein; HCl + Na₂CO₃: methyl orange; ethanoic acid + NaOH: phenolphthalein).</p>
+
+      <h3>Apparatus comparison</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" id="props-table">
+          <thead>
+            <tr><th>Apparatus</th><th>What it measures / does</th><th>Precision</th><th>Rinse with…</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Burette (50 cm³)</td><td>Delivers variable volume drop by drop</td><td>±0.05 cm³ (2 d.p.)</td><td>Solution it will hold</td></tr>
+            <tr><td>Bulb pipette (25.0 cm³)</td><td>Delivers one fixed aliquot</td><td>±0.05 cm³</td><td>Solution it will draw</td></tr>
+            <tr><td>Volumetric flask (250 cm³)</td><td>Makes a standard solution</td><td>±0.1 cm³</td><td>Distilled water</td></tr>
+            <tr><td>Conical flask (250 cm³)</td><td>Holds reacting mixture for swirling</td><td>Not for measuring</td><td>Distilled water only</td></tr>
+            <tr><td>White tile</td><td>High-contrast background</td><td>—</td><td>Clean &amp; dry</td></tr>
+            <tr><td>Pipette filler</td><td>Draws liquid safely without mouth</td><td>—</td><td>Keep dry</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Position Explorer · Along the jerrycan titration</h3>
+      <p class="lead">Tap each burette reading to see the flask colour, moles of HCl added, and how close we are to the 20.00 cm³ end-point.</p>
+      <div id="pos-explorer">
+        <div class="pos-track" id="pos-track"></div>
+        <div class="pos-info" id="pos-info"></div>
+        <div class="pos-bars" id="pos-bars">
+          <div class="pb"><span>Volume V</span><i><span id="bar-vol"></span></i><span data-b="bar-vol">0.00 cm³</span></div>
+          <div class="pb"><span>n(HCl)</span><i><span id="bar-mol"></span></i><span data-b="bar-mol">0.00000 mol</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec alt" id="zoom">
+    <div class="wrap">
+      <span class="phase">Phase 3 · 3D Concept Zoom</span>
+      <h2>Inside the <em>meniscus &amp; indicator</em></h2>
+      <p class="lead">Zoom in to read the bottom of the concave meniscus to 0.05 cm³, and watch methyl orange switch between its yellow ionised and red un-ionised forms as drops fall.</p>
+
+      <div class="stage" id="zoom-stage">
+        <div class="stage-canvas"><canvas id="zoom-canvas"></canvas></div>
+        <div class="bench-readout" id="zoom-readout">
+          <div class="hot"><span>Reading</span><b>19.80 cm³</b></div>
+          <div><span>Drops</span><b>0</b></div>
+          <div><span>n(HCl)</span><b>0.00198 mol</b></div>
+          <div><span>Colour</span><b>Yellow</b></div>
+        </div>
+        <div class="tt-ctl">
+          <div class="tt-top-row">
+            <div class="tt-ind" id="zoom-ind" role="group" aria-label="Zoom indicator">
+              <button type="button" data-ind="mo" aria-pressed="true">Methyl orange</button>
+              <button type="button" data-ind="pp" aria-pressed="false">Phenolphthalein</button>
+            </div>
+            <button type="button" class="tt-btn" id="zoom-reset">Reset</button>
+          </div>
+          <div class="tt-grid6" style="grid-template-columns:1fr 1fr;">
+            <button type="button" class="tt-btn pri" id="zoom-drop">+ 1 drop (0.05 cm³)</button>
+            <button type="button" class="tt-btn" id="zoom-back">− 1 drop</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tt-2d-grid">
+        <div class="tt-2d-card">
+          <h4>Titration curve &amp; indicator band</h4>
+          <div class="tt-2d-wrap"><canvas id="zoom-curve-canvas"></canvas></div>
+          <div class="tt-2d-ctl">
+            <label for="zoom-curve-slider">V(HCl)</label>
+            <input type="range" id="zoom-curve-slider" min="0" max="100" value="50">
+          </div>
+          <div class="tt-2d-out" id="zoom-curve-readout"></div>
+        </div>
+        <div class="tt-2d-card">
+          <h4>Eye-level meniscus reader</h4>
+          <div class="tt-2d-wrap"><canvas id="zoom-reader-canvas"></canvas></div>
+          <div class="tt-2d-ctl">
+            <label for="zoom-eye-slider">Eye height</label>
+            <input type="range" id="zoom-eye-slider" min="0" max="100" value="50">
+          </div>
+          <div class="tt-2d-out" id="zoom-reader-readout"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 4 · Apply -->
+  <section class="l-sec" id="examples">
+    <div class="wrap">
+      <span class="phase">Phase 4 · Apply · Worked Examples (20 min)</span>
+      <h2>Step-by-step <em>titration maths</em></h2>
+
+      <div class="ex-grid">
+        <article class="ex" id="ex1">
+          <span class="ex-tag">Worked Example 1 · Titre from readings</span>
+          <h4>A burette reads 0.35 cm³ at the start and 20.35 cm³ at the end-point. Find the titre.</h4>
+          <ol class="steps-sol">
+            <li>Subtract the initial reading from the final reading: <code>V = 20.35 − 0.35 = 20.00 cm³</code></li>
+            <li>Write the answer to two decimal places: <strong>20.00 cm³</strong>.</li>
+          </ol>
+        </article>
+
+        <article class="ex" id="ex2">
+          <span class="ex-tag">Worked Example 2 · Mean of concordant titres</span>
+          <h4>Tobi's readings are rough 20.80, then 20.10, 20.00 and 20.10 cm³. Find the mean titre.</h4>
+          <ol class="steps-sol">
+            <li>Reject the rough titre (20.80 cm³), which was overshot. Check that 20.10, 20.00 and 20.10 cm³ agree within 0.10 cm³.</li>
+            <li>Add the concordant titres: <code>S = 20.10 + 20.00 + 20.10 = 60.20 cm³</code></li>
+            <li>Divide by 3: <code>mean = (20.10 + 20.00 + 20.10) ÷ 3 = 60.20 ÷ 3 = 20.07 cm³</code></li>
+          </ol>
+          <span class="model-tag">Story numbers are a teaching model, not real measurements.</span>
+        </article>
+
+        <article class="ex" id="ex3">
+          <span class="ex-tag">Worked Example 3 · Moles of acid delivered</span>
+          <h4>At the end-point, 20.00 cm³ of 0.100 mol dm⁻³ HCl has been added. Find the moles of HCl delivered.</h4>
+          <ol class="steps-sol">
+            <li>Convert the volume to dm³: <code>V = 20.00 cm³ = (20.00 ÷ 1000) dm³ = 0.02000 dm³</code></li>
+            <li>Multiply concentration by volume: <code>n(HCl) = 0.100 × 0.02000 = 0.00200 mol</code></li>
+            <li>The flask holds 0.00200 mol of NaOH that has just been neutralised.</li>
+          </ol>
+        </article>
+
+        <article class="ex" id="ex4">
+          <span class="ex-tag">Worked Example 4 · Cost of one extra drop</span>
+          <h4>One drop is about 0.05 cm³. Find the percentage error in a 20.00 cm³ titre if one extra drop is added past the end-point.</h4>
+          <ol class="steps-sol">
+            <li>Divide the drop volume by the titre and multiply by 100 %: <code>p = (0.05 ÷ 20.00) × 100 % = 0.0025 × 100 % = 0.25 %</code></li>
+            <li>One extra drop is small (0.25 %), whereas a 1.00 cm³ overshoot would be 5.0 % — which is why slowing down near the end matters.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec alt" id="bridge">
+    <div class="wrap">
+      <span class="phase">Phase 4 · The Bridge</span>
+      <h2>Settling Tobi's <em>practice table</em></h2>
+      <p class="lead">Tobi recorded: Rough <strong>20.80 cm³</strong>, Trial 1 <strong>20.10 cm³</strong>, Trial 2 <strong>20.00 cm³</strong>, Trial 3 <strong>20.10 cm³</strong>.</p>
+
+      <div class="bridge-card" id="bridge-card">
+        <h4>Log the concordant mean for Lesson 04</h4>
+        <div class="bridge-q">
+          <p>1. Which titres should Tobi average?</p>
+          <div class="opts" data-bq="q1">
+            <button type="button" data-v="all">All four (including rough)</button>
+            <button type="button" data-v="concordant">Trials 1, 2 &amp; 3 only (within 0.10 cm³)</button>
+          </div>
+        </div>
+        <div class="bridge-q">
+          <p>2. Enter Tobi's mean titre (in cm³):</p>
+          <input type="number" step="0.01" id="bridge-mean" class="bridge-input" placeholder="20.07">
+        </div>
+        <div class="bridge-q">
+          <p>3. What does Lesson 04 turn this titre into?</p>
+          <div class="opts" data-bq="q2">
+            <button type="button" data-v="colour">Another colour table</button>
+            <button type="button" data-v="strength">The unknown alkali's concentration</button>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button type="button" class="btn pri" id="bridge-solve">Check &amp; log clue</button>
+        </div>
+        <div class="bridge-verdict" id="bridge-verdict"></div>
+      </div>
+
+      <div class="callout big" id="big-idea" style="margin-top:22px;">
+        <strong>The Big Idea:</strong> A good titre is one the whole class could repeat; the number we need is the mean of the concordant titres, and it still needs a calculation.
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="quiz">
+    <div class="wrap">
+      <span class="phase">Phase 4 · Mastery Check</span>
+      <h2>12 WAEC / NECO / JAMB <em>Questions</em></h2>
+      <p class="lead">Questions 1–12 test Lesson 03; the final two cards are spaced-retrieval questions from Lessons 1 and 2.</p>
+      <div id="quiz-list" class="quiz"></div>
+    </div>
+  </section>
+
+  <!-- Phase 5 · Reflect & Assignment -->
+  <section class="l-sec alt" id="reflect">
+    <div class="wrap">
+      <span class="phase">Phase 5 · Reflect &amp; Exit Ticket (10 min)</span>
+      <h2>Rate your <em>confidence</em></h2>
+      <div id="rate-list" class="rate-list" data-items='[
+        "Name each piece of titration apparatus and its role",
+        "Give the rinsing rules and reasons for burette, pipette and flask",
+        "Record a titre table to 2 decimal places (nearest 0.05 cm³)",
+        "Select concordant titres and find their mean",
+        "State which end-point colour change to expect and why"
+      ]'></div>
+
+      <h3 style="margin-top:26px;">Exit ticket (2 marks)</h3>
+      <div class="aq" data-answer="exit">
+        <div class="aq-top"><h4>Initial burette reading 1.10 cm³, final reading 21.30 cm³. Find the titre.</h4><span class="marks">2 marks</span></div>
+        <textarea class="l-textarea" placeholder="Your calculation and answer…" aria-label="Exit ticket answer"></textarea>
+        <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+          <p><code>V = 21.30 − 1.10 = 20.20 cm³</code></p>
+        </div></details>
+      </div>
+
+      <h3 style="margin-top:26px;">Blank-page recall</h3>
+      <div id="recall-box"></div>
+    </div>
+  </section>
+
+  <section class="l-sec" id="assignment">
+    <div class="wrap">
+      <span class="phase">Phase 5 · Home Assignment (40 min)</span>
+      <h2>Part A (Home) &amp; Part B <em>(30-mark Paper)</em></h2>
+
+      <div class="callout">
+        <strong>Part A · Home investigation (0 marks · Safety first):</strong> Grate one level teaspoon of bar soap into 250 cm³ of warm water and let it cool. Put 5 cm³ in a clean cup and add 3 drops of zobo extract (same 3 drops every trial); it turns greenish-blue or blue-grey (record what you see). Using a needle-free kitchen syringe, add sour water (vinegar-type) drop by drop while swirling until it first turns red/pink and stays for 30 seconds (ignore white soap curds). Do a rough trial, then two careful repeats, and average trials within one drop (roughly 5–10 drops, illustrative only). <em>Safety: taste nothing, keep soap away from eyes, and never use or mix bleach or toilet cleaners with vinegar.</em>
+      </div>
+
+      <h3 style="margin-top:24px;">Part B · Structured Written Paper (30 marks)</h3>
+      <div class="aq-list">
+        <div class="aq" data-answer="l03-b1">
+          <div class="aq-top"><h4>b1. Name the piece of apparatus used (a) to measure exactly 25.0 cm³ of alkali; (b) to add the acid in measured drops and read the volume added; (c) to hold the alkali and indicator while swirling; (d) to make the colour change easy to see.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b1 here…" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) A bulb pipette with a filler <b>(1)</b>. (b) A burette <b>(1)</b>. (c) A conical flask <b>(1)</b>. (d) A white tile under the flask <b>(1)</b>. <em>Note: measuring cylinder for (a) or beaker for (c) scores 0.</em></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b2">
+          <div class="aq-top"><h4>b2. A student titrated 25.0 cm³ portions of NaOH with HCl. Burette readings (cm³): rough 0.50 → 21.90; first 1.20 → 21.65; second 0.80 → 21.30; third 2.10 → 22.50. (a) Find all four titres in a table with units to 2 d.p. (b) State why readings are recorded to 2 d.p.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b2 here…" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Rough: <code>V_rough = 21.90 − 0.50 = 21.40 cm³</code> · First: <code>V_1 = 21.65 − 1.20 = 20.45 cm³</code> · Second: <code>V_2 = 21.30 − 0.80 = 20.50 cm³</code> · Third: <code>V_3 = 22.50 − 2.10 = 20.40 cm³</code> <b>(2 for all four; 1 for three)</b> + clear table headings with cm³ to 2 d.p. <b>(1)</b>.</p>
+            <p>(b) The burette is read to the nearest 0.05 cm³, so readings end in 0 or 5 to two decimal places <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b3">
+          <div class="aq-top"><h4>b3. Titres in another experiment were: rough 19.80; then 19.35, 19.00, 18.95 and 19.05 cm³. (a) State which titres are concordant (within 0.10 cm³) and why the others are rejected. (b) Calculate the mean titre.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b3 here…" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Concordant titres: 19.00, 18.95 and 19.05 cm³ <b>(1)</b>. Rough 19.80 cm³ is rejected as overshot; 19.35 cm³ is rejected because it is 0.35 cm³ away, outside 0.10 cm³ <b>(1)</b>.</p>
+            <p>(b) <code>mean = (19.00 + 18.95 + 19.05) ÷ 3 = 57.00 ÷ 3 = 19.00 cm³</code> <b>(2: 1 for sum of concordant only, 1 for answer with unit)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b4">
+          <div class="aq-top"><h4>b4. Describe, in the past tense, how the 25.0 cm³ portions of alkali were titrated with the acid.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b4 here…" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>The burette was rinsed with the acid, filled, the jet was filled and the funnel removed before the initial reading was taken <b>(1)</b>. The pipette was rinsed with the alkali, and 25.0 cm³ of alkali was run into a conical flask rinsed with distilled water, then two drops of indicator were added <b>(1)</b>. The acid was run in with swirling, rapidly for a rough titre and then drop by drop near the end-point to the first permanent colour change <b>(1)</b>. The final reading was recorded to 0.05 cm³ and the titration was repeated until two or three titres agreed within 0.10 cm³ <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b5">
+          <div class="aq-top"><h4>b5. State four precautions taken during the titration, each with a reason. Write in the past tense.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b5 here…" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Any four <b>(1 each)</b>: Burette rinsed with acid so water did not dilute it · Pipette rinsed with alkali so water did not dilute it · Air bubble removed from jet so reading matched volume delivered · Funnel removed so drops did not fall in · Flask swirled so acid and alkali mixed · Meniscus read at eye level to avoid parallax · Acid added drop by drop near end-point so it was not overshot.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b6">
+          <div class="aq-top"><h4>b6. State the end-point colour change for (flask, indicator, burette): (a) NaOH, methyl orange, HCl; (b) HCl, methyl orange, NaOH; (c) NaOH, phenolphthalein, HCl; (d) HCl, phenolphthalein, NaOH.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b6 here…" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Yellow to orange <b>(1)</b>. (b) Red to orange <b>(1)</b>. (c) Pink to colourless <b>(1)</b>. (d) Colourless to faint pink <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b7">
+          <div class="aq-top"><h4>b7. (a) An air bubble in the burette jet escaped during a titration: state the effect on the titre and explain. (b) The burette was rinsed with distilled water and not acid: state the effect on the titre.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b7 here…" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Titre was too high <b>(1)</b> because the liquid fell to fill the bubble's space, so the reading was larger than the volume delivered to the flask <b>(1)</b>. (b) Titre was too high because the water diluted the acid, so more was needed <b>(1)</b>.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l03-b8">
+          <div class="aq-top"><h4>b8. (a) What does the rough titration tell the student? (b) How is this used in accurate titrations? (c) Why is the rough titre not used in the mean?</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="Attempt b8 here…" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) It gives the approximate volume of acid needed for the end-point <b>(1)</b>. (b) In accurate runs, acid is run quickly up to 1–2 cm³ before that volume, then drop by drop <b>(1)</b>. (c) The rough titre was usually overshot because it was added quickly, so it is less accurate <b>(1)</b>.</p>
+          </div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-sec alt" id="teacher-notes">
+    <div class="wrap">
+      <span class="phase">Teacher Notes</span>
+      <h2>80-minute lesson plan &amp; safety</h2>
+      <p><strong>Timetable:</strong> 0–5 min Do Now · 5–15 min Wonder (Story &amp; Wonder Wall) · 15–45 min Investigate (Sort &amp; Virtual Bench) · <strong>45–50 min Movement Break</strong> · 50–65 min Make sense (Concepts &amp; Zoom) · 65–80 min Apply &amp; Reflect (Examples, Bridge, Quiz, Exit ticket); Assignment at home.</p>
+      <p><strong>Safety &amp; notes:</strong> Never pipette by mouth; wear safety goggles. Never mix bleach with any acid, including vinegar and toilet cleaners. Concordant tolerance is 0.10 cm³ (some schemes allow 0.20 cm³). Support: pictured procedure strip. Stretch: sketch the titration curve and place the indicator band.</p>
+    </div>
+  </section>
+
+    </main>
+  </div>
+
+  <footer class="l-foot">
+    <a class="btn" href="../lesson-02/index.html">← Lesson 2</a>
+    <a class="btn pri" href="../lesson-04/index.html">Lesson 4 →</a>
+  </footer>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/titration-curves-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="../../assets/js/study-graph.js"></script>
+  <script src="graph.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

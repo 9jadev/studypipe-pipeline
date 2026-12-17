@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <style>
@@ -302,7 +303,7 @@
               </table>
             </div>
             <p><strong>Slope of sin i (vertical) against sin r (horizontal):</strong></p>
-            <div class="eq light">Slope S = Δ(sin i) ÷ Δ(sin r) = (0.866 − 0.259) ÷ (0.577 − 0.173) = 0.607 ÷ 0.404 = 1.50 = n</div>
+            <div class="eq light" data-note="Graph Gradient Calculation: Subtract the two vertical coordinates (Δy) in the numerator, subtract the corresponding horizontal coordinates (Δx) in the denominator, and divide.">Slope S = Δ(sin i) ÷ Δ(sin r) = (0.866 − 0.259) ÷ (0.577 − 0.173) = 0.607 ÷ 0.404 = 1.50 = n</div>
           </div>
         </details>
 
@@ -340,12 +341,12 @@
           <li><strong>First Law:</strong> The incident ray, the refracted ray, and the normal at the point of incidence all lie in the <strong>same plane</strong>.</li>
           <li><strong>Second Law (Snell’s Law):</strong> The ratio of the sine of the angle of incidence <code>i</code> to the sine of the angle of refraction <code>r</code> is a constant for a given pair of media and wavelength:</li>
         </ul>
-        <div class="eq" id="eq-shm" data-hook><sub>1</sub>n<sub>2</sub> = sin i ÷ sin r = n<sub>2</sub> ÷ n<sub>1</sub> = v<sub>1</sub> ÷ v<sub>2</sub> = λ<sub>1</sub> ÷ λ<sub>2</sub> &nbsp;&nbsp;<span class="st">(while frequency f = constant!)</span></div>
+        <div class="eq" id="eq-shm" data-hook data-note="Snell's Law &amp; Wave Speed Chain: Dividing sin i by sin r gives the relative refractive index, which equals the ratio of wave speeds (v₁ ÷ v₂) and wavelengths (λ₁ ÷ λ₂) at constant frequency f. ((while frequency f = constant!))"><sub>1</sub>n<sub>2</sub> = sin i ÷ sin r = n<sub>2</sub> ÷ n<sub>1</sub> = v<sub>1</sub> ÷ v<sub>2</sub> = λ<sub>1</sub> ÷ λ<sub>2</sub> &nbsp;&nbsp;<span class="st">(while frequency f = constant!)</span></div>
 
         <h3 id="def-terms">2 · Absolute Refractive Index, Reversibility &amp; Special Cases</h3>
         <p>For light travelling from air or vacuum (<code>c = 3.0 × 10<sup>8</sup> m s<sup>−1</sup></code>) into a medium of refractive index <strong>n</strong>:</p>
         <div class="eq" id="eq-omega">n = c ÷ v = λ<sub>air</sub> ÷ λ<sub>medium</sub> = sin i ÷ sin r &nbsp;&nbsp;&nbsp;&nbsp;<span class="st">and by reversibility:</span>&nbsp;&nbsp;&nbsp;&nbsp; <sub>g</sub>n<sub>a</sub> = 1 ÷ <sub>a</sub>n<sub>g</sub></div>
-        <div class="eq" id="eq-vel">When Reflected Ray ⊥ Refracted Ray (90° apart): &nbsp; i + r = 90° &nbsp;<span class="arr">⇒</span>&nbsp; sin r = cos i &nbsp;<span class="arr">⇒</span>&nbsp; n = tan i</div>
+        <div class="eq" id="eq-vel" data-note="Perpendicular Ray Shortcut: When the reflected and refracted rays are 90° apart, r = 90° − i, so sin r = cos i and Snell's law simplifies to n = sin i ÷ cos i = tan i.">When Reflected Ray ⊥ Refracted Ray (90° apart): &nbsp; i + r = 90° &nbsp;<span class="arr">⇒</span>&nbsp; sin r = cos i &nbsp;<span class="arr">⇒</span>&nbsp; n = tan i</div>
         <div class="eq" id="eq-pend">Single-Boundary Deviation: &nbsp; D = |i − r| &nbsp;&nbsp;·&nbsp;&nbsp; Glancing Angle Conversion: &nbsp; i = 90° − g</div>
 
         <aside class="l-sec" id="movement-break" style="margin:24px 0;padding:18px;border-radius:var(--r-md);background:rgba(62,230,196,.08);border:1px solid rgba(62,230,196,.3)">
@@ -600,7 +601,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

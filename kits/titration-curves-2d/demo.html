@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: titration-curves-2d (Paper.js)</title>
+<link rel="stylesheet" href="../../themes/editorial-ink/theme.css">
+<style>
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../themes/_fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../themes/_fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../../themes/_fonts/manrope/manrope-latin-wght-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink-950); color: var(--fg); font-family: var(--font-body); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 12px 40px; }
+  h1 { font-size: 16px; margin: 4px 0 2px; }
+  .sub { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  button { min-height: 44px; border-radius: calc(10px * var(--corner, 1)); border: 1px solid var(--line-strong); background: var(--ink-800); color: var(--fg-soft); font: 600 12px var(--font-body); cursor: pointer; padding: 0 6px; }
+  button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+  .stage { border-radius: var(--radius); overflow: hidden; background: radial-gradient(70% 70% at 50% 30%, var(--ink-700), var(--ink-950)); border: 1px solid var(--line); }
+  #wrap { position: relative; width: 100%; }
+  #wrap canvas { display: block; }
+  #marker { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--pink-soft); pointer-events: none; }
+  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 8px; border-top: 1px solid var(--line); }
+  .read div { background: rgba(var(--ink-950-rgb), .6); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; min-width: 0; }
+  .read span { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .read b { display: block; font: 600 13px var(--font-mono); color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 8px; border-top: 1px solid var(--line); background: rgba(var(--ink-950-rgb), .75); }
+  .ctl label { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--fg-soft); }
+  .ctl label b { font-family: var(--font-mono); color: var(--amber); }
+  .ctl input[type=range] { width: 100%; height: 30px; accent-color: var(--amber); }
+  .checks { margin-top: 14px; font: 11.5px/1.5 var(--font-mono); color: var(--fg-soft); background: var(--ink-850); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px; overflow-x: auto; }
+  .ok { color: var(--teal); } .bad { color: var(--crimson); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>titration-curves-2d · Paper.js</h1>
+  <p class="sub">Drag on the canvas (or use the slider). Every number comes from <code>TitrationCurves2D.model</code>.</p>
+  <div class="modes" id="modes"></div>
+  <div class="stage">
+    <div id="wrap"><canvas id="cv"></canvas><span id="marker"></span></div>
+    <div class="read" id="read"></div>
+    <div class="ctl" id="ctl"></div>
+  </div>
+  <div class="checks" id="checks"></div>
+</div>
+<script src="../_vendor/paper-core.min.js"></script>
+<script src="titration-curves-2d.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.TitrationCurves2D, M = K.model;
+  var HEIGHT = { ranges: 252, curve: 300, converter: 232, units: 232, meniscus: 292, purity: 214 };
+  var LABEL = { ranges: "Ranges", curve: "Curve", converter: "g dm⁻³ ↔ mol", units: "cm³ ↔ dm³", meniscus: "Meniscus", purity: "Purity" };
+  var wrap = document.getElementById("wrap"), cv = document.getElementById("cv"), marker = document.getElementById("marker");
+  var cur = (location.hash || "#ranges").slice(1); if (!HEIGHT[cur]) cur = "ranges";
+  wrap.style.height = HEIGHT[cur] + "px";
+  var kit;
+  try {
+    if (!K || typeof K.create !== "function") throw new Error("window.TitrationCurves2D missing (script failed to load?)");
+    kit = K.create({ canvas: cv, scene: cur, chips: true, onChange: showRead });
+  } catch (err) {
+    document.getElementById("checks").innerHTML = '<div class="bad"><b>FAIL create() threw:</b> ' + String(err && err.message || err) + "</div>";
+    console.error("TitrationCurves2D.create failed (the hub would silently fall back):", err);
+    throw err;
+  }
+  window.TC_KIT = kit;
+  var modes = document.getElementById("modes"), ctl = document.getElementById("ctl"), read = document.getElementById("read"), state = { u: 0.5 };
+
+  Object.keys(LABEL).forEach(function (s) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = LABEL[s]; b.dataset.scene = s;
+    b.onclick = function () { cur = s; location.hash = s; wrap.style.height = HEIGHT[s] + "px"; kit.setScene(s, s === "curve" ? { chips: true } : {}); build(); };
+    modes.appendChild(b);
+  });
+  function showRead(r) {
+    r = r || kit.reading();
+    read.innerHTML = "";
+    r.rows.forEach(function (row) { var d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"); s.textContent = row[0]; b.textContent = row[1]; d.appendChild(s); d.appendChild(b); read.appendChild(d); });
+    marker.style.left = r.marker.x + "px"; marker.style.top = r.marker.y + "px";
+  }
+  function btn(text, fn, pressed) { var b = document.createElement("button"); b.type = "button"; b.textContent = text; if (pressed != null) b.setAttribute("aria-pressed", pressed ? "true" : "false"); b.onclick = function () { fn(b); }; ctl.appendChild(b); return b; }
+  function slider(name, val, fn) {
+    var l = document.createElement("label"), i = document.createElement("input");
+    i.type = "range"; i.min = 0; i.max = 1000; i.value = val; i.id = "slider";
+    i.oninput = function () { fn(+i.value / 1000); };
+    l.appendChild(document.createTextNode(name)); l.appendChild(i); ctl.appendChild(l);
+  }
+  var START = { ranges: 0.5, curve: 0.5, converter: 0.4, units: 0.25, meniscus: 0.5, purity: 0.9 };
+  function build() {
+    ctl.innerHTML = "";
+    modes.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.scene === cur ? "true" : "false"); });
+    slider("Slider u (pH 0-14 · V 0-40 cm³ · C 0-1 · eye below to above · purity 0-100 %)", Math.round(START[cur] * 1000), function (u) { kit.setState({ u: u }); });
+    if (cur === "curve") {
+      btn("HCl only", function () { kit.setState({ pair: "strong" }); }); btn("Ethanoic only", function () { kit.setState({ pair: "weak" }); }); btn("Both", function () { kit.setState({ pair: "both" }); });
+      btn("Lab dot 12, pH 11", function () { kit.setLive({ V: 12, pH: pH12() }); }); btn("Clear dot", function () { kit.setLive(null); });
+      btn("Go to 20.00", function () { kit.setState({ V: 20 }); });
+    }
+    if (cur === "converter") [["NaOH", 40], ["HCl", 36.5], ["Na₂CO₃", 106], ["H₂SO₄", 98], ["CH₃COOH", 60]].forEach(function (m) { btn(m[0], function () { kit.setState({ M: m[1] }); }); });
+    if (cur === "units") [["25.0", 25], ["250", 250], ["500", 500]].forEach(function (m) { btn(m[0] + " cm³", function () { kit.setState({ Vcm3: m[1] }); }); });
+    if (cur === "purity") { btn("90.0 %", function () { kit.setState({ pct: 90 }); }); btn("Titre 22.50", function () { kit.setState({ titre: 22.5, Cacid: 0.2 }); }); btn("80 %", function () { kit.setState({ found: 1.6 }); }); }
+    if (cur === "meniscus") { btn("Eye level", function () { kit.setState({ e: 0 }); }); btn("Eye above", function () { kit.setState({ e: 1 }); }); btn("Eye below", function () { kit.setState({ e: -1 }); }); }
+    kit.setState({ u: START[cur] }); if (cur === "converter") kit.setState({ M: 40 });
+    showRead();
+  }
+  function pH12() { return M.phStrong(12); }
+  build();
+
+  /* ---- self-checks (window.TC_CHECKS) ---- */
+  function near(a, b, t) { return Math.abs(a - b) <= t; }
+  var checks = [];
+  function chk(name, ok, got) { checks.push({ name: name, ok: !!ok, got: got }); }
+  chk("equivalence 20.00 cm³", near(M.equivalence(), 20, 1e-9), M.equivalence());
+  chk("HCl pH 7.00 at 20.00", near(M.phStrong(20), 7, 0.01), M.phStrong(20));
+  chk("ethanoic pH 8.7 at 20.00", near(M.phWeak(20), 8.7, 0.05), M.phWeak(20));
+  chk("start pH 12.90", near(M.phStrong(0), 12.9, 0.02), M.phStrong(0));
+  chk("HCl pH 7.00 at 20.00 (2 d.p.)", K.format.fx(M.phStrong(20), 2) === "7.00", K.format.fx(M.phStrong(20), 2));
+  chk("ethanoic pH 8.70 at 20.00 (2 d.p., hub-model.js gives 8.6963)", K.format.fx(M.phWeak(20), 2) === "8.70" && near(M.phWeak(20), 8.69634, 1e-4), M.phWeak(20));
+  (function () { var ok = true, ok2 = true; for (var v = 0; v < 40; v += 0.25) { if (M.phStrong(v + 0.25) > M.phStrong(v) + 1e-9) ok = false; if (M.phWeak(v + 0.25) > M.phWeak(v) + 1e-9) ok2 = false; } chk("pH falls as acid is added (base in flask)", ok && ok2, ""); })();
+  chk("bands: MO 3.1-4.4, MR 4.4-6.2, PP 8.3-10.0, litmus 5.0-8.0", M.IND.mo.range.join() === "3.1,4.4" && M.IND.mr.range.join() === "4.4,6.2" && M.IND.pp.range.join() === "8.3,10" && M.IND.litmus.range.join() === "5,8", "");
+  chk("litmus never suits a titration", !M.suits("litmus", false).ok && !M.suits("litmus", true).ok, "");
+  chk("MO suits HCl, not ethanoic", M.suits("mo", false).ok && !M.suits("mo", true).ok, "");
+  chk("PP suits both", M.suits("pp", false).ok && M.suits("pp", true).ok, "");
+  chk("MR not for ethanoic", !M.suits("mr", true).ok, "");
+  var p = M.purity({ sample: 2.00, titre: 22.50, Cacid: 0.200 });
+  chk("purity 90.0 % (1.80 g of 2.00 g)", near(p.pct, 90, 1e-6) && near(p.found, 1.8, 1e-9), p.pct);
+  var c = M.converter(0.4, 40);
+  chk("0.400 mol dm⁻³ NaOH = 16.0 g dm⁻³ = 4.00 g in 250 cm³", near(c.rho, 16, 1e-9) && near(c.in250, 4, 1e-9), c.rho);
+  chk("25.0 cm³ = 0.0250 dm³", near(M.units(25).dm3, 0.025, 1e-12), "");
+  // scenes through the API
+  kit.setScene("meniscus"); kit.setState({ e: 0 }); var r0 = kit.reading().values;
+  kit.setState({ e: 1 }); var r1 = kit.reading().values; kit.setState({ e: -1 }); var r2 = kit.reading().values;
+  chk("meniscus level reads 12.45", near(r0.reading, 12.45, 1e-9) && r0.error === 0, r0.reading);
+  chk("eye above reads low, below reads high", r1.error < 0 && r2.error > 0, r1.error + " / " + r2.error);
+  kit.setScene("curve", { chips: true }); kit.setState({ V: 20, indicator: "mo" });
+  var rc = kit.reading(); chk("curve rows <= 5 and marker set", rc.rows.length <= 5 && typeof rc.marker.x === "number", rc.rows.length);
+  kit.setScene("purity"); var rp = kit.reading().values; chk("purity scene default 90.0 %", near(rp.pct, 90, 1e-6), rp.pct);
+  /* hub contract: setState({ u }) mapping per scene, rows <= 5, marker inside the canvas */
+  function hubRead(scene, u, extra) {
+    wrap.style.height = HEIGHT[scene] + "px"; kit.setScene(scene); kit.resize();
+    var st = { u: u }; if (extra) for (var k in extra) st[k] = extra[k];
+    kit.setState(st); var r = kit.reading(), w = cv.clientWidth, h = cv.clientHeight;
+    chk(scene + " u=" + u + ": rows <= 5, marker inside canvas", r.rows.length >= 1 && r.rows.length <= 5 && r.marker.x >= 0 && r.marker.x <= w && r.marker.y >= 0 && r.marker.y <= h, r.rows.length + " rows, marker " + r.marker.x + "," + r.marker.y);
+    return r;
+  }
+  var h1 = hubRead("ranges", 0.5); chk("ranges: pH = 14u (u 0.5 → 7.0)", near(h1.values.pH, 7, 1e-9), h1.values.pH);
+  var h2 = hubRead("curve", 0.5); chk("curve: V = 40u (u 0.5 → 20.00 cm³), pH 7.00", near(h2.values.V, 20, 1e-9) && K.format.fx(h2.values.pH_strong, 2) === "7.00", h2.values.V);
+  var h2b = hubRead("curve", 0.25); chk("curve: u 0.25 → 10.00 cm³", near(h2b.values.V, 10, 1e-9), h2b.values.V);
+  var h3 = hubRead("converter", 0.4, { M: 40 }); chk("converter: C = 1.00u (u 0.4, M 40 → 16.0 g dm⁻³)", near(h3.values.C, 0.4, 1e-9) && near(h3.values.rho, 16, 1e-9), h3.values.rho);
+  var h3b = hubRead("converter", 0.4, { M: 106 }); chk("converter: M 106 → 42.4 g dm⁻³", near(h3b.values.rho, 42.4, 1e-9), h3b.values.rho);
+  var h4a = hubRead("meniscus", 0), h4b = hubRead("meniscus", 0.5), h4c = hubRead("meniscus", 1);
+  chk("meniscus: u 0 below reads high, 0.5 level 12.45, 1 above reads low", h4a.values.eye === "below" && h4a.values.error > 0 && h4b.values.eye === "level" && near(h4b.values.reading, 12.45, 1e-9) && h4c.values.eye === "above" && h4c.values.error < 0, h4a.values.reading + " / " + h4b.values.reading + " / " + h4c.values.reading);
+  var h5 = hubRead("purity", 0.9); chk("purity: percentage = 100u (u 0.9 → 90.0 %, 1.80 g)", near(h5.values.pct, 90, 1e-9) && near(h5.values.found, 1.8, 1e-9), h5.values.pct);
+  kit.setScene("curve"); kit.setLive({ V: 12, pH: M.phStrong(12) }); kit.setLive(null);
+  chk("rect('axes') is a non-empty viewport rect", kit.rect("axes").width > 0, "");
+  /* hub-style instance on its own canvas and PaperScope */
+  (function () {
+    var c2 = document.createElement("canvas"), box = document.createElement("div"); box.style.cssText = "position:absolute;left:-9999px;width:320px;height:260px"; box.appendChild(c2); document.body.appendChild(box);
+    var k2 = K.create({ canvas: c2, scene: "ranges" });
+    var ok = typeof k2.setScene === "function" && typeof k2.setState === "function" && typeof k2.reading === "function" && typeof k2.setLive === "function" && typeof k2.resize === "function" && typeof k2.highlight === "function" && typeof k2.rect === "function" && typeof k2.destroy === "function" && k2.scope !== kit.scope;
+    k2.destroy(); box.remove();
+    chk("second instance has the full hub API on its own PaperScope", ok, "");
+  })();
+  kit.setScene(cur === "units" ? "units" : cur); wrap.style.height = HEIGHT[cur] + "px"; kit.resize(); build();
+  window.TC_CHECKS = checks;
+  var fails = checks.filter(function (k) { return !k.ok; });
+  fails.forEach(function (k) { console.error("TitrationCurves2D check FAILED: " + k.name + " (" + k.got + ")"); });
+  window.TC_ALL_PASS = fails.length === 0;
+  document.getElementById("checks").innerHTML = '<div class="' + (fails.length ? "bad" : "ok") + '"><b>' + (fails.length ? fails.length + " FAIL" : "ALL " + checks.length + " PASS") + "</b></div>" + checks.map(function (k) { return '<div class="' + (k.ok ? "ok" : "bad") + '">' + (k.ok ? "PASS " : "FAIL ") + k.name + (k.got !== "" ? " (" + (typeof k.got === "number" ? k.got.toFixed(4) : k.got) + ")" : "") + "</div>"; }).join("");
+})();
+</script>
+</body>
+</html>

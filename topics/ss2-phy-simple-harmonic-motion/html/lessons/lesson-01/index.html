@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     .hero-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
@@ -401,7 +402,7 @@
           <li><strong>Angular frequency ω</strong> is 2π times the frequency (rad s⁻¹).</li>
         </ul>
 
-        <div class="eq" id="eq-measures" data-hook>T = t/n · f = 1/T · ω = 2πf = 2π/T · s = 4A <span class="st">s = distance covered in one complete oscillation</span></div>
+        <div class="eq" id="eq-measures" data-hook data-note="Timing an oscillation: the period T is the total time divided by the number of complete oscillations n, the frequency f is its reciprocal, ω = 2πf changes cycles per second into radians per second, and one complete oscillation covers a distance of 4A. (s = distance covered in one complete oscillation)">T = t/n · f = 1/T · ω = 2πf = 2π/T · s = 4A <span class="st">s = distance covered in one complete oscillation</span></div>
 
         <div class="callout big reveal" id="amp-callout">
           <p><strong>Amplitude is measured from the middle to one end — not from end to end.</strong> A bob swinging between marks 12 cm apart has A = 6 cm.</p>
@@ -706,6 +707,8 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
 </body>
 </html>

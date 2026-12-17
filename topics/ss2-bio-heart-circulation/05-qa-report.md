@@ -1,5 +1,5 @@
 # QA report: topics/ss2-bio-heart-circulation
-date: 2026-11-10 09:17
+date: 2026-11-12 14:05
 verdict: PASS
 theme: editorial-ink
 lessons checked: 7

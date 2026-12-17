@@ -54,9 +54,9 @@ function injectHtml(filePath, relPrefix) {
   }
 
   if (!html.includes("assets/js/code-kit.js")) {
-    if (html.includes("assets/js/math-kit.js")) {
+    if (html.includes("assets/js/study-math.js") || html.includes("assets/js/math-kit.js")) {
       html = html.replace(
-        /(<script[^>]+assets\/js\/math-kit\.js[^>]*><\/script>)/i,
+        /(<script[^>]+assets\/js\/(?:study-math|math-kit)\.js[^>]*><\/script>)/i,
         `$1\n  <script src="${jsSrc}"></script>`
       );
     } else if (html.includes("assets/js/narrator.js")) {

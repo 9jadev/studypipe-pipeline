@@ -1,15 +1,22 @@
-# StudyMath Service (`kits/math-solver/`)
+# StudyMath v3 (`kits/math-solver/`)
 
-A 100% offline LaTeX mathematical typesetting and atomic step-by-step calculation & explainer engine for StudyPipe lessons.
+Typesets calculations as KaTeX step cards, **and checks them**. Nothing is guessed in the browser.
+
+## How it works
+1. Writers write plain calculation chains (`T = 2π√(m/k) = 2π√(0.30 ÷ 49) = 0.49 s`). Rules: `.agents/skills/math-solver/SKILL.md`.
+2. `node scripts/compile-math.mjs topics/<slug>` (also run by `scripts/apply-math.mjs`) opens each page, collects every chain,
+   parses it with `scripts/lib/math-chain.mjs` (real parser, correct operator precedence), checks every `=` numerically to the
+   rounding shown, generates the LaTeX from the parse tree, renders it with KaTeX (`throwOnError`) and writes
+   `<page>/math.js` (`window.STUDY_MATH`) plus `topics/<slug>/qa/math-report.md`. A wrong value = exit code 1.
+3. `study-math.js` (this folder, installed as `assets/js/study-math.js`) looks each chain up in `STUDY_MATH` and renders it with
+   `assets/katex/katex.min.js`. A chain that is not in `STUDY_MATH` stays plain text and is listed in `StudyMath.misses`; QA fails on stale data.
 
 ## Files
-- `math-kit.js` — Exposes `window.StudyMath` (`toLatex`, `tex`, `renderLatex`, `decompose`, `renderSteps`, `explainFormula`, `upgradePage`).
-- `math.css` — Typesetting styles for stacked fractions (`.sp-frac`), radical vinculum bars (`.sp-sqrt`), superscripts/subscripts (`.sp-sup`, `.sp-sub`, `.sp-supsub`), boxed final answers (`.sp-boxed`), and step-by-step calculation cards (`.m-calc-wrap`, `.m-step`, `.m-step-eq`, `.m-step-note`, `.m-eq-note`).
+- `study-math.js`: browser runtime. API: `StudyMath.tex(text, display)`, `renderLatex`, `upgradePage(root)`, `collect()` (build only), `misses`, `version` (3).
+- `math.css`: step cards (`.m-calc-wrap`, `.m-step`, `.m-step-eq`, `.m-step-note`), banners (`.m-eq-note`), `.sp-math` wrappers.
+- `legacy/math-kit-v2.js`: the retired regex converter, kept for reference only. Do not use.
 
-## What it does
-1. **LaTeX Rendering (`StudyMath.renderLatex(tex, displayMode)`)**:
-   Renders standard LaTeX (`\frac{a}{b}`, `\sqrt{x}`, `^{sup}`, `_{sub}`, `\sin`, `\cos`, `\tan`, `\sec`, `\boxed{...}`, Greek symbols) and automatically compiles natural/Unicode math into canonical LaTeX (`data-latex="..."`) with Nigerian English (`en-NG`) speech labels (`aria-label="..."`).
-2. **Atomic Step-by-Step Calculation Decomposition (`StudyMath.decompose(chain)`)**:
-   Splits any multi-step calculation into individual one-operation-at-a-time steps (all expanded by default), inserting any skipped intermediate trig/square evaluations and generating a plain-English explainer note (`.m-step-note`) directly underneath every single LaTeX equation line.
-3. **Automatic Page Upgrade (`StudyMath.upgradePage()`)**:
-   Upgrades `.eq` formula banners, `.example` worked examples (`ol.steps-sol > li` and `.answer-line`), `.qexp` quiz explanations, `.dn-a` Do Now flashcards, `.solution .reveal-body` assignment solutions, and Welcome Hub `.f-eq` / `.law-eq` cards.
+## Page hooks
+`ol.steps-sol > li code` → step card · `.reveal-body / .qexp / .dn-a` (code or sentences) → inline maths + card ·
+`.eq / .f-eq / .law-eq` → formulas (the guide under `.eq` is authored: `data-note` or `.st`) · `.answer-line` → boxed answers ·
+`.sp-math[data-latex]` and `[data-tex]` → authored LaTeX (render-checked) · `data-nomath` on an element → left alone.

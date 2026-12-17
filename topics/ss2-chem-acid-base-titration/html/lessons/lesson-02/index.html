@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 2 · The Mole and Concentration · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2): The mole (n = m/M), concentration (C = n/V and ρ = C × M), preparing a 250 cm³ standard solution, primary standards, and dilution (C₁V₁ = C₂V₂).">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* ---- hero art (tokens only) ---- */
+    .tb-hero-art { position: relative; height: 280px; border-radius: var(--radius-lg, 18px); border: 1px solid var(--line-strong);
+      background: radial-gradient(circle at 50% 30%, rgba(var(--teal-rgb), .16), transparent 70%), var(--ink-900);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 14px; }
+    .tb-hero-art svg { width: 100%; height: auto; max-width: 300px; }
+    .tb-hero-art .glass { stroke: var(--fg-soft); stroke-width: 2.2; fill: none; }
+    .tb-hero-art .liq { fill: rgba(var(--teal-rgb), .28); stroke: var(--teal); stroke-width: 1.5; }
+    .tb-hero-art .mark { stroke: var(--amber); stroke-width: 2.2; }
+    .tb-hero-art text { fill: var(--fg); font-family: var(--font-mono); font-size: 12.5px; }
+    .tb-hero-art text.sm { fill: var(--muted); font-size: 11px; }
+    .tb-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; }
+    .tb-timeline span { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .tb-timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* ---- compact standard-solution bench (phone first) ---- */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 5px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 14px; margin: 0; }
+    #method-cards div.method p { font-size: 12.5px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(320px, 92vw, 440px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #zoom-stage .bench-readout { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    .bench-readout div { padding: 5px 6px; }
+    .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bench-readout b { font-size: 12px; white-space: nowrap; display: block; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; }
+
+    .tb-ctl { padding: 6px 10px; gap: 4px; }
+    .tb-ctl .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .tb-ctl .seg button { padding: 6px 4px; font-size: 12px; }
+    .tb-faults { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
+    .tb-faults button { padding: 5px 2px; font-size: 11.5px; min-height: 34px; border-radius: calc(8px * var(--corner, 1)); border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); color: var(--fg-soft); font-weight: 600; cursor: pointer; }
+    .tb-faults button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+    .tb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 100%; }
+    .tb-grid .vt-btn { padding: 6px 4px; font-size: 12px; min-height: 36px; }
+    .tb-row { display: grid; grid-template-columns: 1fr auto auto; gap: 5px; width: 100%; align-items: center; }
+    .tb-row .vt-btn { padding: 6px 8px; font-size: 11.5px; min-height: 34px; }
+    .tb-ctl .stage-hint { margin: 0; width: 100%; font-size: 11.5px; line-height: 1.25; }
+    #results-table td, #results-table th { padding: 6px 7px; font-size: 12.5px; white-space: nowrap; }
+    #results-table tr.fresh td { background: rgba(var(--amber-rgb), .12); }
+    .tb-sub { display: block; font-size: 11px; color: var(--paper-muted); font-weight: 400; }
+
+    /* ---- concentration explorer ---- */
+    .pos-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+    @media (min-width: 520px) { .pos-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 44px; padding: 6px 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 14px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; min-height: 82px; }
+    .pos-info b { color: var(--crimson); }
+    .pos-bars { display: grid; gap: 7px; margin-top: 12px; }
+    .pos-bars .pb { display: grid; grid-template-columns: 68px 1fr 112px; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); }
+    .pos-bars .pb i { display: block; height: 14px; border-radius: 999px; background: rgba(var(--paper-ink-rgb), .08); position: relative; overflow: hidden; }
+    .pos-bars .pb i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 999px; background: var(--c, var(--crimson)); transition: width .3s ease; }
+
+    /* ---- model note ---- */
+    .model-tag { display: block; margin-top: 8px; font-size: 13px; font-style: italic; opacity: .85; }
+
+    /* ---- bridge ---- */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); margin-top: 24px; }
+    .bridge-card h4 { margin: 0 0 6px; color: var(--fg); }
+    .bridge-q { margin-top: 14px; }
+    .bridge-q p { margin: 0 0 8px; font-weight: 700; color: var(--fg); }
+    .bridge-q .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bridge-q .opts button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 700; cursor: pointer; }
+    .bridge-q .opts button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .bridge-q .opts button.ok { box-shadow: 0 0 0 2px var(--ok); }
+    .bridge-q .opts button.no { box-shadow: 0 0 0 2px var(--pink); }
+    .bridge-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); }
+    .bridge-verdict.on { display: block; }
+    .bridge-verdict.bad { background: rgba(var(--crimson-rgb), .14); border-color: var(--crimson); }
+
+    @media (min-width: 641px) {
+      #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(340px, 46vw, 460px); }
+      #method-cards div.method { padding: 10px 14px; }
+    }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l02">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 2 of 6 · <b>The Mole and Concentration</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Chemistry · Lesson 2 of 6 · 80 minutes</span>
+        <h1 class="display reveal" data-hook>The Mole and <em>Concentration</em></h1>
+        <p class="question reveal">How do we turn <em>"strong"</em> into a number, and how do we weigh and dissolve exactly?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Use the mole and <strong>n = m/M</strong>.</span></li>
+          <li><b>02</b><span>Use <strong>C = n/V</strong> with <strong>V</strong> in <strong>dm³</strong> (converting from cm³ by ÷ 1000).</span></li>
+          <li><b>03</b><span>Convert between <strong>g dm⁻³</strong> and <strong>mol dm⁻³</strong>.</span></li>
+          <li><b>04</b><span>Describe how a <strong>standard solution</strong> is prepared and which steps protect the exact mass and the exact volume.</span></li>
+          <li><b>05</b><span>Use <strong>C₁V₁ = C₂V₂</strong> for dilution.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>L1 Critical thinking</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>L3 Lab safety</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>L4 Quantitative data</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>L6 Real decisions</span>
+        </div>
+        <div class="tb-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–15</b> Wonder</span><span><b>15–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <nav class="l-switch reveal" aria-label="Lessons in this unit">
+          <a class="home" href="../../index.html">Hub</a>
+          <a href="../lesson-01/index.html">L1</a><a href="index.html" aria-current="page">L2</a><a href="../lesson-03/index.html">L3</a><a href="../lesson-04/index.html">L4</a><a href="../lesson-05/index.html">L5</a><a href="../lesson-06/index.html">L6</a>
+        </nav>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+
+      <div class="tb-hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 240">
+          <path class="glass" d="M135 28 v70 l-55 82 a14 14 0 0 0 12 22 h116 a14 14 0 0 0 12 -22 l-55 -82 v-70"/>
+          <path class="liq" d="M136 74 v24 l-55 82 a13 13 0 0 0 11 21 h116 a13 13 0 0 0 11 -21 l-55 -82 v-24 z"/>
+          <line class="mark" x1="126" y1="74" x2="174" y2="74"/>
+          <text x="182" y="78">250 cm³</text>
+          <text class="sm" x="182" y="95">0.250 dm³</text>
+          <text x="20" y="54">n = m / M</text>
+          <text x="20" y="80">C = n / V</text>
+          <text x="20" y="106">ρ = C × M</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Mass or volume?</a></li>
+        <li><a href="#practical">Standard bench</a></li>
+        <li><a href="#movement-break">Movement break</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Flask neck zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The big idea</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- ================= 0. DO NOW ================= -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>wake up Lesson 1</em></h2>
+        <p class="intro">Four quick cards from Lesson 1 on neutralisation, acid formulae, phenolphthalein and molar mass. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- ================= 1. STORY ================= -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 10 min</span>
+        <h2>A handful of pellets at <em>Bodija Soap Works</em></h2>
+        <p class="intro">Mama Sade measures caustic soda by the handful, so her soap changes every week. In the school chemistry lab, Mr Ayo shows Tobi and Uche how a balance and a volumetric flask turn "strong" into an exact number.</p>
+
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story: Mama Sade pours caustic soda pellets by the handful into a jerrycan; Tobi asks how strong a handful is; in the school chemistry lab Mr Ayo tares a weighing boat, weighs 4.00 grams of NaOH, and shows Uche why a volumetric flask has one engraved line on a thin neck."></canvas>
+            <div class="stage-label"><i></i>3D story · Bodija Soap Works and the lab</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story couldn't start on this device. Read the dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 6</span>
+          </div>
+        </div>
+
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Mama Sade:</strong> She pours caustic soda pellets from a sack into the jerrycan. <em>“A handful for a small bucket, two handfuls for a big one. That is how my mother did it.”</em></p>
+            <p><strong>Scene 2 · Tobi:</strong> <em>“Mama, but how strong is a handful? Your soap is different every week.”</em></p>
+            <p><strong>Scene 3 · Mr Ayo (lab):</strong> He puts a weighing boat on the balance and tares it. <em>“To a chemist ‘strong’ is a number: how many moles in each cubic decimetre.”</em></p>
+            <p><strong>Scene 4 · Mr Ayo:</strong> The balance reads 4.00 g. <em>“This much NaOH is 0.100 mol. Dissolve it and make the volume exactly 250 cm³, and the strength is fixed.”</em></p>
+            <p><strong>Scene 5 · Uche &amp; Mr Ayo:</strong> <em>“Then just pour the pellets into the jerrycan until the line!”</em> Mr Ayo shakes his head: <em>“The jerrycan has no line, and water added later dilutes it.”</em></p>
+            <p><strong>Scene 6 · Mr Ayo:</strong> <em>“A volumetric flask has one line on a thin neck. That is how we get an exact volume.”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ================= 1B. WONDER WALL ================= -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">How would you make a liquid whose strength is known exactly, using only a balance and a flask? Pin your idea before we test it on the bench.</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think we can fix the strength by…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions and questions">
+            <button type="button">Weigh exactly and fill to the line (Tobi)</button>
+            <button type="button">Does dissolving change the volume? (Uche)</button>
+            <button type="button">How can pellets that soak up water be weighed exactly? (Sade)</button>
+            <button type="button">Is 0.4 per litre the same as 16 g per litre? (Kemi)</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 2A. SORT ================= -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1 · sort game</span>
+        <h2>Which step protects <em>mass</em>, which <em>volume</em>?</h2>
+        <p class="intro">Sort all 10 cards. Drag a card, or tap a card and then tap a bin. Ask: does this step make sure every gram reaches the flask, or does it fix the final 250 cm³?</p>
+
+        <div class="sort" id="chem-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="mass" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="Protects the mass bin">
+              <h4><i></i>Protects the mass</h4>
+              <small>keeps every weighed gram in the flask</small>
+              <div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="volume" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Protects the volume bin">
+              <h4><i></i>Protects the volume</h4>
+              <small>fixes the exact 250 cm³ mark</small>
+              <div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="neither" style="--bc:var(--crimson)" tabindex="0" role="button" aria-label="Neither bin">
+              <h4><i></i>Neither</h4>
+              <small>mixing or record-keeping</small>
+              <div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 2B. 3D PRACTICAL ================= -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 3D Practical · 25 min</span>
+        <h2>Making a <em>standard solution</em></h2>
+        <p class="intro">Prepare <strong>250 cm³</strong> of standard <strong>Na₂CO₃</strong> (5.30 g) cleanly, then test a flagged run (such as <strong>Overshoot</strong>) or switch to <strong>NaOH pellets</strong> (4.00 g).</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Weigh solid</h4><p>Tare boat; weigh 5.30 g Na₂CO₃.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Dissolve &amp; transfer</h4><p>Dissolve in beaker; rinse funnel in.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Fill to mark</h4><p>Dropper until meniscus sits on mark.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Invert &amp; compute</h4><p>Stopper, invert ten times; read C.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="3D standard-solution bench: top-pan balance, weighing boat, spatula, beaker, stirring rod, funnel, 250 cubic centimetre volumetric flask with ring mark, wash bottle, dropper, and stopper."></canvas>
+            <div class="stage-label"><i></i>3D standard-solution bench · drag to rotate</div>
+            <div class="stage-toast" id="bench-toast" role="status" aria-live="polite"></div>
+            <div class="stage-fallback"><p>The 3D bench couldn't start on this device. Use the expected results below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar tb-ctl">
+            <div class="seg" role="group" aria-label="Solid" id="bench-solid">
+              <button type="button" data-solid="na2co3" aria-pressed="true">Na₂CO₃ (5.30 g)</button>
+              <button type="button" data-solid="naoh" aria-pressed="false">NaOH pellets (4.00 g)</button>
+            </div>
+            <div class="tb-faults" role="group" aria-label="Preparation condition" id="bench-fault">
+              <button type="button" data-fault="none" aria-pressed="true">Clean</button>
+              <button type="button" data-fault="overshoot" aria-pressed="false">Overshoot</button>
+              <button type="button" data-fault="boatNotRinsed" aria-pressed="false">No rinse</button>
+              <button type="button" data-fault="hotSolution" aria-pressed="false">Hot soln</button>
+            </div>
+            <div class="tb-grid" id="bench-actions">
+              <button class="vt-btn" type="button" data-act="weigh">Weigh</button>
+              <button class="vt-btn" type="button" data-act="dissolveStd">Dissolve</button>
+              <button class="vt-btn" type="button" data-act="transfer">Transfer</button>
+              <button class="vt-btn" type="button" data-act="rinseStd">Rinse</button>
+              <button class="vt-btn" type="button" data-act="fill">Fill</button>
+              <button class="vt-btn zobo" type="button" data-act="invert">Invert</button>
+            </div>
+            <div class="tb-row">
+              <span class="stage-hint" id="bench-hint">Dried anhydrous Na₂CO₃ (5.30 g, primary standard).</span>
+              <button class="vt-btn" type="button" data-act="dilute" id="bench-dilute">Dilute 25→100</button>
+              <button class="vt-btn" type="button" data-act="reset" id="bench-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Record your preparations</h3>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead><tr><th>Solid</th><th>m / g</th><th>M / g mol⁻¹</th><th>n / mol</th><th>V / dm³</th><th>C / mol dm⁻³</th><th>ρ / g dm⁻³</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="sheet-note" id="rows-line">Clean preps: 0 of 1 · Flagged preps: 0 of 1</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results &amp; precautions <small>open after you record yours</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Preparation</th><th>m / g</th><th>M / g mol⁻¹</th><th>n / mol</th><th>V / dm³</th><th>C / mol dm⁻³</th><th>ρ / g dm⁻³</th></tr></thead>
+                <tbody>
+                  <tr><td>Na₂CO₃ (clean)</td><td>5.30</td><td>106</td><td>0.0500</td><td>0.250</td><td>0.200</td><td>21.2</td></tr>
+                  <tr><td>NaOH pellets (nominal)</td><td>4.00</td><td>40</td><td>0.100</td><td>0.250</td><td>0.400</td><td>16.0</td></tr>
+                  <tr><td>Na₂CO₃ diluted (25.0 → 100 cm³)</td><td>–</td><td>106</td><td>0.00500</td><td>0.100</td><td>0.0500</td><td>5.30</td></tr>
+                  <tr><td>Na₂CO₃ (overshoot +2 cm³)</td><td>5.30</td><td>106</td><td>0.0500</td><td>0.252</td><td>0.198</td><td>21.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sheet-note">NaOH pellets are <strong>not a primary standard</strong>: they are hygroscopic (they absorb water vapour and CO₂ from the air), so the true NaOH mass is less than the balance reads. Dried anhydrous Na₂CO₃ takes up very little moisture, so its weighed mass is its true mass. Overshooting by 2 cm³ lowers C by about 0.8 %.</p>
+            <p><strong>Precautions:</strong> the pellets were weighed quickly and the sack kept closed · the balance was tared with the boat on it · the solution was cooled before it was made up to the mark · the boat, beaker and funnel were rinsed into the flask · the meniscus was read at eye level · the flask was inverted to mix.</p>
+            <p><strong>Sources of error:</strong> liquid above the mark gave a solution that was too dilute (concentration too low) · pellets that had absorbed water made the true mass of NaOH too low, so the solution was weaker than calculated · an unrinsed boat left solid behind, so the concentration came out too low.</p>
+          </div>
+        </details>
+
+        <h3>Practical analysis questions</h3>
+        <div class="aq" data-answer="l02-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>Why is Na₂CO₃ a better standard than NaOH pellets?</li>
+            <li>Why was the boat rinsed into the beaker?</li>
+            <li>Why must the solution be cool when made up to the mark?</li>
+            <li>What happens to the concentration if the liquid goes above the line?</li>
+            <li>Why is 0.400 mol dm⁻³ the same strength as 16.0 g dm⁻³?</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your answers here…" aria-label="Practical analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>Dried anhydrous Na₂CO₃ is stable and absorbs very little moisture, so the mass weighed is its true mass; NaOH pellets absorb water and CO₂ from the air.</li>
+                <li>To wash every grain of weighed solid into the solution so no mass is lost.</li>
+                <li>A warm solution expands; when it cools back to room temperature its volume shrinks slightly, changing the concentration.</li>
+                <li>The concentration becomes too low because the same moles are spread through a larger volume than 250 cm³.</li>
+                <li>One mole of NaOH has a mass of 40 g, so 0.400 mol in 1 dm³ has a mass of <code>ρ = 0.400 × 40 = 16.0 g dm⁻³</code>.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= MOVEMENT BREAK ================= -->
+      <section class="l-sec" id="movement-break">
+        <span class="phase" style="--pc:var(--lime)"><b>★</b>Movement break · 45–50 min</span>
+        <h2>Mix <em>and dilute</em></h2>
+        <p class="intro">Five minutes, no screens. Stand up and stretch your arms wide. Imagine six solute particles spaced evenly across the room. Now take two big steps apart so the room "volume" doubles—the same six people are still here, just further apart! Shake out your hands and sit back down when your teacher calls you.</p>
+      </section>
+
+      <!-- ================= 3. CONCEPTS (Make Sense) ================= -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 15 min</span>
+        <h2>From <em>moles</em> to concentration and dilution</h2>
+        <p class="intro">Now we put exact definitions and equations on what the standard-solution bench showed.</p>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>The Mole and Concentration</b><span class="lv-time">12 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: The Mole and Concentration" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <div class="callout info reveal" id="mole-box">
+          <p>A <strong>mole</strong> is a counting unit, like a dozen but far larger: one mole is <strong>6.02 × 10²³</strong> particles of anything. <strong>Molar mass (M)</strong> is the mass of one mole in <strong>g mol⁻¹</strong>. <strong>Amount concentration (C)</strong> is moles per dm³ of solution (<strong>mol dm⁻³</strong>). <strong>Mass concentration (ρ)</strong> is grams per dm³ (<strong>g dm⁻³</strong>). A <strong>standard solution</strong> is one whose concentration is known accurately.</p>
+        </div>
+
+        <div class="callout big reveal" id="dm3-box" data-hook>
+          <p><strong>1 dm³ is 1000 cm³</strong>, so <strong>250 cm³ is 0.250 dm³</strong>. Moles per dm³ and grams per dm³ describe the same solution and differ only by the molar mass <strong>M</strong>.</p>
+        </div>
+
+        <h3>The equations</h3>
+        <div id="eq-list">
+          <div class="eq" id="eq-mole" data-note="Divide the mass in grams by the molar mass in g mol⁻¹ to find the number of moles.">n = m/M</div>
+          <div class="eq" id="eq-conc" data-note="Divide the moles by the volume in dm³ (convert cm³ to dm³ by dividing by 1000 first).">C = n/V <span class="st">V in dm³ (1 dm³ = 1000 cm³)</span></div>
+          <div class="eq" id="eq-rho" data-note="Multiply the amount concentration (mol dm⁻³) by the molar mass M (g mol⁻¹) to get the mass concentration in g dm⁻³.">ρ = C × M</div>
+          <div class="eq" id="eq-dil" data-note="On dilution, water is added but the moles of solute do not change, so C₁V₁ = C₂V₂.">C₁V₁ = C₂V₂ <span class="st">dilution: moles do not change</span></div>
+        </div>
+
+        <h3>Two ways to report concentration</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead><tr><th>Quantity</th><th>Symbol &amp; unit</th><th>How found</th><th>Example (NaOH, M = 40)</th><th>What the exam asks</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Amount concentration</strong></td><td>C / mol dm⁻³</td><td>n ÷ V (in dm³)</td><td>0.400 mol dm⁻³</td><td>Titration &amp; mole ratios</td></tr>
+              <tr><td><strong>Mass concentration</strong></td><td>ρ / g dm⁻³</td><td>C × M (or m ÷ V)</td><td>16.0 g dm⁻³</td><td>Grams per litre / purity</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="ph-h">Concentration explorer</h3>
+        <p>Tap a pin to compare <strong>C</strong> (mol dm⁻³), <strong>ρ</strong> (g dm⁻³) and the mass of solute in <strong>250 cm³</strong>.</p>
+        <div id="ph-explorer">
+          <div class="pos-track" id="ph-track"></div>
+          <div class="pos-info" id="ph-info" aria-live="polite">Tap a pin to read ρ and the mass in 250 cm³.</div>
+          <div class="pos-bars" id="ph-bars" aria-hidden="true">
+            <div class="pb"><span>C</span><i style="--c:var(--amber)" id="pb-C"></i><b data-b="pb-C">–</b></div>
+            <div class="pb"><span>ρ</span><i style="--c:var(--teal)" id="pb-rho"></i><b data-b="pb-rho">–</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 3B. ZOOM ================= -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 3D Zoom</span>
+        <h2>Inside the <em>flask neck</em>: dilution at particle level</h2>
+        <p class="intro">The cut-away 250 cm³ volumetric flask shows the meniscus sitting on the ring mark. Tap <strong>Dilute 25 → 250 cm³</strong> to pour 25.0 cm³ of stock into 250 cm³: there are ten times fewer ions per cm³, while the total number of particles stays unchanged.</p>
+
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="3D zoom of a cut-away 250 cubic centimetre volumetric flask neck with meniscus on the mark, a 25.0 cubic centimetre pipette of stock solution, and solute ions spreading evenly on dilution."></canvas>
+            <div class="stage-label"><i></i>3D zoom · drag to rotate</div>
+            <div class="stage-toast" id="zoom-toast" role="status" aria-live="polite"></div>
+            <div class="stage-fallback"><p>The 3D zoom couldn't start on this device. The equation C₁V₁ = C₂V₂ above carries the same idea.</p></div>
+          </div>
+          <div class="bench-readout" id="zoom-readout" aria-live="polite"></div>
+          <div class="stage-bar tb-ctl">
+            <div class="seg" role="group" aria-label="Solute" id="zoom-solute">
+              <button type="button" data-solute="na2co3" aria-pressed="true">Na₂CO₃ (0.200 M)</button>
+              <button type="button" data-solute="naoh" aria-pressed="false">NaOH (0.400 M)</button>
+            </div>
+            <div class="tb-grid" style="grid-template-columns:1fr auto">
+              <button class="vt-btn zobo" type="button" id="zoom-dilute" aria-pressed="false">Dilute 25 → 250 cm³</button>
+              <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. WORKED EXAMPLES ================= -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each problem on paper first, then check the working. Atomic masses: H = 1, C = 12, O = 16, Na = 23, S = 32.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Mass for a standard solution</h4></div>
+          <div class="example-body">
+            <p class="q">How much anhydrous Na₂CO₃ (M = 106 g mol⁻¹) makes 250 cm³ of 0.200 mol dm⁻³ solution?</p>
+            <ol class="steps-sol">
+              <li><strong>Volume in dm³:</strong> <code>250 cm³ = (250 ÷ 1000) dm³ = 0.250 dm³</code></li>
+              <li><strong>Moles needed:</strong> <code>n = 0.200 × 0.250 = 0.0500 mol</code></li>
+              <li><strong>Mass needed:</strong> <code>m = 0.0500 × 106 = 5.30 g</code></li>
+            </ol>
+            <div class="answer-line">m = 5.30 g</div>
+            <p class="note model-note">Story numbers are a teaching model, not real measurements.</p>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Concentration of the pellet solution</h4></div>
+          <div class="example-body">
+            <p class="q">Mama Sade means to dissolve 4.00 g of NaOH (M = 40 g mol⁻¹) and make it up to 250 cm³. What strength is that in mol dm⁻³ and g dm⁻³?</p>
+            <ol class="steps-sol">
+              <li><strong>Moles of NaOH:</strong> <code>n = 4.00 ÷ 40 = 0.100 mol</code></li>
+              <li><strong>Amount concentration:</strong> <code>C = 0.100 ÷ 0.250 = 0.400 mol dm⁻³</code></li>
+              <li><strong>Mass concentration:</strong> <code>ρ = 0.400 × 40 = 16.0 g dm⁻³</code></li>
+            </ol>
+            <div class="answer-line">C = 0.400 mol dm⁻³, ρ = 16.0 g dm⁻³</div>
+            <p class="sheet-note">Note: this holds only if the pellets are pure; Lesson 5 tests their real purity.</p>
+            <p class="note model-note">Story numbers are a teaching model, not real measurements.</p>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Converting between units</h4></div>
+          <div class="example-body">
+            <p class="q">(a) A jerrycan liquid is 0.0800 mol dm⁻³ NaOH: express it in g dm⁻³. (b) A sulfuric acid solution is 4.90 g dm⁻³ (M = 98 g mol⁻¹): express it in mol dm⁻³.</p>
+            <ol class="steps-sol">
+              <li><strong>(a) To g dm⁻³:</strong> <code>ρ = 0.0800 × 40 = 3.20 g dm⁻³</code></li>
+              <li><strong>(b) To mol dm⁻³:</strong> <code>C = 4.90 ÷ 98 = 0.0500 mol dm⁻³</code></li>
+              <li><strong>Check (b) backwards:</strong> <code>ρ = 0.0500 × 98 = 4.90 g dm⁻³</code></li>
+            </ol>
+            <div class="answer-line">ρ = 3.20 g dm⁻³; C = 0.0500 mol dm⁻³</div>
+            <p class="note model-note">Story numbers are a teaching model, not real measurements.</p>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Dilution</h4></div>
+          <div class="example-body">
+            <p class="q">25.0 cm³ of the 0.400 mol dm⁻³ solution is made up to 250 cm³ with water. Find the new concentration, then the volume of stock needed to make 100 cm³ of 0.100 mol dm⁻³.</p>
+            <ol class="steps-sol">
+              <li><strong>New concentration:</strong> <code>C₂ = (0.400 × 25.0) ÷ 250 = 10.0 ÷ 250 = 0.0400 mol dm⁻³</code></li>
+              <li><strong>Stock volume needed:</strong> <code>V₁ = (0.100 × 100) ÷ 0.400 = 10.0 ÷ 0.400 = 25.0 cm³</code></li>
+              <li><strong>Moles unchanged check:</strong> <code>n₁ = 0.400 × 0.0250 = 0.0100 mol</code>; <code>n₂ = 0.0400 × 0.250 = 0.0100 mol</code></li>
+            </ol>
+            <div class="answer-line">C₂ = 0.0400 mol dm⁻³ · V₁ = 25.0 cm³</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= 4B. BRIDGE ================= -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · The big idea</span>
+        <h2>Back to Bodija: <em>from a handful to a standard</em></h2>
+        <p class="intro">Mama Sade's "a handful" cannot be repeated, and pellets that soak up water cannot even be weighed exactly. Work out how much real NaOH she needs for 250 cm³ of 0.400 mol dm⁻³, and see why a chemist uses a primary standard first.</p>
+
+        <div class="bridge-card" id="bridge-card">
+          <h4>Settle the standard-solution question</h4>
+          <div class="bridge-q" data-q="mass"><p>1 · What mass of real NaOH (M = 40 g mol⁻¹) makes 250 cm³ of 0.400 mol dm⁻³ solution?</p><div class="opts"><button type="button" data-v="4.00">4.00 g</button><button type="button" data-v="1.60">1.60 g</button></div></div>
+          <div class="bridge-q" data-q="why"><p>2 · Why can't open-sack NaOH pellets serve as a primary standard?</p><div class="opts"><button type="button" data-v="hygroscopic">They absorb water and CO₂ from air</button><button type="button" data-v="slow">They dissolve too slowly</button></div></div>
+          <div class="bridge-q" data-q="first"><p>3 · Which solid should a chemist weigh first to standardise the acid?</p><div class="opts"><button type="button" data-v="na2co3">Dried anhydrous Na₂CO₃</button><button type="button" data-v="pellets">Open-sack NaOH pellets</button></div></div>
+          <div class="vt-actions" style="margin-top:16px">
+            <button class="vt-btn zobo" type="button" id="bridge-check">Give my verdict</button>
+            <button class="vt-btn" type="button" id="bridge-reset">Reset</button>
+          </div>
+          <div class="bridge-verdict vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 2:</strong> a number needs a measured mass, a measured volume and a known molar mass, and a measured solution then measures every other solution.</p>
+        </div>
+      </section>
+
+      <!-- ================= 4C. QUIZ ================= -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB questions</em></h2>
+        <p class="intro">Choose an option for instant feedback and a full explanation. Two review questions from Lesson 1 come at the end.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- ================= 5. REFLECT ================= -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 5 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 2.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can convert cm³ to dm³ accurately.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can use n = m/M for solids and solutions.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can use C = n/V with V in dm³.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can convert between g dm⁻³ and mol dm⁻³.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can describe preparing a standard solution with reasons.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <div id="recall-box"></div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>Find the concentration in mol dm⁻³ of 2.00 g of NaOH (M = 40 g mol⁻¹) in 500 cm³.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body"><p><code>n = 2.00 ÷ 40 = 0.0500 mol</code> <b>(1)</b>; <code>500 cm³ = (500 ÷ 1000) dm³ = 0.500 dm³</code>; <code>C = 0.0500 ÷ 0.500 = 0.100 mol dm⁻³</code> <b>(1)</b>.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= 5B. ASSIGNMENT ================= -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min at home</span>
+        <h2>Assignment: <em>Part A and Part B</em></h2>
+        <p class="intro">Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print">
+          <button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button>
+        </div>
+
+        <h3>Part A · Home investigation: how strong is a sugar drink?</h3>
+        <div class="aq" data-answer="l02-a1">
+          <div class="aq-top"><h4>Food only · no chemicals (0 marks)</h4></div>
+          <p><strong>You need:</strong> a kitchen scale (or a measuring spoon with a known mass of sugar), a one-litre plastic bottle marked at 1 litre, plain water and clean cups.</p>
+          <ol class="sub">
+            <li>Put 5 g of sugar in a bottle, fill with water to the 1-litre mark and shake until it has dissolved.</li>
+            <li>Put 10 g of sugar in a second bottle and fill with water to the 1-litre mark.</li>
+            <li>Put 5 g of sugar in a third bottle and fill with water only to the half-litre (500 cm³) mark.</li>
+            <li>Write each strength in g dm⁻³ and predict which tastes sweeter. Then, only if the water is safe to drink, taste a little of each from clean cups.</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Your results table and conclusion…" aria-label="Part A answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample results <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap"><table class="tbl" style="min-width:0"><thead><tr><th>Drink</th><th>Mass of sugar (g)</th><th>Volume (dm³)</th><th>Strength (g dm⁻³)</th></tr></thead><tbody>
+                <tr><td>1</td><td>5.0</td><td>1.00</td><td>5.0</td></tr>
+                <tr><td>2</td><td>10.0</td><td>1.00</td><td>10.0</td></tr>
+                <tr><td>3</td><td>5.0</td><td>0.500</td><td>10.0</td></tr>
+              </tbody></table></div>
+              <p>Strength is mass divided by volume in dm³ (<code>ρ = 5.0 ÷ 1.00 = 5.0 g dm⁻³</code>), not mass alone. Drinks 2 and 3 are equally strong because both hold 10 g per litre even though drink 3 has half the water and half the sugar. Drink 1 tastes weakest. Like Mama Sade's "handful in a bucket", a handful is not a strength—grams per dm³ is.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+        <div class="aq" data-answer="l02-b1">
+          <div class="aq-top"><h4>1. Molar masses and moles</h4><span class="marks">4 marks</span></div>
+          <p>(H = 1, C = 12, O = 16, Na = 23, S = 32, Cl = 35.5) (a) Find the molar mass of Na₂CO₃. (b) Find the moles in 2.65 g of Na₂CO₃. (c) Find the moles in 10.0 g of NaOH. (d) Find the mass of 0.0500 mol of H₂SO₄.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>M = 46 + 12 + 48 = 106 g mol⁻¹</code> <b>(1)</b></p>
+            <p>(b) <code>n = 2.65 ÷ 106 = 0.0250 mol</code> <b>(1)</b></p>
+            <p>(c) <code>M = 23 + 16 + 1 = 40 g mol⁻¹</code>; <code>n = 10.0 ÷ 40 = 0.250 mol</code> <b>(1)</b></p>
+            <p>(d) <code>M = 2 + 32 + 64 = 98 g mol⁻¹</code>; <code>m = 0.0500 × 98 = 4.90 g</code> <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Each part needs the formula (or its words), the substitution and a unit. Writing m ÷ M the wrong way up in (b) or (c) scores zero for that part; error carried forward is allowed from (a) into (b).</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b2">
+          <div class="aq-top"><h4>2. Mass of solute for a stated strength</h4><span class="marks">4 marks</span></div>
+          <p>(a) Calculate the mass of anhydrous Na₂CO₃ (M = 106 g mol⁻¹) needed to make 500 cm³ of a 0.0400 mol dm⁻³ solution. (b) Express this concentration in g dm⁻³.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>500 cm³ = (500 ÷ 1000) dm³ = 0.500 dm³</code> <b>(1)</b>; <code>n = 0.0400 × 0.500 = 0.0200 mol</code> <b>(1)</b>; <code>m = 0.0200 × 106 = 2.12 g</code> <b>(1)</b></p>
+            <p>(b) <code>ρ = 0.0400 × 106 = 4.24 g dm⁻³</code> <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Using 500 without converting gives 2120 g and loses the first two marks, but the final method mark is still available. Giving 4.24 without the unit loses the last mark.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b3">
+          <div class="aq-top"><h4>3. Concentration from mass and volume</h4><span class="marks">4 marks</span></div>
+          <p>9.80 g of sulfuric acid (M = 98 g mol⁻¹) is dissolved and made up to 250 cm³. Find the concentration in (a) mol dm⁻³ and (b) g dm⁻³.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>n = 9.80 ÷ 98 = 0.100 mol</code> <b>(1)</b>; <code>250 cm³ = (250 ÷ 1000) dm³ = 0.250 dm³</code> <b>(1)</b>; <code>C = 0.100 ÷ 0.250 = 0.400 mol dm⁻³</code> <b>(1)</b></p>
+            <p>(b) <code>ρ = 0.400 × 98 = 39.2 g dm⁻³</code> <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Both answers must include their units. "0.4" without the unit loses the third mark. A candidate who finds 39.2 g dm⁻³ first and then divides by 98 to get (a) is credited in full.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b4">
+          <div class="aq-top"><h4>4. Converting between units</h4><span class="marks">4 marks</span></div>
+          <p>(a) Express 7.30 g dm⁻³ of HCl in mol dm⁻³. (b) Express 0.0500 mol dm⁻³ of NaOH in g dm⁻³. (c) Express 0.150 mol dm⁻³ of CH₃COOH in g dm⁻³. (d) Explain why the numbers in g dm⁻³ and mol dm⁻³ for one solution are different. (M: HCl 36.5, NaOH 40, CH₃COOH 60 g mol⁻¹)</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>C = 7.30 ÷ 36.5 = 0.200 mol dm⁻³</code> <b>(1)</b></p>
+            <p>(b) <code>ρ = 0.0500 × 40 = 2.00 g dm⁻³</code> <b>(1)</b></p>
+            <p>(c) <code>ρ = 0.150 × 60 = 9.00 g dm⁻³</code> <b>(1)</b></p>
+            <p>(d) Moles per dm³ and grams per dm³ describe the same solution but differ by the molar mass; one mole has a mass of M grams. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> In (a) multiplying instead of dividing scores zero. In (d) the molar mass must be mentioned; "they are different units" is not enough.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b5">
+          <div class="aq-top"><h4>5. Preparing a standard solution</h4><span class="marks">4 marks</span></div>
+          <p>Describe how 250 cm³ of a standard solution of anhydrous sodium carbonate was prepared. Write in the past tense and give a reason for each of <strong>four</strong> steps.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Any four steps with reasons (1 mark each): The boat was placed on the balance and the balance was tared so that only the solid was weighed. · The required mass was weighed to 0.01 g so that the moles were known accurately. · The solid was dissolved in a little distilled water in a beaker and poured through a funnel into the flask. · The boat, beaker and funnel were rinsed into the flask so that no solid was lost. · Water was added until the bottom of the meniscus was on the mark at eye level so that the volume was exactly 250 cm³. · The flask was stoppered and inverted several times so that the concentration was the same throughout. <b>(4)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Steps written as commands ("weigh the solid") or in the future tense score zero for the tense, and a step without its reason scores half or less. "The solution was made to the line" with no mention of the meniscus at eye level is not enough.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b6">
+          <div class="aq-top"><h4>6. Dilution</h4><span class="marks">4 marks</span></div>
+          <p>A stock solution of hydrochloric acid has concentration 0.500 mol dm⁻³. (a) Calculate the volume of the stock needed to make 250 cm³ of a 0.0400 mol dm⁻³ solution. (b) Describe briefly how the dilution is done.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) The moles do not change: <code>V₁ = (0.0400 × 250) ÷ 0.500 = 10.0 ÷ 0.500 = 20.0 cm³</code> <b>(2)</b></p>
+            <p>(b) 20.0 cm³ of the stock was measured with a pipette <b>(1)</b> into a 250 cm³ volumetric flask, and distilled water was added to the mark and mixed. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> In (a) one mark is for C₁V₁ = C₂V₂ and one for substitution and answer with unit. In (b) a measuring cylinder instead of a pipette is not accepted when exactness is asked.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b7">
+          <div class="aq-top"><h4>7. Two faults in preparation</h4><span class="marks">3 marks</span></div>
+          <p>(a) The liquid in the flask went above the mark. State the effect on the concentration and explain. (b) A little solid was left in the weighing boat. State the effect on the concentration.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) The concentration was too low <b>(1)</b>, because the same moles were dissolved in a volume bigger than the volume used in the calculation. <b>(1)</b></p>
+            <p>(b) The concentration was too low, because fewer moles were in the flask than the mass weighed suggested. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> "Too high" scores zero in both. In (a) the reason must refer to the volume or to the moles being spread out; "because it was wrong" earns nothing.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b8">
+          <div class="aq-top"><h4>8. Why a pellet solution is not a standard</h4><span class="marks">3 marks</span></div>
+          <p>Mama Sade's sodium hydroxide pellets were left open in the yard. (a) State two ways in which the pellets change in the air. (b) State the effect on the true concentration of a solution made with them. (c) Name a substance used as a primary standard instead.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) They absorb water vapour and they absorb carbon dioxide (forming sodium carbonate). <b>(1)</b></p>
+            <p>(b) The true mass of NaOH is less than the mass weighed, so the real concentration is lower than the calculated one. <b>(1)</b></p>
+            <p>(c) Anhydrous sodium carbonate. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> In (a) both changes are required for the mark. In (b) the direction ("lower") must be given with the reason.</small></p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- ================= TEACHER NOTES ================= -->
+      <section class="l-sec" id="teacher-notes">
+        <span class="phase" style="--pc:var(--muted)"><b>T</b>For teachers</span>
+        <h2>Teacher <em>notes</em></h2>
+        <details class="reveal-box teacher">
+          <summary>Timetable, competences, differentiation <small>tap to open</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–15 Wonder · 15–45 Investigate · <strong>45–50 movement break</strong> ("mix and dilute") · 50–65 Make Sense · 65–75 Apply · 75–80 Reflect.</p>
+            <p><strong>Competences:</strong> L1 (check by running the chain backwards), L3 (hot solution on dissolving NaOH; never touch pellets), L4 (move between mass, moles and concentration), L6 (a soap maker's quality-control step).</p>
+            <p><strong>Support:</strong> a conversion ladder card (cm³ ↔ dm³, g dm⁻³ ↔ mol dm⁻³). <strong>Stretch:</strong> the effect of 1 % water in pellets on C.</p>
+            <p><strong>Model note:</strong> story numbers (5.30 g Na₂CO₃, 4.00 g NaOH, 0.0800 mol dm⁻³ jerrycan) are a teaching model, not real measurements.</p>
+          </div>
+        </details>
+
+        <div class="l-pager" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--paper-line);flex-wrap:wrap">
+          <a class="btn btn-ghost" href="../lesson-01/index.html" style="color:var(--paper-ink)">← Lesson 1</a>
+          <a class="btn btn-tour" href="../lesson-03/index.html">Next: Lesson 3, The Titration Practical →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

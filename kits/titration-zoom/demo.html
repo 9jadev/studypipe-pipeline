@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: titration-zoom</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;background:#11161c;color:#eef2f5;font:13px/1.35 system-ui,sans-serif;overflow-x:hidden}
+  #stage{position:relative;width:100%;height:56vh;min-height:300px}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  .row{padding:4px 8px;display:flex;flex-wrap:wrap;gap:5px}
+  button{min-height:34px;padding:0 10px;border-radius:17px;border:0;background:#33465a;color:#fff;font:600 12px system-ui,sans-serif;cursor:pointer}
+  button.on{background:#b4561b}
+  label{display:flex;align-items:center;gap:6px;font-size:12px}
+  input[type=range]{width:140px}
+  #tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 8px}
+  #tiles div{background:#1d2731;border-radius:8px;padding:4px 6px;font-size:11px;line-height:1.25}
+  #tiles b{display:block;font:600 12.5px ui-monospace,Menlo,monospace;color:#ffd166}
+  #check{padding:2px 10px;font:600 12px ui-monospace,Menlo,monospace}
+  #readout{padding:4px 10px 14px;font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:#b9d3e6}
+</style>
+</head><body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div class="row" id="modes"></div>
+<div class="row" id="ctl"></div>
+<div id="tiles"></div>
+<div id="check"></div>
+<div id="readout"></div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="titration-zoom.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("stage"), cv = document.getElementById("c");
+  var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  var scene = new THREE.Scene(); scene.background = new THREE.Color(0x11161c);
+  /* same studio environment map as SceneKit (lessons mount this kit on a SceneKit stage) */
+  (function () {
+    var es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x161d28, side: THREE.BackSide })));
+    function panel(w, h, c, p, r) { var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.copy(p); if (r) m.rotation.copy(r); es.add(m); }
+    panel(8, 3, new THREE.Color(4, 4, 4.2), new THREE.Vector3(0, 9.5, 0), new THREE.Euler(Math.PI / 2, 0, 0));
+    panel(2.5, 8, new THREE.Color(3, 3.1, 3.4), new THREE.Vector3(-9.5, 2, 2), new THREE.Euler(0, Math.PI / 2, 0));
+    panel(2, 7, new THREE.Color(2.6, 2.0, 1.4), new THREE.Vector3(9.5, 1, -2), new THREE.Euler(0, -Math.PI / 2, 0));
+    panel(5, 4, new THREE.Color(1.2, 1.8, 2.6), new THREE.Vector3(3, 3, 9.5), new THREE.Euler(0, Math.PI, 0));
+    var pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(es, 0.035).texture; pm.dispose();
+  })();
+  var camera = new THREE.PerspectiveCamera(36, 1, 0.05, 80);
+  var controls = new THREE.OrbitControls(camera, cv); controls.enablePan = false; controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xdde8ff, 0x1a140e, 0.65));
+  var key = new THREE.DirectionalLight(0xffffff, 1.25); key.position.set(4, 9, 6); scene.add(key);
+  var rim = new THREE.DirectionalLight(0x9fd0ff, 0.6); rim.position.set(-5, 6, -6); scene.add(rim);
+
+  var kit = TitrationZoom.create({ mode: "ions", labels: window.innerWidth >= 560 });
+  scene.add(kit);
+
+  var view = { target: new THREE.Vector3(0, 1, 0), dist: 8 }, goal = null, pitch = 0.2, yaw = 0;
+  function fitDist(d) { var a = camera.aspect; return d * Math.max(1, Math.min(2.0, 1.2 / a)); }
+  function applyView(v) {
+    var d = fitDist(v.dist);
+    camera.position.set(v.target.x + Math.sin(yaw) * Math.cos(pitch) * d, v.target.y + Math.sin(pitch) * d, v.target.z + Math.cos(yaw) * Math.cos(pitch) * d);
+    controls.target.copy(v.target); camera.lookAt(v.target);
+  }
+  function gotoView(name, now) {
+    var v = kit.viewFor(name); goal = { target: new THREE.Vector3().fromArray(v.target), dist: v.dist, pitch: v.pitch, yaw: v.yaw };
+    if (now) { view.target.copy(goal.target); view.dist = goal.dist; pitch = goal.pitch; yaw = goal.yaw; applyView(view); goal = null; }
+  }
+  function resize() { var w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); applyView(view); }
+  new ResizeObserver(resize).observe(host); resize();
+
+  function btn(parent, label, fn) { var b = document.createElement("button"); b.textContent = label; b.onclick = function () { fn(b); }; parent.appendChild(b); return b; }
+  function slider(parent, label, min, max, step, val, fn) {
+    var l = document.createElement("label"), i = document.createElement("input"), s = document.createElement("span");
+    i.type = "range"; i.min = min; i.max = max; i.step = step; i.value = val; s.textContent = label;
+    i.oninput = function () { fn(+i.value); }; l.appendChild(s); l.appendChild(i); parent.appendChild(l); return i;
+  }
+  var modesEl = document.getElementById("modes"), ctl = document.getElementById("ctl"), modeBtns = {};
+  TitrationZoom.modes.forEach(function (m) { modeBtns[m] = btn(modesEl, m, function () { setMode(m); }); });
+  function act(n, d) { return function () { kit.action(n, d); }; }
+  function setMode(m) {
+    kit.setMode(m); Object.keys(modeBtns).forEach(function (k) { modeBtns[k].classList.toggle("on", k === m); });
+    ctl.innerHTML = "";
+    if (m === "ions") {
+      btn(ctl, "Mix", act("mix")); btn(ctl, "+ acid", act("addAcid")); btn(ctl, "+ alkali", act("addBase")); btn(ctl, "Reset", act("reset"));
+    } else if (m === "flask-neck") {
+      btn(ctl, "Dilute", act("dilute")); btn(ctl, "Undo", act("undilute"));
+      btn(ctl, "NaOH 0.400", function () { kit.setState({ solute: "naoh" }); }); btn(ctl, "Na₂CO₃ 0.200", function () { kit.setState({ solute: "na2co3" }); });
+      btn(ctl, "view mark", function () { gotoView("mark"); });
+    } else if (m === "meniscus") {
+      btn(ctl, "1 drop", act("addAcid")); btn(ctl, "−1 drop", act("addBase"));
+      btn(ctl, "MO", function () { kit.setState({ indicator: "mo" }); }); btn(ctl, "PP", function () { kit.setState({ indicator: "pp" }); });
+      btn(ctl, "Reset", act("reset")); btn(ctl, "view meniscus", function () { gotoView("meniscus"); });
+    } else if (m === "ratio") {
+      ["hcl-naoh", "h2so4-naoh", "hcl-na2co3"].forEach(function (pr) { btn(ctl, pr, function () { kit.setState({ pair: pr }); }); });
+      btn(ctl, "Mix", act("mix")); btn(ctl, "+ acid", act("addAcid")); btn(ctl, "+ base", act("addBase")); btn(ctl, "Reset", act("reset"));
+    } else if (m === "scale-up") {
+      btn(ctl, "Lift 25.0", act("lift")); btn(ctl, "pellets", function () { kit.setState({ sample: "pellets" }); }); btn(ctl, "mixture", function () { kit.setState({ sample: "mixture" }); });
+      slider(ctl, "purity", 0.1, 1, 0.01, kit.params().purity, function (v) { kit.setState({ purity: v }); });
+    } else if (m === "parallax") {
+      btn(ctl, "eye above", function () { kit.setState({ eye: 1 }); }); btn(ctl, "level", function () { kit.setState({ eye: 0 }); }); btn(ctl, "below", function () { kit.setState({ eye: -1 }); });
+      btn(ctl, "bubble", function () { kit.setState({ bubble: !kit.params().bubble }); }); btn(ctl, "flush", act("flush"));
+      btn(ctl, "wet wall", function () { kit.setState({ wet: !kit.params().wet }); }); btn(ctl, "view eye", function () { gotoView("eye"); });
+      slider(ctl, "eye", -1, 1, 0.05, 0, function (v) { kit.setState({ eye: v }); });
+    }
+    gotoView("all", true);
+  }
+  btn(modesEl, "labels", function (b) { var on = !b.classList.contains("on"); b.classList.toggle("on", on); kit.setState({ labels: on }); });
+
+  /* PASS/FAIL against the Expected values of 02-lesson.md / 05-build-plan.md (model only) */
+  (function () {
+    var m = TitrationZoom.model, fails = [];
+    function eq(name, a, b) { if (typeof b === "number" ? Math.abs(a - b) > 1e-9 : a !== b) fails.push(name + " " + a + "≠" + b); }
+    var r = m.solveIons({ acid: 6, base: 6, reacted: 6 }); eq("ions H", r.H_left, 0); eq("ions water", r.water_formed, 6); eq("ions salt", r.salt_ions, 12);
+    r = m.solveIons({ acid: 8, base: 6, reacted: 6 }); eq("ions excess", r.solution, "acidic");
+    r = m.solveFlaskNeck({ dilute: false, units_shown: 12 }); eq("stock C", r.C, 0.2); eq("stock n", r.n_mol, 0.005);
+    r = m.solveFlaskNeck({ dilute: true, units_shown: 12 }); eq("dilute C", r.C, 0.02); eq("dilute n", r.n_mol, 0.005); eq("factor", r.factor, 10);
+    r = m.solveFlaskNeck({ dilute: true, flask_cm3: 100, units_shown: 12 }); eq("25→100", r.C, 0.05);
+    r = m.solveMeniscus({ drops: 4 }); eq("reading", r.reading_cm3, 20.00); eq("n acid", r.n_acid, 0.002); eq("MO at 20.00", r.colour, "yellow");
+    r = m.solveMeniscus({ drops: 5 }); eq("MO at 20.05", r.endpoint_seen, true);
+    r = m.solveMeniscus({ drops: 4, indicator: "pp" }); eq("PP at 20.00", r.colour, "colourless");
+    r = m.solveRatio({ pair: "h2so4-naoh", acid: 3, base: 6, reacted: 9 }); eq("1:2 base", r.base_used, 6); eq("1:2 ratio", r.ratio, "1 : 2");
+    r = m.solveRatio({ pair: "hcl-na2co3", acid: 6, base: 3, reacted: 9 }); eq("2:1 acid", r.acid_used, 6); eq("CO2", r.products.CO2, 3);
+    r = m.solveRatio({ pair: "hcl-naoh", acid: 5, base: 4, reacted: 9 }); eq("leftover", r.acid_left, 1);
+    r = m.solveScaleUp(m.SAMPLES.pellets); eq("pellets titre", r.titre_cm3, 22.5); eq("pellets g", r.m_found_g, 1.8); eq("pellets %", r.percent_found, 90.0);
+    r = m.solveScaleUp(m.SAMPLES.mixture); eq("mix titre", r.titre_cm3, 20.0); eq("mix g", r.m_found_g, 1.6); eq("mix %", r.percent_found, 32.0);
+    r = m.solveParallax({ eye: 1 }); eq("above", r.direction, "low"); eq("above read", r.apparent_reading, 19.85);
+    r = m.solveParallax({ eye: -1 }); eq("below", r.direction, "high");
+    r = m.solveParallax({ eye: 0 }); eq("level", r.error_cm3, 0); eq("C true", r.C_calc, 0.08);
+    r = m.solveParallax({ wet: true }); eq("wet read", r.apparent_reading, 22.2); eq("wet C", r.C_calc, 0.0889); eq("wet %", r.C_error_pct, 11.1);
+    r = m.solveParallax({ bubble: true }); eq("bubble", r.titre_true > 20, true);
+    var el = document.getElementById("check");
+    el.textContent = fails.length ? "FAIL: " + fails.join("; ") : "PASS: all Expected values reproduced by TitrationZoom.model";
+    el.style.color = fails.length ? "#ff7b7b" : "#7cf0a8";
+  })();
+
+  var ro = document.getElementById("readout"), tiles = document.getElementById("tiles"), last = "";
+  function paint() {
+    var r = kit.reading(), s = JSON.stringify(r, function (k, v) { return k === "rows" ? undefined : v; }).replace(/,"/g, ', "');
+    s += "\ntriangles " + kit.triangles();
+    if (s !== last) {
+      last = s; ro.textContent = s;
+      tiles.innerHTML = r.rows.map(function (x) { return "<div>" + x[0] + "<b>" + x[1] + "</b></div>"; }).join("");
+    }
+  }
+  var clock = new THREE.Clock();
+  (function loop() {
+    requestAnimationFrame(loop);
+    var dt = clock.getDelta();
+    kit.update(dt, clock.elapsedTime);
+    if (goal) {
+      var k = Math.min(1, dt * 4);
+      view.target.lerp(goal.target, k); view.dist += (goal.dist - view.dist) * k; pitch += (goal.pitch - pitch) * k; yaw += (goal.yaw - yaw) * k; applyView(view);
+      if (view.target.distanceTo(goal.target) < 0.005 && Math.abs(view.dist - goal.dist) < 0.01) goal = null;
+    }
+    controls.update(); renderer.render(scene, camera); paint();
+  })();
+  setMode("ions");
+  window.__kit = kit; window.__setMode = setMode; window.__gotoView = gotoView;
+})();
+</script>
+</body></html>

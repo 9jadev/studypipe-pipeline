@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: analysis-zoom v3</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b111e; color: #e8eef7; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
+  #wrap { display: flex; flex-direction: column; min-height: 100vh; max-width: 720px; margin: 0 auto; }
+  #stage { position: relative; width: 100%; height: 52vh; min-height: 290px; max-height: 400px; background: radial-gradient(circle at 50% 40%, #162238 0%, #0b111e 75%); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #actions { display: flex; gap: 8px; padding: 10px 10px 6px; }
+  #modes { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 8px; }
+  button { min-height: 36px; padding: 0 11px; border-radius: 18px; border: 1px solid rgba(148,163,184,0.22); background: #1a263b; color: #e2e8f0; font: 600 12px system-ui, sans-serif; cursor: pointer; }
+  button.pri { background: #0284c7; border-color: #38bdf8; color: #ffffff; flex: 1; }
+  button.sec { background: #24324a; color: #cbd5e1; }
+  button.on { background: #d97706; border-color: #fbbf24; color: #ffffff; }
+  #readout { padding: 4px 10px 14px; }
+  #counter { padding: 8px 10px; border-radius: 10px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.28); font: 700 12.5px ui-monospace, SFMono-Regular, monospace; color: #7dd3fc; margin-bottom: 6px; }
+  #obs { font-size: 12.5px; color: #cbd5e1; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="actions">
+    <button id="btn-run" class="pri" type="button">Run the zoom</button>
+    <button id="btn-reset" class="sec" type="button">Reset</button>
+  </div>
+  <div id="modes" role="group" aria-label="Chemistry zoom modes"></div>
+  <div id="readout">
+    <div id="counter"></div>
+    <div id="obs"></div>
+  </div>
+</div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="analysis-zoom.js"></script>
+<script>
+(function () {
+  "use strict";
+  var host = document.getElementById("stage");
+  var cv = document.getElementById("c");
+  var renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(34, 1, 0.05, 40);
+  camera.position.set(0.18, 1.15, 3.25);
+
+  var controls = null;
+  if (THREE.OrbitControls) {
+    controls = new THREE.OrbitControls(camera, cv);
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.target.set(0, 0.65, 0);
+    controls.minDistance = 1.8;
+    controls.maxDistance = 5.5;
+  } else {
+    camera.lookAt(0, 0.65, 0);
+  }
+
+  var kit = AnalysisZoom.create({ mode: "hydroxide" });
+  scene.add(kit);
+  window._kit = kit;
+
+  function resize() {
+    var w = host.clientWidth || 360;
+    var h = host.clientHeight || 300;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  var counterEl = document.getElementById("counter");
+  var obsEl = document.getElementById("obs");
+  var modesEl = document.getElementById("modes");
+  var curMode = "hydroxide";
+
+  function paintReadout() {
+    var r = kit.reading();
+    counterEl.textContent = r.counter;
+    obsEl.textContent = r.observation;
+  }
+
+  AnalysisZoom.modes.forEach(function (id) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = id;
+    if (id === curMode) b.classList.add("on");
+    b.addEventListener("click", function () {
+      curMode = id;
+      kit.setState({ mode: id });
+      Array.prototype.forEach.call(modesEl.children, function (btn) {
+        btn.classList.toggle("on", btn.textContent === id);
+      });
+      paintReadout();
+    });
+    modesEl.appendChild(b);
+  });
+
+  document.getElementById("btn-run").addEventListener("click", function () {
+    kit.action("run");
+    paintReadout();
+  });
+  document.getElementById("btn-reset").addEventListener("click", function () {
+    kit.reset();
+    paintReadout();
+  });
+
+  paintReadout();
+
+  var last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    kit.update(dt, now / 1000);
+    paintReadout();
+    if (controls) controls.update();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

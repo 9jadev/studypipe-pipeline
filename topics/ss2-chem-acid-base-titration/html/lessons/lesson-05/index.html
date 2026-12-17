@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en-NG" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 5 · Titration Calculations II: Purity, Mixtures &amp; Back-reasoning · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2): Titration Calculations II — scaling from a 25.0 cm³ aliquot to the whole flask, percentage purity, two-component mixtures by difference, and undoing a dilution.">
+  <meta name="theme-color" content="#060912">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    /* Lesson 05 specific styles — theme tokens only, prefixed tb- to avoid shell collisions */
+    .tb-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .tb-art svg { width: 100%; height: auto; max-width: 340px; }
+    .tb-art text { fill: var(--fg-soft); font-family: var(--font-mono); font-size: 11.5px; }
+    .tb-art .big { fill: var(--fg); font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+    .tb-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; }
+    .tb-timeline span { padding: 5px 10px; border-radius: 999px; background: var(--ink-900); color: var(--fg-soft); border: 1px solid var(--line); }
+    .tb-timeline span b { color: var(--amber); font-weight: 600; }
+    .tb-switch { display: flex; gap: 4px; align-items: center; }
+    .tb-switch a { padding: 4px 8px; border-radius: 8px; font-family: var(--font-mono); font-size: 11.5px; text-decoration: none; color: var(--fg-soft); border: 1px solid var(--line); }
+    .tb-switch a.now { background: var(--amber); color: var(--ink-950); border-color: var(--amber); font-weight: 700; }
+    @media (max-width: 560px) { .l-nav .offline-pill, .tb-switch { display: none; } }
+
+    /* Compact bench & zoom (phone-first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 28px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 12px; align-self: center; }
+    #method-cards div.method h4 { font-size: 14px; margin: 0; }
+    #method-cards div.method p { font-size: 12.5px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(340px, 100vw, 460px); }
+    #bench-toast { visibility: hidden; }
+    #bench-toast.show { visibility: visible; }
+
+    .stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    .stage .bench-readout div { padding: 5px 6px; }
+    .stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage .bench-readout b { font-size: 13px; display: block; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .stage .bench-readout div.is-ok { border-color: rgba(var(--ok-rgb), .6); background: rgba(var(--ok-rgb), .1); }
+
+    .tb-ctl { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px 12px; }
+    .tb-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    .tb-seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .tb-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .tb-seg button, .tb-seg2 button, .tb-grid3 button { min-height: 38px; padding: 6px 3px; font-size: 11.5px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--ink-900); color: var(--fg); font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tb-seg button[aria-pressed="true"], .tb-seg2 button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .tb-hint { margin: 0; font-size: 12.5px; color: var(--fg-soft); line-height: 1.35; }
+
+    /* Compact results table */
+    .tb-sheet { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--paper-card); }
+    .tb-table { width: 100%; min-width: 480px; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--paper-ink); }
+    .tb-table th { font-weight: 600; font-size: 11px; color: var(--paper-muted); padding: 7px 4px; border-bottom: 1px solid var(--paper-line); text-align: center; }
+    .tb-table td { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--paper-line); }
+    .tb-table td:first-child { text-align: left; padding-left: 8px; font-family: var(--font-body); font-weight: 600; }
+    .tb-empty td { text-align: center !important; color: var(--paper-muted); font-family: var(--font-body); padding: 10px; }
+
+    /* 2D purity panel */
+    .tb-purity-card { margin-top: 14px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px; }
+    .tb-purity-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--paper-ink); }
+    #zoom-purity-canvas { width: 100%; height: 214px; display: block; border-radius: 10px; }
+    .tb-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12.5px; color: var(--paper-muted); }
+    .tb-slider-row input { flex: 1; }
+    .tb-p-readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .tb-p-readout div { background: var(--paper); border: 1px solid var(--paper-line); border-radius: 8px; padding: 5px 6px; text-align: center; }
+    .tb-p-readout span { display: block; font-size: 10.5px; color: var(--paper-muted); }
+    .tb-p-readout b { font-family: var(--font-mono); font-size: 12.5px; color: var(--paper-ink); }
+
+    /* Scale Explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+    @media (max-width: 480px) { .pos-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 44px; padding: 6px 4px; font: 700 12.5px var(--font-mono); cursor: pointer; }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 10px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px 14px; font-size: 14.5px; }
+    .pos-info strong { color: var(--teal); display: block; margin-bottom: 4px; }
+    .pos-info p { margin: 0; }
+
+    /* Bridge */
+    .l05-bridge { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 26px); margin-top: 18px; }
+    .l05-bridge h4 { margin: 0 0 6px; color: var(--fg); }
+    .l05-bq { margin-top: 14px; }
+    .l05-bq p { margin: 0 0 8px; font-weight: 700; color: var(--fg); }
+    .l05-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .l05-bq .opts button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 700; cursor: pointer; }
+    .l05-bq .opts button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .l05-bq .opts button.ok { box-shadow: 0 0 0 2px var(--ok); }
+    .l05-bq .opts button.no { box-shadow: 0 0 0 2px var(--crimson); }
+    .l05-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); }
+    .l05-verdict.on { display: block; }
+    .l05-verdict.bad { background: rgba(var(--crimson-rgb), .14); border-color: var(--crimson); }
+    .note { display: block; font-size: 12.5px; color: var(--paper-muted); margin-top: 6px; font-style: italic; }
+    .l05-verdict .note { color: var(--fg-soft); }
+    .chem-eq { font-family: var(--font-mono); font-size: 0.94em; padding: 2px 6px; border-radius: 6px; background: rgba(var(--paper-ink-rgb), .06); }
+    @media (min-width: 641px) {
+      #method-cards { grid-template-columns: 1fr 1fr; }
+      #method-cards div.method { padding: 10px 14px; }
+      #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(400px, 50vw, 500px); }
+    }
+  </style>
+  <script>document.documentElement.classList.remove("no-js");</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l05">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 5 of 6 · <b>Purity, Mixtures &amp; Back-reasoning</b></span>
+      <nav class="tb-switch" aria-label="Lessons">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html" class="now" aria-current="page">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Chemistry · Lesson 5 of 6 · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Titration Calculations II: <em>Purity, Mixtures &amp; Back-reasoning</em></h1>
+        <p class="question reveal">Was the "pure" bag really pure, and how strong is Mama Kemi's vinegar?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Scale a result from a <strong>25.0 cm³ aliquot</strong> to the whole volumetric flask.</span></li>
+          <li><b>02</b><span>Find the mass of the active compound and the <strong>percentage purity</strong> of an impure sample.</span></li>
+          <li><b>03</b><span>Find the composition of a <strong>two-component mixture</strong> by difference.</span></li>
+          <li><b>04</b><span>Find the original strength of a <strong>diluted sample</strong> (vinegar).</span></li>
+          <li><b>05</b><span>Carry out the full chain with correct <strong>units and significant figures</strong>.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>L1 Critical thinking</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>L2 Clear communication</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>L4 Quantitative data</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>L6 Quality control</span>
+          <span class="chip" style="--c:var(--ok)"><i></i>L7 Careful dosing</span>
+        </div>
+        <div class="tb-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span>
+          <span><b>5–15</b> Wonder</span>
+          <span><b>15–45</b> Investigate</span>
+          <span><b>45–50</b> Break</span>
+          <span><b>50–65</b> Make sense</span>
+          <span><b>65–80</b> Apply &amp; Reflect</span>
+        </div>
+      </div>
+      <div class="tb-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 250">
+          <rect x="16" y="20" width="90" height="72" rx="10" fill="none" stroke="var(--teal)" stroke-width="2"/>
+          <text x="61" y="48" text-anchor="middle" class="big">25.0 cm³</text>
+          <text x="61" y="68" text-anchor="middle">aliquot</text>
+          <path d="M 112 56 L 196 56" stroke="var(--amber)" stroke-width="2.5" marker-end="url(#arr)"/>
+          <text x="154" y="44" text-anchor="middle" fill="var(--amber)">×10</text>
+          <rect x="204" y="20" width="100" height="72" rx="10" fill="none" stroke="var(--amber)" stroke-width="2"/>
+          <text x="254" y="48" text-anchor="middle" class="big">250 cm³</text>
+          <text x="254" y="68" text-anchor="middle">whole flask</text>
+          <text x="20" y="138" class="big">2.00 g pellets weighed</text>
+          <rect x="20" y="152" width="280" height="28" rx="8" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <rect x="22" y="154" width="248" height="24" rx="6" fill="var(--ok)" opacity="0.85"/>
+          <rect x="272" y="154" width="26" height="24" rx="4" fill="var(--crimson)" opacity="0.75"/>
+          <text x="146" y="170" text-anchor="middle" fill="var(--ink-950)" font-weight="700">1.80 g NaOH (90.0 %)</text>
+          <text x="20" y="208">0.20 g other matter (10.0 %)</text>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Sort steps</a></li>
+        <li><a href="#practical">Virtual bench</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">3D Zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+    <!-- ================= DO NOW ================= -->
+    <section class="l-sec" id="donow">
+      <div class="wrap">
+        <span class="phase">Phase 0 · Do Now (5 min)</span>
+        <h2>Retrieval warm-up</h2>
+        <p>Answer each card from memory before tapping Reveal, then mark yourself honestly.</p>
+        <div id="donow-list" class="donow"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 1: WONDER ================= -->
+    <section class="l-sec" id="story">
+      <div class="wrap">
+        <span class="phase">Phase 1 · Wonder · Anchor Story (10 min)</span>
+        <h2>The sack stamped <em>"pure"</em> &amp; Mama Kemi's vinegar</h2>
+        <p>Watch how Mama Sade's soft soap and Mama Kemi's sour water become two titration detective puzzles.</p>
+        <div class="stage" id="story-stage">
+          <div class="stage-canvas"><canvas id="story-canvas"></canvas></div>
+          <div class="stage-overlay" id="story-overlay"></div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the full 6-beat story transcript</summary>
+          <div class="reveal-body">
+            <ol>
+              <li><strong>Mama Sade (Bodija yard):</strong> Lifts the sack stamped "pure". "If the bag says pure, why is my soap so soft?"</li>
+              <li><strong>Mr Ayo (School lab):</strong> Weighs 2.00 g of pellets, dissolves them and makes up to 250 cm³. "We will measure how much of this is really caustic soda."</li>
+              <li><strong>Tobi:</strong> Pipettes 25.0 cm³ into a flask and titrates with 0.200 mol dm⁻³ HCl. The burette reads 22.50 cm³. "It took twenty-two point five."</li>
+              <li><strong>Uche:</strong> "Twenty-two point five of acid! So the sack is full of strong caustic soda!" — <strong>Mr Ayo:</strong> "Do not stop at the titre. The titre is a volume. Turn it into grams."</li>
+              <li><strong>Mama Kemi:</strong> Walks into the lab with her bottle. "Mine is sour water for my ogi. Can you tell how strong mine is?" — <strong>Mr Ayo:</strong> "Yes. But first dilute it tenfold, because it is too strong to titrate as it is."</li>
+              <li><strong>Mr Ayo:</strong> "Your vinegar was diluted from 10.0 cm³ to 100 cm³, so the liquid we titrate is ten times weaker than the bottle. Multiply back by ten."</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="l-sec" id="wonder">
+      <div class="wrap">
+        <span class="phase">Phase 1 · Wonder Wall</span>
+        <h2>What do you predict?</h2>
+        <p><em>If we titrate only 25.0 cm³ from a 250 cm³ flask, how do we find the mass in the whole flask, and how do we know what fraction of the weighed pellets is real NaOH?</em></p>
+        <div id="wall-wonder" class="wall"
+          data-prompt="Share your prediction, or tap a classmate's seed note below."
+          data-seeds='["Multiply by ten (Tobi)","Compare the mass found with the mass weighed (Uche)","What if the rest is something else that does not react? (Sade)","How do I undo my dilution? (Kemi)"]'></div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 2: INVESTIGATE ================= -->
+    <section class="l-sec" id="sort">
+      <div class="wrap">
+        <span class="phase">Phase 2 · Investigate · Sort Game (10 min)</span>
+        <h2>Which line of working comes <em>1st, 2nd or 3rd</em>?</h2>
+        <p>Drag each working step into the right stage, or tap a card and then tap a bin.</p>
+        <div class="sort" id="l05-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Unsorted working steps"></div>
+          <div class="sort-bins">
+            <div class="bin" data-bin="titration" tabindex="0"><h4>1 · Moles from titration</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="scale" tabindex="0"><h4>2 · Scale to flask / undo dilution</h4><div class="drop"></div></div>
+            <div class="bin" data-bin="final" tabindex="0"><h4>3 · Mass, purity or difference</h4><div class="drop"></div></div>
+          </div>
+          <div class="sort-actions">
+            <button type="button" class="btn btn-primary" id="sort-check">Check order</button>
+            <button type="button" class="btn btn-ghost" id="sort-reset">Reset</button>
+            <span id="sort-score" class="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="practical">
+      <div class="wrap">
+        <span class="phase">Phase 2 · Investigate · 3D Virtual Bench (15 min)</span>
+        <h2>Analyse the pellets, the mixture &amp; the vinegar</h2>
+        <div class="methods" id="method-cards">
+          <div class="method" id="m1"><b>01</b><h4>Weigh &amp; dissolve</h4><p>Weigh 2.00 g and make up to 250 cm³.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Pipette &amp; titrate</h4><p>Pipette 25.0 cm³, add indicator, titrate to end-point.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Scale to flask</h4><p>Find C_b and scale moles to whole flask.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Compute purity</h4><p>Divide mass found by weighed mass, times 100 %.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas"><canvas id="bench-canvas"></canvas></div>
+          <div class="stage-overlay" id="bench-overlay">
+            <div class="stage-toast" id="bench-toast" role="status" aria-live="polite"></div>
+          </div>
+          <div class="bench-readout" id="bench-readout"></div>
+          <div class="tb-ctl">
+            <div class="tb-seg" id="bench-samples" role="group" aria-label="Sample preset">
+              <button type="button" data-sample="pellets" aria-pressed="true">Pellets 2.00 g</button>
+              <button type="button" data-sample="mixture" aria-pressed="false">NaOH + NaCl</button>
+              <button type="button" data-sample="vinegar" aria-pressed="false">Vinegar 10→100</button>
+            </div>
+            <div class="tb-grid3">
+              <button type="button" id="bench-dissolve">Dissolve</button>
+              <button type="button" id="bench-pipette">Pipette 25.0</button>
+              <button type="button" id="bench-titrate">Titrate</button>
+              <button type="button" id="bench-scale">Show scale-up</button>
+              <button type="button" id="bench-calc">Calculate</button>
+              <button type="button" id="bench-reset">Reset</button>
+            </div>
+            <p class="tb-hint" id="bench-hint">Pellets (2.00 g in 250 cm³): Dissolve → Pipette 25.0 cm³ → Titrate → Show scale-up → Calculate.</p>
+          </div>
+        </div>
+
+        <h3>Recorded analysis results</h3>
+        <div class="tb-sheet">
+          <table class="tb-table" id="results-table">
+            <thead>
+              <tr>
+                <th>Sample</th>
+                <th>Titre / cm³</th>
+                <th>C / mol dm⁻³</th>
+                <th>Scale</th>
+                <th>Found</th>
+                <th>Weighed</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results &amp; precautions / sources of error</summary>
+          <div class="reveal-body">
+            <ul>
+              <li><strong>Pellets (2.00 g in 250 cm³):</strong> titre <code>22.50 cm³</code> of <code>0.200 mol dm⁻³</code> HCl → <code>0.180 mol dm⁻³</code> (scale factor 10 on moles, 1 on concentration) → <code>1.80 g</code> NaOH found → <strong>90.0 %</strong> pure.</li>
+              <li><strong>Mixture (5.00 g NaOH + NaCl in 500 cm³):</strong> titre <code>20.00 cm³</code> of <code>0.100 mol dm⁻³</code> HCl → <code>0.0800 mol dm⁻³</code> → <code>1.60 g</code> NaOH (<strong>32.0 %</strong>), <code>3.40 g</code> NaCl by difference.</li>
+              <li><strong>Vinegar (10.0 → 100 cm³, phenolphthalein only):</strong> titre <code>20.00 cm³</code> of <code>0.100 mol dm⁻³</code> NaOH → <code>0.0800 mol dm⁻³</code> diluted → <strong>0.800 mol dm⁻³</strong> original = <strong>48.0 g dm⁻³</strong>.</li>
+            </ul>
+            <h4>Precautions (past tense)</h4>
+            <ul>
+              <li>The whole sample was dissolved and rinsed into the volumetric flask.</li>
+              <li>The volumetric flask was made up to the mark and inverted several times to mix evenly.</li>
+              <li>The 25.0 cm³ aliquot was measured with a pipette, not poured from a measuring cylinder.</li>
+              <li>The dilution factor was applied once, at the correct stage.</li>
+            </ul>
+            <h4>Sources of error (with direction)</h4>
+            <ul>
+              <li>Pellets that absorbed CO₂ formed some sodium carbonate, which also reacts with HCl — so NaOH found and purity come out <strong>too high</strong>.</li>
+              <li>Forgetting to scale up from 25.0 cm³ to 250 cm³ gives a mass <strong>ten times too small</strong>.</li>
+              <li>Using 25.0 cm³ instead of 250 cm³ (or 500 cm³) in <code>n = C × V</code> gives the wrong mass.</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>Analysis questions</h3>
+        <div class="aq-list">
+          <div class="aq" data-answer="l05-an1">
+            <div class="aq-top"><h4>1. Why is only 25.0 cm³ titrated and not the whole 250 cm³ flask?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 1"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>The solution is mixed evenly, so 25.0 cm³ has the exact same concentration as the whole 250 cm³ flask. Titrating a small portion lets us repeat for concordant titres without wasting the whole sample.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l05-an2">
+            <div class="aq-top"><h4>2. What does 90.0 % tell Mama Sade about her sack?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 2"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>Each 100 g of pellets contains only 90.0 g of real NaOH and 10.0 g of unreactive matter (such as absorbed water). When she weighs 4.00 g, she gets only 3.60 g of caustic soda, leaving oil unreacted.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l05-an3">
+            <div class="aq-top"><h4>3. How is the NaCl mass found in the mixture?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 3"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>NaCl does not react with HCl, so we find the mass of NaOH from the titration (1.60 g) and subtract it from the total weighed mass: <code>m = 5.00 - 1.60 = 3.40 g</code>.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l05-an4">
+            <div class="aq-top"><h4>4. Why must the vinegar be diluted before titrating?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 4"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>Household vinegar (about 0.800 mol dm⁻³) is too concentrated: 25.0 cm³ would need ~200 cm³ of 0.100 mol dm⁻³ NaOH, far more than one 50 cm³ burette holds. Diluting tenfold brings the titre to 20.00 cm³.</p>
+            </div></details>
+          </div>
+          <div class="aq" data-answer="l05-an5">
+            <div class="aq-top"><h4>5. Which step needs the factor 100 ÷ 10.0?</h4><span class="marks">1 mark</span></div>
+            <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 5"></textarea>
+            <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>After finding the concentration of the diluted vinegar (0.0800 mol dm⁻³), multiply by <code>F = 100 ÷ 10.0 = 10.0</code> to recover the original bottle concentration (0.800 mol dm⁻³).</p>
+            </div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MOVEMENT BREAK (45 min) ================= -->
+    <section class="l-sec">
+      <div class="wrap">
+        <div class="callout">
+          <strong>45-minute movement break (5 min):</strong> Stand up, stretch your shoulders, and shake out your hands. When you sit back down, check that your notebook has the three stages in order: <em>titration moles → scale-up → mass &amp; purity</em>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 3: MAKE SENSE ================= -->
+    <section class="l-sec" id="concepts">
+      <div class="wrap">
+        <span class="phase">Phase 3 · Make sense (15 min)</span>
+        <h2>Scale factor, <em>purity</em> and back-reasoning</h2>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>Titration Calculations II — Purity, Mixtures &amp; Back-reasoning</b><span class="lv-time">11 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: Titration Calculations II — Purity, Mixtures &amp; Back-reasoning" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <p><strong>Percentage purity</strong> is the mass of the active compound found by titration divided by the mass of the whole sample weighed, times 100 %. A <strong>scale factor</strong> is the ratio of the volumetric flask volume to the aliquot volume (for example <code>250 ÷ 25.0</code>). A <strong>mixture</strong> has two or more components where only one reacts with the titrant, so the other is found by difference.</p>
+
+        <div class="eq" data-note="Divide the mass of pure compound found by the total mass weighed, then multiply by 100 %.">p = (m_found / m_weighed) * 100 %</div>
+        <div class="eq" data-note="Concentration times whole-flask volume in dm³ gives total moles in the flask.">n = C * V</div>
+        <div class="eq" data-note="Multiply total moles by molar mass M to get mass in grams.">m = n * M</div>
+        <div class="eq" data-note="Undo a dilution by multiplying the diluted concentration by final volume over stock volume.">C_original = C_diluted * (V_final / V_stock)</div>
+
+        <div class="callout big">
+          <strong>Key insight:</strong> The concentration in the flask already tells you the whole flask's content: <code>C × V</code>. The 25.0 cm³ aliquot only checks the concentration — it does not shrink the mass!
+        </div>
+
+        <h3>Comparing purity, mixture &amp; dilution problems</h3>
+        <div class="tb-sheet">
+          <table class="tb-table" id="props-table">
+            <thead>
+              <tr>
+                <th>Problem type</th>
+                <th>What is weighed</th>
+                <th>What is titrated</th>
+                <th>What is found</th>
+                <th>Extra step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Purity (pellets)</td>
+                <td>Impure solid (2.00 g)</td>
+                <td>25.0 cm³ of 250 cm³</td>
+                <td>Mass of pure NaOH</td>
+                <td>Divide by 2.00 g × 100 %</td>
+              </tr>
+              <tr>
+                <td>Mixture (NaOH + NaCl)</td>
+                <td>Two solids (5.00 g)</td>
+                <td>25.0 cm³ of 500 cm³</td>
+                <td>Mass of NaOH (1.60 g)</td>
+                <td>Subtract from 5.00 g → NaCl</td>
+              </tr>
+              <tr>
+                <td>Dilution (vinegar)</td>
+                <td>10.0 cm³ bottle liquid</td>
+                <td>25.0 cm³ of 100 cm³</td>
+                <td>Diluted C (0.0800 M)</td>
+                <td>Multiply by 100 ÷ 10.0 = 10.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Scale &amp; dilution factor explorer</h3>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-pins" role="group" aria-label="Scale factors"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="zoom">
+      <div class="wrap">
+        <span class="phase">Phase 3 · Make sense · 3D Concept Zoom</span>
+        <h2>Inside the flask: <em>same concentration</em>, ×10 moles</h2>
+        <p>Lift a 25.0 cm³ aliquot from the 250 cm³ flask. Watch how the particles per cm³ stay identical while the ×10 arrow recovers the whole flask.</p>
+
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas"><canvas id="zoom-canvas"></canvas></div>
+          <div class="stage-overlay" id="zoom-overlay"></div>
+          <div class="bench-readout" id="zoom-readout"></div>
+          <div class="tb-ctl">
+            <div class="tb-seg2" id="zoom-samples" role="group" aria-label="Zoom preset">
+              <button type="button" data-zs="pellets" aria-pressed="true">Pellets (250 cm³, 90.0 %)</button>
+              <button type="button" data-zs="mixture" aria-pressed="false">Mixture (500 cm³, 32.0 %)</button>
+            </div>
+            <div class="tb-seg2">
+              <button type="button" id="zoom-lift">Lift 25.0 cm³ aliquot</button>
+              <button type="button" id="zoom-reset">Reset</button>
+            </div>
+            <p class="tb-hint" id="zoom-hint">Pellets: 25.0 cm³ lifted from 250 cm³ (×10). Concentration is identical; 90.0 % of 2.00 g is NaOH.</p>
+          </div>
+        </div>
+
+        <div class="tb-purity-card">
+          <h4>Interactive purity bar (active compound vs inert matter)</h4>
+          <canvas id="zoom-purity-canvas"></canvas>
+          <div class="tb-slider-row">
+            <label for="purity-slider">Purity %:</label>
+            <input type="range" id="purity-slider" min="0" max="100" step="1" value="90">
+          </div>
+          <div class="tb-p-readout" id="zoom-purity-readout"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 4: APPLY ================= -->
+    <section class="l-sec" id="examples">
+      <div class="wrap">
+        <span class="phase">Phase 4 · Apply · Worked Examples (10 min)</span>
+        <h2>Four exam-grade <em>calculation chains</em></h2>
+
+        <details class="reveal-box" id="ex1" open>
+          <summary>Worked Example 1 · Purity of Mama Sade's pellets (90.0 %)</summary>
+          <div class="reveal-body">
+            <p><code>2.00 g</code> of impure NaOH is dissolved and made up to <code>250 cm³</code> (assume the other matter does not react with the acid). <code>25.0 cm³</code> needs <code>22.50 cm³</code> of <code>0.200 mol dm⁻³</code> HCl. Find the percentage purity.</p>
+            <ol class="steps-sol">
+              <li>Concentration of the solution: <code>C_b = (0.200 × 22.50) ÷ 25.0 = 4.50 ÷ 25.0 = 0.180 mol dm⁻³</code></li>
+              <li>Moles in the whole 250 cm³ flask: <code>n = 0.180 × 0.250 = 0.0450 mol</code></li>
+              <li>Mass of real NaOH: <code>m = 0.0450 × 40 = 1.80 g</code></li>
+              <li>Percentage purity: <code>p = (1.80 ÷ 2.00) × 100 = 90.0 %</code></li>
+              <li>Meaning: <code>0.20 g</code> of every <code>2.00 g</code> is not NaOH.</li>
+            </ol>
+            <span class="note">Story numbers are a teaching model, not real measurements.</span>
+          </div>
+        </details>
+
+        <details class="reveal-box" id="ex2">
+          <summary>Worked Example 2 · Mixture of NaOH and NaCl (500 cm³)</summary>
+          <div class="reveal-body">
+            <p><code>5.00 g</code> of a mixture of NaOH and NaCl is made up to <code>500 cm³</code>. <code>25.0 cm³</code> needs <code>20.00 cm³</code> of <code>0.100 mol dm⁻³</code> HCl. Find the mass of each component and the percentage of NaOH.</p>
+            <ol class="steps-sol">
+              <li>Concentration of NaOH: <code>C_b = (0.100 × 20.00) ÷ 25.0 = 2.00 ÷ 25.0 = 0.0800 mol dm⁻³</code></li>
+              <li>Moles in 500 cm³: <code>n = 0.0800 × 0.500 = 0.0400 mol</code></li>
+              <li>Mass of NaOH: <code>m = 0.0400 × 40 = 1.60 g</code></li>
+              <li>Mass of NaCl by difference: <code>m = 5.00 − 1.60 = 3.40 g</code></li>
+              <li>Percentage of NaOH: <code>p = (1.60 ÷ 5.00) × 100 = 32.0 %</code></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="reveal-box" id="ex3">
+          <summary>Worked Example 3 · Mama Kemi's vinegar (back-reasoning a dilution)</summary>
+          <div class="reveal-body">
+            <p><code>10.0 cm³</code> of vinegar is diluted to <code>100 cm³</code>. Using phenolphthalein (ethanoic acid is weak, equivalence about pH 8.7), <code>25.0 cm³</code> of the diluted liquid needs <code>20.00 cm³</code> of <code>0.100 mol dm⁻³</code> NaOH. Find the original strength in both units (M = 60 g mol⁻¹, ratio 1 : 1).</p>
+            <ol class="steps-sol">
+              <li>Diluted solution: <code>C = (0.100 × 20.00) ÷ 25.0 = 2.00 ÷ 25.0 = 0.0800 mol dm⁻³</code></li>
+              <li>Dilution factor: <code>F = 100 ÷ 10.0 = 10.0</code></li>
+              <li>Original concentration: <code>C_orig = 0.0800 × 10.0 = 0.800 mol dm⁻³</code></li>
+              <li>Mass concentration: <code>ρ = 0.800 × 60 = 48.0 g dm⁻³</code></li>
+              <li>Mass per 100 cm³: <code>m = 48.0 ÷ 10 = 4.80 g</code></li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="reveal-box" id="ex4">
+          <summary>Worked Example 4 · Impure sodium carbonate (2 : 1 ratio + scale-up)</summary>
+          <div class="reveal-body">
+            <p><code>1.20 g</code> of impure anhydrous sodium carbonate (soda ash) is dissolved and made up to <code>250 cm³</code>. <code>25.0 cm³</code> needs <code>20.00 cm³</code> of <code>0.100 mol dm⁻³</code> HCl (assume the other matter does not react). Find the percentage of Na₂CO₃ (<span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span>).</p>
+            <ol class="steps-sol">
+              <li>Moles of acid: <code>n(HCl) = (0.100 × 20.00) ÷ 1000 = 0.00200 mol</code></li>
+              <li>Moles of Na₂CO₃ in 25.0 cm³ (2 : 1): <code>n(Na₂CO₃) = 0.00200 ÷ 2 = 0.00100 mol</code></li>
+              <li>Scale to 250 cm³: <code>n = 0.00100 × (250 ÷ 25.0) = 0.00100 × 10.0 = 0.0100 mol</code></li>
+              <li>Mass of Na₂CO₃ (M = 106 g mol⁻¹): <code>m = 0.0100 × 106 = 1.06 g</code></li>
+              <li>Percentage purity: <code>p = (1.06 ÷ 1.20) × 100 = 88.3 %</code></li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="l-sec" id="bridge">
+      <div class="wrap">
+        <span class="phase">Phase 4 · Apply · The Bridge</span>
+        <h2>Solve the case for Mama Sade &amp; Mama Kemi</h2>
+        <div class="callout big" id="big-idea">
+          <strong>Big idea:</strong> Titrate a sample, scale it up, then compare what you found with what you weighed.
+        </div>
+        <div class="l05-bridge">
+          <h4>Case Verdict Checkpoint</h4>
+          <p>Answer all three questions to lock in the Lesson 5 clue.</p>
+          <div class="l05-bq" id="bq1"></div>
+          <div class="l05-bq" id="bq2"></div>
+          <div class="l05-bq" id="bq3"></div>
+          <div class="l05-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="quiz">
+      <div class="wrap">
+        <span class="phase">Phase 4 · Apply · Quick Check (10 min)</span>
+        <h2>12 WAEC / NECO / JAMB MCQs + 2 Review Questions</h2>
+        <div id="quiz-list"></div>
+      </div>
+    </section>
+
+    <!-- ================= PHASE 5: REFLECT & ASSIGNMENT ================= -->
+    <section class="l-sec" id="reflect">
+      <div class="wrap">
+        <span class="phase">Phase 5 · Reflect &amp; Recall (10 min)</span>
+        <h2>How confident are you?</h2>
+        <div id="rate-list" data-items='["Scale an aliquot result to the whole flask","Find the mass of a compound from a titre","Calculate percentage purity","Find the composition of a mixture by difference","Undo a dilution"]'></div>
+
+        <h3>Exit ticket (2 marks)</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>3.00 g of an impure solid has 2.40 g of the compound. Find the percentage purity.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your calculation and answer…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><code>p = (2.40 ÷ 3.00) × 100 = 80.0 %</code></p>
+          </div></details>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div id="recall-box"></div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="assignment">
+      <div class="wrap">
+        <span class="phase">Phase 5 · Home Assignment (40 min)</span>
+        <h2>Part A (Home) &amp; Part B (30-mark Written Paper)</h2>
+
+        <details class="reveal-box" open>
+          <summary>Part A · Home Investigation (0 marks · paper work only, no chemicals at home)</summary>
+          <div class="reveal-body">
+            <p>Read the acidity on a vinegar bottle label (many say about 5 %, meaning 5.0 g of ethanoic acid in each 100 cm³). With pencil and paper only:</p>
+            <ol>
+              <li>Copy the stated strength from the label (<code data-nomath>5.0 g in 100 cm³</code> → <code>50 g dm⁻³</code>).</li>
+              <li>Convert to mol dm⁻³ (<code>M = 60 g mol⁻¹</code>): <code>C = 50 ÷ 60 = 0.833 mol dm⁻³</code>.</li>
+              <li>Imagine diluting 10.0 cm³ to 100 cm³: <code>C_dil = 0.833 ÷ 10 = 0.0833 mol dm⁻³</code>.</li>
+              <li>Predict the titre of <code>0.100 mol dm⁻³</code> NaOH for a 25.0 cm³ portion: <code>V = (0.0833 × 25.0) ÷ 0.100 = 20.8 cm³</code>.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h3>Part B · 30-Mark Written Paper</h3>
+        <div class="aq-list">
+          <div class="aq" data-answer="l05-b1">
+            <div class="aq-top"><h4>b1. 2.20 g of impure NaOH in 250 cm³; 25.0 cm³ needs 21.50 cm³ of 0.200 mol dm⁻³ HCl. Find % purity.</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your 4-line working first…" aria-label="b1 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><code>C_b = (0.200 × 21.50) ÷ 25.0 = 4.300 ÷ 25.0 = 0.172 mol dm⁻³</code> <b>(1)</b></p>
+              <p><code>n = 0.172 × 0.250 = 0.0430 mol</code> <b>(1)</b></p>
+              <p><code>m = 0.0430 × 40 = 1.72 g</code> <b>(1)</b></p>
+              <p><code>p = (1.72 ÷ 2.20) × 100 = 78.2 %</code> <b>(1)</b></p>
+              <p><small><strong>Mark scheme note:</strong> using 25.0 cm³ in the mole line gives 7.82 %; giving impurity (21.8 %) scores 0 for the last mark.</small></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b2">
+            <div class="aq-top"><h4>b2. 1.60 g of impure Na₂CO₃ in 250 cm³; 25.0 cm³ needs 27.00 cm³ of 0.100 mol dm⁻³ HCl. Find % Na₂CO₃ (M = 106).</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b2 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span></p>
+              <p><code>n(HCl) = (0.100 × 27.00) ÷ 1000 = 2.700 ÷ 1000 = 0.00270 mol</code> <b>(1)</b></p>
+              <p><code>n(Na₂CO₃) = 0.00270 ÷ 2 = 0.001350 mol</code> <b>(1)</b></p>
+              <p><code>n_flask = 0.001350 × (250 ÷ 25.0) = 0.001350 × 10.0 = 0.01350 mol</code> and <code>m = 0.01350 × 106 = 1.431 g</code> <b>(1)</b></p>
+              <p><code>p = (1.431 ÷ 1.60) × 100 = 89.4 %</code> <b>(1)</b></p>
+              <p><small><strong>Mark scheme note:</strong> the 2 : 1 ratio is essential; omitting it gives &gt; 100 %.</small></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b3">
+            <div class="aq-top"><h4>b3. 6.00 g of NaOH + NaCl in 500 cm³; 25.0 cm³ needs 18.00 cm³ of 0.200 mol dm⁻³ HCl. Find m(NaOH), m(NaCl), % NaOH.</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b3 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><code>C_b = (0.200 × 18.00) ÷ 25.0 = 3.600 ÷ 25.0 = 0.144 mol dm⁻³</code> <b>(1)</b></p>
+              <p><code>n = 0.144 × 0.500 = 0.0720 mol</code> and <code>m(NaOH) = 0.0720 × 40 = 2.88 g</code> <b>(1)</b></p>
+              <p><code>m(NaCl) = 6.00 − 2.88 = 3.12 g</code> <b>(1)</b></p>
+              <p><code>p = (2.88 ÷ 6.00) × 100 = 48.0 %</code> <b>(1)</b></p>
+              <p><small><strong>Mark scheme note:</strong> using 250 cm³ instead of 500 cm³ loses the second mark; NaCl must be found by difference.</small></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b4">
+            <div class="aq-top"><h4>b4. 20.0 cm³ vinegar diluted to 250 cm³; 25.0 cm³ needs 17.60 cm³ of 0.100 mol dm⁻³ NaOH. Find original C and ρ (M = 60).</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b4 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><code>C_dil = (0.100 × 17.60) ÷ 25.0 = 1.760 ÷ 25.0 = 0.0704 mol dm⁻³</code> <b>(1)</b></p>
+              <p><code>F = 250 ÷ 20.0 = 12.5</code> <b>(1)</b></p>
+              <p><code>C_orig = 0.0704 × 12.5 = 0.880 mol dm⁻³</code> <b>(1)</b></p>
+              <p><code>ρ = 0.880 × 60 = 52.8 g dm⁻³</code> <b>(1)</b></p>
+              <p><small><strong>Mark scheme note:</strong> dividing by 12.5 or forgetting to undo the dilution loses the last two marks.</small></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b5">
+            <div class="aq-top"><h4>b5. (a) 0.00240 mol in 25.0 cm³ of 250 cm³; (b) 0.00180 mol in 25.0 cm³ of 500 cm³; (c) show C is equal; (d) explain why.</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b5 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) <code>n = 0.00240 × (250 ÷ 25.0) = 0.00240 × 10.0 = 0.0240 mol</code> <b>(1)</b></p>
+              <p>(b) <code>n = 0.00180 × (500 ÷ 25.0) = 0.00180 × 20.0 = 0.0360 mol</code> <b>(1)</b></p>
+              <p>(c) Portion: <code>C = 0.00240 ÷ 0.0250 = 0.0960 mol dm⁻³</code>; Flask: <code>C = 0.0240 ÷ 0.250 = 0.0960 mol dm⁻³</code> <b>(1)</b></p>
+              <p>(d) The solution is mixed evenly, so every cm³ holds the same number of moles; a portion is a smaller sample of the same strength. <b>(1)</b></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b6">
+            <div class="aq-top"><h4>b6. WAEC table: rough 0.40–21.30; 1st 1.60–22.10; 2nd 0.75–21.20; 3rd 2.50–23.00 cm³ with 0.100 mol dm⁻³ HCl on 25.0 cm³ NaOH.</h4><span class="marks">4 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b6 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) Rough: <code>V_r = 21.30 − 0.40 = 20.90 cm³</code>; 1st: <code>V_1 = 22.10 − 1.60 = 20.50 cm³</code>; 2nd: <code>V_2 = 21.20 − 0.75 = 20.45 cm³</code>; 3rd: <code>V_3 = 23.00 − 2.50 = 20.50 cm³</code> <b>(1)</b></p>
+              <p>Omit rough: <code>V_mean = (20.50 + 20.45 + 20.50) ÷ 3 = 61.45 ÷ 3 = 20.48 cm³</code> <b>(1)</b></p>
+              <p>(b) <span class="chem-eq">HCl + NaOH → NaCl + H₂O</span>, ratio 1 : 1 <b>(1)</b></p>
+              <p><code>C_b = (0.100 × 20.48) ÷ 25.0 = 2.048 ÷ 25.0 = 0.0819 mol dm⁻³</code> <b>(1)</b></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b7">
+            <div class="aq-top"><h4>b7. An NaOH sample is 80.0 % pure. What mass must be weighed to supply 6.00 g of real NaOH, and why is it more than 6.00 g?</h4><span class="marks">3 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your working first…" aria-label="b7 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p><code>m = 6.00 ÷ 0.800 = 7.50 g</code> <b>(2)</b></p>
+              <p>Only 80.0 % of what is weighed is sodium hydroxide, so more than 6.00 g must be weighed to get 6.00 g of the real compound. <b>(1)</b></p>
+            </div></details>
+          </div>
+
+          <div class="aq" data-answer="l05-b8">
+            <div class="aq-top"><h4>b8. Mama Sade's sack is 90.0 % NaOH. (a) What does this mean? (b) Why was her soap soft? (c) Name one possible impurity.</h4><span class="marks">3 marks</span></div>
+            <textarea class="l-textarea" placeholder="Write your answer first…" aria-label="b8 answer"></textarea>
+            <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+              <p>(a) Every 100 g of pellets contains 90.0 g of real NaOH and 10.0 g of other matter. <b>(1)</b></p>
+              <p>(b) She used less NaOH than she thought, so part of the oil was not turned into soap and stayed greasy. <b>(1)</b></p>
+              <p>(c) Water absorbed from the air, or an unreactive solid such as sodium chloride. <b>(1)</b></p>
+            </div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEACHER NOTES ================= -->
+    <section class="l-sec" id="teacher-notes">
+      <div class="wrap">
+        <span class="phase">Teacher Notes</span>
+        <h2>80-minute lesson guide</h2>
+        <ul>
+          <li><strong>Timetable:</strong> 0–5 Do Now · 5–15 Wonder (Story + Wall) · 15–45 Investigate (Sort + 3D Bench) · 45–50 Movement break · 50–65 Make sense (Video + Concepts + 3D Zoom) · 65–80 Apply &amp; Reflect; Part A/B at home.</li>
+          <li><strong>Competences:</strong> L1 (backwards check), L2 (pair role-play: explain 90.0 % to Mama Sade without saying "mole"), L4 (table, equation, chain, purity bar), L6 (soap-maker quality control), L7 (accurate dosing reduces waste).</li>
+          <li><strong>Support / Stretch:</strong> Provide a 3-stage chain skeleton card for support; stretch fast finishers with a three-component mixture.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <footer class="l-foot">
+    <div class="wrap l-foot-inner">
+      <a class="btn btn-ghost" href="../lesson-04/index.html">← Lesson 4 · Calculations I</a>
+      <a class="btn btn-primary" href="../lesson-06/index.html">Lesson 6 · Errors &amp; Practical Clinic →</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/titration-curves-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

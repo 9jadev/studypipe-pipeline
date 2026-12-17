@@ -253,6 +253,7 @@ ol.method li.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--
 .seg button { border: 0; background: transparent; color: var(--fg-soft); padding: 8px 14px; border-radius: calc(9px * var(--corner, 1)); font-weight: 700; font-size: 13px; cursor: pointer; transition: all .2s; }
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
 .stage-hint { font-size: 13px; color: var(--muted); margin-left: auto; }
+.stage p.stage-hint, .stage .stage-hint, .stage p.l7-hint { color: var(--fg-soft); }
 .stage-hint b { color: var(--fg); }
 .stage-fallback { display: none; position: absolute; inset: 0; place-items: center; text-align: center; color: var(--muted); padding: 20px; }
 .stage.no-webgl .stage-fallback { display: grid; }
@@ -325,8 +326,8 @@ details.locked > summary { opacity: .55; cursor: not-allowed; }
 .example-head h4 { margin: 0; font-size: 1.05rem; }
 .example-body { padding: 4px 22px 22px; }
 .example-body .q { font-size: 16px; font-weight: 600; color: var(--paper-ink); margin-top: 16px; }
-.steps-sol { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: s; display: grid; gap: 10px; }
-.steps-sol li { counter-increment: s; position: relative; padding-left: 40px; font-size: 15.5px; line-height: 1.6; }
+.steps-sol { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: s; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.steps-sol li { counter-increment: s; position: relative; padding-left: 40px; font-size: 15.5px; line-height: 1.6; min-width: 0; }
 .steps-sol li::before { content: "Step " counter(s); position: absolute; left: 0; top: 2px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: var(--crimson); width: 34px; line-height: 1.2; }
 .answer-line { margin-top: 14px; padding: 12px 16px; border-radius: calc(12px * var(--corner, 1)); background: rgba(var(--ok-rgb), .1); border-left: 4px solid var(--ok); font-weight: 700; font-size: 15.5px; }
 
@@ -2123,7 +2124,7 @@ body:is([data-lesson="l03"],[data-lesson="l04"],[data-lesson="l05"]) sub { font-
   .tbl-wrap, .table-scroll { overflow-x: visible; }
   .tbl, .lab-table { min-width: 0; }
   .tbl.cards thead, .lab-table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tbl.cards, .tbl.cards tbody, .lab-table.cards, .lab-table.cards tbody { display: block; width: 100%; }
+  .tbl.cards, .tbl.cards tbody, .tbl.cards tfoot, .lab-table.cards, .lab-table.cards tbody, .lab-table.cards tfoot { display: block; width: 100%; }
   .tbl.cards tr, .lab-table.cards tr { display: grid; grid-template-columns: 1fr; padding: 10px 12px; border-bottom: 1px solid var(--paper-line); }
   .tbl.cards tr:last-child, .lab-table.cards tr:last-child { border-bottom: 0; }
   .tbl.cards td, .lab-table.cards td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border: 0; min-height: 0; }

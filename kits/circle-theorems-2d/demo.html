@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: circle-theorems-2d (Paper.js)</title>
+<link rel="stylesheet" href="../../themes/exam-classic/theme.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink-950); color: var(--fg); font-family: var(--font-body); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 10px 36px; }
+  h1 { font-size: 16px; margin: 2px 0 4px; }
+  .sub { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
+  button { min-height: 36px; border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--ink-800); color: var(--fg-soft); font: 600 11.5px var(--font-body); cursor: pointer; padding: 4px 6px; }
+  button[aria-pressed="true"] { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+  .stage { border-radius: var(--radius); overflow: hidden; background: radial-gradient(70% 70% at 50% 30%, var(--ink-800), var(--ink-950)); border: 1px solid var(--line-strong); }
+  #cv-wrap { position: relative; width: 100%; height: 290px; }
+  #cv-wrap canvas { width: 100%; height: 100%; display: block; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-top: 1px solid var(--line); background: rgba(var(--ink-950-rgb), 0.75); }
+  .ctl button { min-height: 32px; font-size: 11px; padding: 3px 8px; }
+  .read { padding: 8px; border-top: 1px solid var(--line); font: 11px/1.45 var(--font-mono); color: var(--fg-soft); max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+  .checks { margin-top: 12px; font: 11px/1.5 var(--font-mono); color: var(--fg-soft); background: var(--ink-900); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 10px; }
+  .checks h2 { margin: 0 0 6px; font-size: 12.5px; color: var(--fg); }
+  .ok { color: var(--teal); }
+  .bad { color: var(--crimson); font-weight: 700; }
+  #dual-wrap { margin-top: 10px; height: 180px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); background: var(--ink-900); }
+  #dual-wrap canvas { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>circle-theorems-2d · Paper.js (14 Modes)</h1>
+  <p class="sub">Drag glowing pins on the canvas. Every angle &amp; length is computed live by <code>derive()</code>.</p>
+  <div class="modes" id="modes"></div>
+  <div class="stage">
+    <div id="cv-wrap"><canvas id="cv"></canvas></div>
+    <div class="ctl" id="ctl"></div>
+    <div class="read" id="read"></div>
+  </div>
+  <div id="dual-wrap"><canvas id="cv2"></canvas></div>
+  <div class="checks" id="checks"><h2>Automated Oke-Ado Blueprint Self-Checks</h2></div>
+</div>
+
+<script src="../_vendor/paper-core.min.js"></script>
+<script src="circle-theorems-2d.js"></script>
+<script>
+(function () {
+  "use strict";
+  var K = window.CircleTheorems2D;
+  var modesEl = document.getElementById("modes");
+  var ctlEl = document.getElementById("ctl");
+  var readEl = document.getElementById("read");
+  var checksEl = document.getElementById("checks");
+  var cv = document.getElementById("cv");
+  var cv2 = document.getElementById("cv2");
+
+  var LABELS = {
+    "parts-chords": "L1 Bench · Chords",
+    "chord-proof": "L1 Zoom · RHS Proof",
+    "angle-centre": "L2 Bench · Centre 2×",
+    "theorem1-proof": "L2 Zoom · Ray COD",
+    "cyclic-quad": "L3 Bench · Cyclic",
+    "cyclic-proof": "L3 Zoom · 2P+2R=360",
+    "tangent-kite": "L4 Bench · Tangents",
+    "tangent-proof": "L4 Zoom · Kite RHS",
+    "alt-segment": "L5 Bench · Alt Seg",
+    "alt-proof": "L5 Zoom · Diam MD",
+    "intersecting-chords": "L6 Bench · Chords",
+    "chords-proof": "L6 Zoom · Similar △",
+    "solver": "L7 Bench · Solver",
+    "auxiliary-clinic": "L7 Zoom · Aux Clinic"
+  };
+
+  var cur = (location.hash || "#angle-centre").slice(1);
+  if (!LABELS[cur]) cur = "angle-centre";
+
+  var kit = K.create({
+    canvas: cv,
+    mode: cur,
+    preset: "oke-ado",
+    onChange: showRead
+  });
+  var zoomKit = K.create({
+    canvas: cv2,
+    mode: "theorem1-proof",
+    preset: "oke-ado"
+  });
+  window.CT_KIT = kit;
+  window.CT_ZOOM = zoomKit;
+
+  function showRead(r) {
+    r = r || kit.reading();
+    readEl.textContent = JSON.stringify(r, null, 2);
+  }
+
+  function addBtn(label, fn) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.onclick = fn;
+    ctlEl.appendChild(b);
+  }
+
+  function buildControls(m) {
+    ctlEl.innerHTML = "";
+    modesEl.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.mode === m ? "true" : "false");
+    });
+    if (m === "parts-chords") {
+      addBtn("Oke-Ado 16m", function () { kit.setState({ subMode: "bisector", preset: "oke-ado" }); });
+      addBtn("Slant OK", function () { kit.action("toggleSlant"); });
+      addBtn("Vocab: Segment", function () { kit.setState({ subMode: "vocab", vocabPart: "segment" }); });
+      addBtn("Vocab: Sector", function () { kit.setState({ subMode: "vocab", vocabPart: "sector" }); });
+      addBtn("Recover O", function () { kit.action("constructBisectors"); });
+    } else if (m === "angle-centre") {
+      addBtn("Oke-Ado 108°", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("O Outside", function () { kit.setState({ preset: "outside" }); });
+      addBtn("Reflex 252°", function () { kit.setState({ preset: "reflex" }); });
+      addBtn("Bow-tie D", function () { kit.setState({ preset: "bowtie" }); });
+      addBtn("Diameter 90°", function () { kit.setState({ preset: "diameter" }); });
+    } else if (m === "cyclic-quad") {
+      addBtn("Canopy 76°/104°", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("Diameter Side", function () { kit.setState({ preset: "diameter" }); });
+      addBtn("Trap PXOY", function () { kit.setState({ preset: "trap" }); });
+    } else if (m === "tangent-kite") {
+      addBtn("Tower K (26m)", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("Pole G (52°)", function () { kit.setState({ preset: "pole-g" }); });
+      addBtn("3-4-5 (12.5m)", function () { kit.setState({ preset: "3-4-5" }); });
+    } else if (m === "alt-segment") {
+      addBtn("Truss 64°", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("Steep 48°", function () { kit.setState({ preset: "steep-48" }); });
+      addBtn("Sweep Acute", function () { kit.action("sweepAcute"); });
+      addBtn("Sweep Obtuse", function () { kit.action("sweepObtuse"); });
+    } else if (m === "intersecting-chords") {
+      addBtn("Conduits 6·4", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("Quadratic 3·12", function () { kit.setState({ preset: "quadratic" }); });
+      addBtn("Tan–Sec 4·5→6", function () { kit.setState({ preset: "tangent-secant" }); });
+      addBtn("Sec–Sec", function () { kit.setState({ preset: "secant-secant" }); });
+      addBtn("Trap PE·EF", function () { kit.setState({ showTrap: !kit.reading().showTrap }); });
+    } else if (m === "solver") {
+      addBtn("1. Oke-Ado", function () { kit.setState({ preset: "oke-ado" }); });
+      addBtn("2. Bow-Tie", function () { kit.setState({ preset: "centre-cyclic" }); });
+      addBtn("5. 2 Circles", function () { kit.setState({ preset: "intersecting-circles" }); });
+      addBtn("Mark", function () { kit.action("markAll"); });
+      addBtn("Aux", function () { kit.action("toggleAux"); });
+      addBtn("Solve All", function () { kit.action("solveAll"); });
+    } else {
+      addBtn("Next Step", function () { kit.action("nextStep"); });
+      if (m === "auxiliary-clinic") {
+        addBtn("Toggle Aux", function () { kit.action("toggleAux"); });
+        addBtn("Intersecting", function () { kit.setState({ subMode: "intersecting", auxLines: true }); });
+        addBtn("Common Chord", function () { kit.setState({ subMode: "common-chord", auxLines: true }); });
+      }
+      if (m === "cyclic-proof") {
+        addBtn("Proof", function () { kit.setState({ subMode: "proof" }); });
+        addBtn("Concyclic d/r=0.5", function () { kit.setState({ subMode: "concyclic", dRatio: 0.5 }); });
+        addBtn("Concyclic d/r=1.0", function () { kit.setState({ subMode: "concyclic", dRatio: 1.0 }); });
+      }
+      if (m === "chords-proof") {
+        addBtn("Internal", function () { kit.setState({ subMode: "internal" }); });
+        addBtn("Tan–Sec", function () { kit.setState({ subMode: "tangent-secant" }); });
+        addBtn("Arc–Chord", function () { kit.setState({ subMode: "arc-chord" }); });
+      }
+    }
+    addBtn("Reset", function () { kit.action("reset"); });
+  }
+
+  K.modes.forEach(function (m) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.dataset.mode = m;
+    b.textContent = LABELS[m] || m;
+    b.onclick = function () {
+      cur = m;
+      location.hash = m;
+      kit.setMode(m, { preset: "oke-ado" });
+      buildControls(m);
+    };
+    modesEl.appendChild(b);
+  });
+
+  // ---------- Automated Self-Checks across all 14 modes & Oke-Ado Blueprint ----------
+  var results = [];
+  function chk(name, ok, got) {
+    results.push({ name: name, ok: !!ok, got: got });
+  }
+  function near(a, b, tol) { return Math.abs(a - b) <= (tol == null ? 0.15 : tol); }
+
+  var testCv = document.createElement("canvas");
+  testCv.width = 336; testCv.height = 290;
+  testCv.style.width = "336px"; testCv.style.height = "290px";
+  testCv.style.position = "fixed"; testCv.style.left = "-9999px";
+  document.body.appendChild(testCv);
+  var tk = K.create({ canvas: testCv, mode: "parts-chords", preset: "oke-ado" });
+
+  var r = tk.reading();
+  chk("L01 Oke-Ado baffle: c=16.0, AM=8.0, d=6.0, ∠=90°", near(r.c, 16) && near(r.AM, 8) && near(r.d, 6) && r.angleOMA === 90, JSON.stringify({ c: r.c, AM: r.AM, d: r.d }));
+  r = tk.setState({ preset: "chord-12" });
+  chk("L01 chord-12: c=12.0, d=8.0", near(r.c, 12) && near(r.d, 8), JSON.stringify({ c: r.c, d: r.d }));
+  r = tk.setState({ preset: "diameter" });
+  chk("L01 diameter: c=20.0, d=0.0", near(r.c, 20) && near(r.d, 0), JSON.stringify({ c: r.c, d: r.d }));
+
+  r = tk.setMode("angle-centre", { preset: "oke-ado" });
+  chk("L02 Oke-Ado: ∠AOB=108°, ∠ACB=54°, ratio=2.00", r.central === 108 && r.acb === 54 && r.ratio === "2.00", r.central + "/" + r.acb);
+  r = tk.setState({ preset: "outside" });
+  chk("L02 O-outside: ∠AOB=108°, ∠ACB=54°, oInside=false", r.central === 108 && r.acb === 54 && !r.oInside, r.central + "/" + r.acb);
+  r = tk.setState({ preset: "reflex" });
+  chk("L02 Reflex: ∠AOB=252°, ∠ACB=126°, isReflex=true", r.central === 252 && r.acb === 126 && r.isReflex, r.central + "/" + r.acb);
+  r = tk.setState({ preset: "bowtie" });
+  chk("L02 Bow-tie: ∠ACB=54°, ∠ADB=54°", r.acb === 54 && r.adb === 54 && r.sameSeg, r.acb + "/" + r.adb);
+  r = tk.setState({ preset: "diameter" });
+  chk("L02 Diameter: ∠AOB=180°, ∠ACB=90°", r.central === 180 && r.acb === 90 && r.isDiam, r.central + "/" + r.acb);
+
+  r = tk.setMode("cyclic-quad", { preset: "oke-ado" });
+  chk("L03 Canopy: ∠P=76°, ∠R=104°, sum=180°, ext=76°", r.angP === 76 && r.angR === 104 && r.sumPR === 180 && r.extSRT === 76, r.angP + "+" + r.angR);
+  r = tk.setState({ preset: "diameter" });
+  chk("L03 Diameter quad: ∠P=68°, ∠R=112°", r.angP === 68 && r.angR === 112 && r.sumPR === 180, r.angP + "+" + r.angR);
+  r = tk.setState({ preset: "trap" });
+  chk("L03 Trap PXOY: 62°+124°=186°, valid=false", r.angP === 62 && r.angR === 124 && r.sumPR === 186 && !r.valid, r.sumPR);
+
+  r = tk.setMode("tangent-kite", { preset: "oke-ado" });
+  chk("L04 Tower K: OK=26.0, KM=KN=24.0 m", near(r.OK, 26) && near(r.KM, 24) && near(r.KN, 24), r.OK + "->" + r.KM);
+  r = tk.setState({ preset: "pole-g" });
+  chk("L04 Pole G: ∠MGN=52°, ∠MON=128°, ∠GMN=64°", r.angMKN === 52 && r.angMON === 128 && r.angKMN === 64, r.angMKN + "/" + r.angMON + "/" + r.angKMN);
+
+  r = tk.setMode("alt-segment", { preset: "oke-ado" });
+  chk("L05 Truss 64°: ∠UMP=64°, ∠MRP=64°, ∠MSP=116°, ∠TMP=116°", r.angUMP === 64 && r.angMRP === 64 && r.angMSP === 116 && r.angTMP === 116, r.angUMP + "/" + r.angMRP + "/" + r.angMSP);
+  r = tk.setState({ preset: "steep-48" });
+  chk("L05 Steep 48°: ∠UMP=48°, ∠MRP=48°, ∠MSP=132°", r.angUMP === 48 && r.angMRP === 48 && r.angMSP === 132, r.angUMP + "/" + r.angMRP);
+
+  r = tk.setMode("intersecting-chords", { preset: "oke-ado" });
+  chk("L06 Conduits: 6×4 = 3×8 = 24", near(r.AX, 6) && near(r.XB, 4) && near(r.CX, 3) && near(r.XD, 8) && near(r.prodAB, 24), r.AX + "·" + r.XB + "=" + r.CX + "·" + r.XD);
+  r = tk.setState({ preset: "tangent-secant" });
+  chk("L06 Tan-Sec: PE=4, EF=5, PF=9, PT=6, trap=20", near(r.PE, 4) && near(r.EF, 5) && near(r.PF, 9) && near(r.PT, 6) && near(r.trapPE_EF, 20), "PT=" + r.PT + ", PF=" + r.PF);
+  r = tk.setState({ preset: "secant-secant" });
+  chk("L06 Sec-Sec: PE·PF=36, PG=3, GH=9, PH=12", near(r.PG, 3) && near(r.GH, 9) && near(r.PH, 12) && near(r.prodPGH, 36), r.PG + "·" + r.PH);
+
+  r = tk.setMode("solver", { preset: "oke-ado" });
+  var vals = {};
+  r.targets.forEach(function (t) { vals[t.key] = t.val; });
+  chk("L07 Final Audit: AOB=120, ACB=60, ABC=90, BCD=105, TAB=60, DAB=75", vals.AOB === 120 && vals.ACB === 60 && vals.ABC === 90 && vals.BCD === 105 && vals.TAB === 60 && r.extra.DAB === 75, JSON.stringify(vals));
+
+  // Verify all 7 proof zooms render & step cleanly
+  var zooms = ["chord-proof", "theorem1-proof", "cyclic-proof", "tangent-proof", "alt-proof", "chords-proof", "auxiliary-clinic"];
+  var zoomsOk = true;
+  zooms.forEach(function (zm) {
+    var zr = tk.setMode(zm, { preset: "oke-ado" });
+    if (!zr || zr.mode !== zm) zoomsOk = false;
+    tk.action("nextStep");
+  });
+  chk("All 7 proof zooms mount & step cleanly", zoomsOk, zooms.length + " zooms");
+
+  // Dual PaperScope isolation + rect(partId)
+  var rectO = kit.rect("centre-O");
+  var rectZ = zoomKit.rect("centre-O");
+  chk("Dual PaperScope isolation & rect(partId)", rectO && rectO.width > 0 && rectZ && rectZ.width > 0 && kit.reading().mode === cur, "both active");
+
+  tk.destroy();
+  document.body.removeChild(testCv);
+
+  window.CT_CHECKS = results;
+  var passCount = results.filter(function (x) { return x.ok; }).length;
+  var html = "<h2>Automated Oke-Ado Blueprint Self-Checks (" + passCount + "/" + results.length + " PASS)</h2>";
+  results.forEach(function (x) {
+    html += '<div class="' + (x.ok ? "ok" : "bad") + '">' + (x.ok ? "PASS" : "FAIL") + " · " + x.name + " [" + x.got + "]</div>";
+  });
+  checksEl.innerHTML = html;
+
+  buildControls(cur);
+  showRead();
+})();
+</script>
+</body>
+</html>

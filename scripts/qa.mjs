@@ -168,16 +168,22 @@ async function checkEditorialLesson(lessonHtmlPath, prefix) {
     hasNarrator: Boolean(window.StudyNarrator && document.querySelector(".narr-dock")),
     hasNarrationScript: Boolean(window.NARRATION && Array.isArray(window.NARRATION.script) && window.NARRATION.script.length >= 4),
     hasLessonKit: Boolean(window.LessonKit),
-    hasStudyMath: Boolean(window.StudyMath && document.querySelectorAll(".sp-math[data-latex]").length > 0),
+    hasStudyMath: Boolean(window.StudyMath && window.StudyMath.version === 3),
+    mathMisses: window.StudyMath ? window.StudyMath.misses.filter((m) => m.kind === "chain" || m.kind === "prose" || m.kind === "katex").map((m) => m.kind + ": " + String(m.text).slice(0, 80)) : [],
+    mathFallbacks: document.querySelectorAll(".sp-math-fallback").length,
     mathStepsCount: document.querySelectorAll(".m-step-note, .m-eq-note").length,
+    mathExpected: Boolean(window.STUDY_MATH && Object.keys(window.STUDY_MATH.c || {}).some((k) => window.STUDY_MATH.c[k] && window.STUDY_MATH.c[k].s)),
     quizRendered: document.querySelectorAll("#quiz-list .qcard").length,
     secCount: document.querySelectorAll(".l-sec").length
   }));
   if (!engineCheck.hasNarrator) add("BLOCKING", where, "StudyNarrator dock (.narr-dock) did not mount");
   if (!engineCheck.hasNarrationScript) add("BLOCKING", where, "window.NARRATION.script is missing or has fewer than 4 chapters");
   if (!engineCheck.hasLessonKit) add("BLOCKING", where, "window.LessonKit is missing");
-  if (!engineCheck.hasStudyMath) add("BLOCKING", where, "window.StudyMath or rendered LaTeX (.sp-math[data-latex]) is missing");
-  if (engineCheck.mathStepsCount < 3) add("BLOCKING", where, `StudyMath rendered only ${engineCheck.mathStepsCount} calculation explainer notes (expected >= 3)`);
+  if (!engineCheck.hasStudyMath) add("BLOCKING", where, "StudyMath v3 or rendered KaTeX (.sp-math[data-latex]) is missing: run node scripts/compile-math.mjs topics/<slug>");
+  if (engineCheck.mathMisses.length) add("BLOCKING", where, `${engineCheck.mathMisses.length} calculation(s) are not in the compiled math.js (stale after a text edit?): re-run node scripts/compile-math.mjs. First: ${engineCheck.mathMisses[0]}`);
+  if (engineCheck.mathFallbacks) add("BLOCKING", where, `${engineCheck.mathFallbacks} LaTeX expression(s) failed to render (.sp-math-fallback)`);
+  // a lesson with calculations must show them as step cards; a lesson without calculations needs none
+  if (engineCheck.mathExpected && engineCheck.mathStepsCount < 1) add("BLOCKING", where, "this lesson has compiled calculations (math.js) but StudyMath rendered no step cards or notes");
   if (engineCheck.quizRendered < 5) add("BLOCKING", where, `#quiz-list rendered only ${engineCheck.quizRendered} questions (expected 6–12)`);
 
   // Hero screenshot
@@ -396,6 +402,18 @@ if (isTopic) {
   shots.push(await checkScreen("kit-demo"));
 }
 await browser.close();
+
+// StudyMath: the compiled-and-checked calculation report must exist and PASS (node scripts/compile-math.mjs topics/<slug>)
+if (arg && fs.existsSync(path.join(arg, "html", "index.html"))) {
+  const mr = path.join(arg, "qa", "math-report.md");
+  if (!fs.existsSync(mr)) add("BLOCKING", "math", `qa/math-report.md is missing: run node scripts/compile-math.mjs ${arg}`);
+  else {
+    const mt = fs.readFileSync(mr, "utf8");
+    if (!/^verdict: PASS/m.test(mt)) add("BLOCKING", "math", `qa/math-report.md verdict is not PASS: a calculation has a wrong value or LaTeX that does not render (see the report)`);
+    const jumps = (mt.match(/^- \*\*jump\*\*/gm) || []).length, warns = (mt.match(/^- \*\*warn\*\*/gm) || []).length;
+    if (jumps || warns) add("WARN", "math", `${jumps} step(s) do too many operations at once and ${warns} chain(s) show rounding drift (see qa/math-report.md)`);
+  }
+}
 
 function dirSize(d) {
   let t = 0;

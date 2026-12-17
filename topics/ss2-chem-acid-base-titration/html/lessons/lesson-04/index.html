@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 4 · Calculations I: Concentration from a Titre · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2), Acid–Base Titration Lesson 4: mole ratios, (CₐVₐ)/(C<sub>b</sub>V<sub>b</sub>) = nₐ/n<sub>b</sub>, the mole method step by step, and converting mol dm⁻³ to g dm⁻³.">
+  <meta name="theme-color" content="#060912">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='28' y='6' width='8' height='36' rx='2' fill='none' stroke='%23ffb23f' stroke-width='3'/%3E%3Cpath d='M20 58 L44 58 L36 44 L28 44 Z' fill='%23ffb23f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .hero-art { position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 28%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .hero-art svg { width: 100%; height: auto; max-width: 340px; }
+    .tt-t { fill: var(--fg-soft); font-family: var(--font-mono); font-size: 11px; }
+    .tt-m { fill: var(--amber); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; }
+    .timeline span { padding: 5px 10px; border-radius: 999px; background: rgba(var(--sky-rgb), .06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .timeline span b { color: var(--amber); font-weight: 600; }
+    .tt-comp { margin-top: 12px; font-size: 13.5px; color: var(--fg-soft); }
+    .tt-comp b { color: var(--teal); font-family: var(--font-mono); }
+    /* sort */
+    .tt-bins { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    @media (min-width: 641px) { .tt-bins { grid-template-columns: repeat(3, 1fr); } }
+    .sort-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+    .sort-score { font-family: var(--font-mono); font-size: 12.5px; color: var(--fg-soft); }
+    /* compact bench */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 26px 1fr; column-gap: 8px; row-gap: 0; padding: 5px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 12px; align-self: center; }
+    #method-cards div.method h4 { font-size: 14px; }
+    #method-cards div.method p { font-size: 12.5px; line-height: 1.35; margin: 0; }
+    #method-cards div.method.now { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(var(--amber-rgb), .25); }
+    #method-cards div.method.done b::after { content: " ✓"; color: var(--ok); }
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(340px, 100vw, 460px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #bench-stage .bench-readout div, #zoom-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span, #zoom-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b, #zoom-stage .bench-readout b { font-size: 12.5px; line-height: 1.2; display: block; }
+    .tt-ctl { padding: 8px 12px; display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .tt-row { display: grid; grid-template-columns: 54px 1fr; gap: 6px; align-items: center; }
+    .tt-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .tt-opts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+    .tt-btn { min-height: 36px; padding: 6px 4px; font: 600 12px var(--font-body); border-radius: calc(10px * var(--corner, 1)); border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); cursor: pointer; }
+    .tt-btn[aria-pressed="true"] { background: var(--teal); color: var(--ink-950); border-color: var(--teal); }
+    .tt-btn.tried::after { content: " ·"; color: var(--amber); }
+    .tt-titre-wrap { display: flex; align-items: center; gap: 8px; }
+    .tt-titre-in { width: 92px; min-height: 34px; padding: 4px 8px; border-radius: calc(8px * var(--corner, 1)); border: 1.5px solid var(--line-strong); background: var(--ink-950); color: var(--fg); font: 600 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tt-titre-unit { font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); }
+    .tt-act { padding: 8px 12px; gap: 6px; }
+    .tt-act .tt-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; }
+    .tt-act .vt-btn { padding: 7px 3px; font-size: 12px; min-height: 38px; }
+    .tt-act .stage-hint { margin: 0; width: 100%; font-size: 12px; }
+    /* calculation panel */
+    .tt-calc-panel { margin-top: 12px; background: var(--ink-900); color: var(--fg); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 12px; }
+    .tt-calc-chip { font-size: 12.5px; color: var(--fg-soft); padding: 6px 10px; border-radius: calc(8px * var(--corner, 1)); background: rgba(var(--amber-rgb), .1); border: 1px solid rgba(var(--amber-rgb), .25); margin-bottom: 10px; }
+    .tt-calc-chip b { color: var(--amber); }
+    .tt-calc-chip code { font-family: var(--font-mono); color: var(--teal); font-weight: 700; }
+    .tt-calc-cols { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 641px) { .tt-calc-cols { grid-template-columns: 1fr 1fr; } }
+    .tt-calc-col { background: var(--ink-950); border: 1px solid var(--line); border-radius: calc(10px * var(--corner, 1)); padding: 10px 12px; transition: box-shadow .2s var(--ease); }
+    .tt-calc-col.tt-hl, .tt-calc-chip.tt-hl { box-shadow: 0 0 0 2px var(--amber); }
+    .tt-calc-col h4 { margin: 0 0 6px; font-size: 12.5px; font-family: var(--font-mono); color: var(--teal); }
+    .tt-calc-col ol { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: var(--fg-soft); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tt-calc-col li.tt-wait { list-style: none; margin-left: -18px; color: var(--muted); font-family: var(--font-body); font-style: italic; }
+    /* results table */
+    .tt-res-wrap { margin-top: 12px; border: 1px solid var(--paper-line); border-radius: var(--radius); background: var(--paper-card); overflow: hidden; }
+    table.tt-res { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+    table.tt-res th { text-align: left; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--paper-muted); padding: 7px 6px; border-bottom: 1px solid var(--paper-line); }
+    table.tt-res td { padding: 6px; border-bottom: 1px solid var(--paper-line); color: var(--paper-ink); }
+    table.tt-res td small { display: block; color: var(--paper-muted); font-size: 10.5px; }
+    table.tt-res tr.fresh td { background: rgba(var(--amber-rgb), .12); }
+    table.tt-res .tt-empty td { color: var(--paper-muted); font-style: italic; }
+    .sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    /* movement break */
+    #movement-break .tt-move { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+    #movement-break .tt-move li { background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 15px; }
+    /* ratio explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 44px; padding: 6px 4px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 14.5px; line-height: 1.55; min-height: 96px; }
+    .pos-info b { color: var(--crimson); }
+    .pos-bar { height: 8px; border-radius: 999px; background: rgba(var(--paper-ink-rgb), .08); margin-top: 8px; overflow: hidden; }
+    .pos-bar i { display: block; height: 100%; background: var(--crimson); border-radius: inherit; }
+    /* zoom */
+    #zoom-stage .stage-canvas { height: clamp(320px, 90vw, 430px); }
+    #zoom-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    .tt-zbar { padding: 8px 12px; display: grid; gap: 6px; }
+    .tt-zrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; }
+    .tt-zacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; }
+    /* bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); margin-top: 24px; }
+    .bridge-card h4 { margin: 0 0 6px; color: var(--fg); }
+    .tt-bq { margin-top: 14px; }
+    .tt-bq h4 { margin: 0 0 8px; font-size: 15px; color: var(--fg); }
+    .tt-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tt-bq .opts button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tt-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); background: rgba(var(--ok-rgb), .18); color: var(--fg); }
+    .tt-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--pink); }
+    .tt-bq .why { margin: 8px 0 0; font-size: 13.5px; color: var(--fg-soft); display: none; }
+    .tt-bq .why.on { display: block; }
+    .chem-eq { font-family: var(--font-mono); font-weight: 600; }
+    @media (min-width: 641px) {
+      #bench-stage .stage-canvas { height: clamp(360px, 46vw, 460px); }
+      #method-cards div.method { padding: 10px 14px; }
+      .tt-ctl { grid-template-columns: 1.4fr 1fr; }
+    }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l04">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 4 of 6 · <b>Calculations I: Concentration from a Titre</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Chemistry · Lesson 4 of 6 · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Calculations I: <em>Concentration from a Titre</em></h1>
+        <p class="question reveal">How does a titre of 20.00 cm³ become the strength of the liquid in the jerrycan?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Write the <strong>balanced equation</strong> and read the <strong>mole ratio</strong>.</span></li>
+          <li><b>02</b><span>Use <strong>(CₐVₐ)/(C<sub>b</sub>V<sub>b</sub>) = nₐ/n<sub>b</sub></strong> for 1:1, 1:2 and 2:1 cases.</span></li>
+          <li><b>03</b><span>Solve the same question by <strong>moles</strong>, step by step, and check it against the formula.</span></li>
+          <li><b>04</b><span>Give the answer in both <strong>mol dm⁻³</strong> and <strong>g dm⁻³</strong>.</span></li>
+          <li><b>05</b><span>Say why <strong>CₐVₐ = C<sub>b</sub>V<sub>b</sub></strong> fails unless the ratio is 1:1.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <p class="tt-comp reveal">Competences: <b>L1</b> check backwards · <b>L4</b> equation &amp; chain · <b>L5</b> formula + moles · <b>L6</b> lab report</p>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–15</b> Wonder</span><span><b>15–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <nav class="l-switch reveal" aria-label="Lessons in this unit">
+          <a class="home" href="../../index.html">Hub</a>
+          <a href="../lesson-01/index.html">L1</a><a href="../lesson-02/index.html">L2</a><a href="../lesson-03/index.html">L3</a><a href="index.html" aria-current="page">L4</a><a href="../lesson-05/index.html">L5</a><a href="../lesson-06/index.html">L6</a>
+        </nav>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 340 250">
+          <rect x="44" y="18" width="24" height="106" rx="4" fill="none" stroke="var(--fg-soft)" stroke-width="2.5"/>
+          <rect x="46" y="64" width="20" height="58" fill="rgba(56,189,248,0.28)"/>
+          <line x1="44" y1="64" x2="68" y2="64" stroke="var(--amber)" stroke-width="2.5"/>
+          <text class="tt-m" x="78" y="68">Vₐ = 20.00 cm³</text>
+          <text class="tt-t" x="78" y="84">Cₐ = 0.100 mol dm⁻³</text>
+          <path d="M40 164 L72 164 L88 220 L24 220 Z" fill="none" stroke="var(--fg-soft)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M31 196 L81 196 L87 218 L25 218 Z" fill="rgba(240,138,36,0.45)"/>
+          <text class="tt-t" x="98" y="198">V_b = 25.0 cm³</text>
+          <text class="tt-m" x="98" y="216">C_b = 0.0800 mol dm⁻³</text>
+          <rect x="195" y="108" width="130" height="54" rx="8" fill="rgba(255,255,255,0.04)" stroke="var(--line-strong)"/>
+          <text class="tt-m" x="206" y="130">(CₐVₐ)/(C_bV_b) = nₐ/n_b</text>
+          <text class="tt-t" x="206" y="148">ρ = C × M = 3.20 g dm⁻³</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Sort game</a></li>
+        <li><a href="#practical">Calculation bench</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Particle ratio zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The big idea</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- ================= 0. DO NOW ================= -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>wake up Lessons 1, 2 and 3</em></h2>
+        <p class="intro">Four quick cards: balancing equations, finding moles, flask rinsing, and concordant mean titres. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- ================= 1. STORY ================= -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 10 min</span>
+        <h2>Twenty is a volume, <em>not a strength</em></h2>
+        <p class="intro">Back in the school chemistry lab, Tobi and Uche stare at the titre of 20.00 cm³. Mr Ayo writes the balanced equation on the board to show how a volume becomes a concentration.</p>
+
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story in the school chemistry lab: Tobi holds her titre table showing 20.00 cm³; Uche guesses the jerrycan is twenty something strong; Mr Ayo explains that 20.00 cm³ is a volume and writes HCl + NaOH → NaCl + H₂O on the chalkboard; Tobi realises moles of acid added equal moles of alkali in the flask."></canvas>
+            <div class="stage-label"><i></i>3D story · school chemistry lab</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story couldn't start on this device. Read the dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 6</span>
+          </div>
+        </div>
+
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Tobi</strong> (showing the titre table): <em>“Twenty point zero zero. Is that the strength of the jerrycan?”</em></p>
+            <p><strong>Scene 2 · Uche:</strong> <em>“It is twenty, so the liquid must be twenty something strong.”</em></p>
+            <p><strong>Scene 3 · Mr Ayo:</strong> <em>“Twenty cubic centimetres of acid. Of what strength, against how much alkali? One of those twenty is not a strength; it is a volume.”</em></p>
+            <p><strong>Scene 4 · Mr Ayo</strong> (writing <span class="chem-eq">HCl + NaOH → NaCl + H₂O</span> on the board): <em>“Count the particles. One acid cancels one alkali.”</em></p>
+            <p><strong>Scene 5 · Tobi:</strong> <em>“So the moles of acid I added equal the moles of alkali in the flask.”</em></p>
+            <p><strong>Scene 6 · Mr Ayo:</strong> <em>“Yes. Now work out those moles from the acid, and divide by the 25.0 cm³ to get the jerrycan's strength.”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- ================= WONDER WALL ================= -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">How could you turn a single volume reading from a burette into a concentration, and would the answer change if the acid were sulfuric? Pin your idea before we test it.</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="To turn a titre into concentration, I think…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions and questions">
+            <button type="button">Multiply the acid strength by the volume (Tobi)</button>
+            <button type="button">Do I need the equation? (Uche)</button>
+            <button type="button">What if two NaOH are needed per acid? (Sade)</button>
+            <button type="button">Does it matter which is in the flask? (Kemi)</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 2A. SORT ================= -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Which <em>mole ratio?</em></h2>
+        <p class="intro">Drag or tap each of the ten acid–base pairs into its balanced mole-ratio bin: <strong>1 : 1</strong>, <strong>1 : 2 (acid : base)</strong>, or <strong>2 : 1 (acid : base)</strong>.</p>
+        <div class="sort" id="tt-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Acid–base pairs to classify"></div>
+          <div class="tt-bins">
+            <div class="bin" data-bin="1:1" style="--bc:var(--teal)" tabindex="0" role="region" aria-label="1 to 1 bin"><h4><i></i>1 : 1 <small>1 acid : 1 base</small></h4><div class="drop"></div></div>
+            <div class="bin" data-bin="1:2" style="--bc:var(--amber)" tabindex="0" role="region" aria-label="1 to 2 bin"><h4><i></i>1 : 2 <small>1 acid : 2 base</small></h4><div class="drop"></div></div>
+            <div class="bin" data-bin="2:1" style="--bc:var(--crimson)" tabindex="0" role="region" aria-label="2 to 1 bin"><h4><i></i>2 : 1 <small>2 acid : 1 base</small></h4><div class="drop"></div></div>
+          </div>
+          <div class="sort-bar">
+            <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= 2B. PRACTICAL ================= -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 3D Practical · 25 min</span>
+        <h2>The calculation bench: <em>formula and moles side by side</em></h2>
+        <p class="intro">Pick each acid–base pair, load or adjust the titre, and step through the <strong>formula route</strong> and the <strong>mole route</strong> side by side before tapping <strong>Check</strong>.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Pick the pair</h4><p>Write the balanced equation; read the mole ratio.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Load the titre</h4><p>Read the burette volume for 25.0 cm³.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Step both routes</h4><p>Compare the formula and mole lines together.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Convert to g dm⁻³</h4><p>Multiply by molar mass M and check.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="3D titration calculation bench: burette on a retort stand, conical flask on a white tile, and the chalkboard behind showing the balanced equation and mole ratio."></canvas>
+            <div class="stage-label"><i></i>3D bench · drag to rotate</div>
+            <div class="stage-toast" id="bench-toast" role="status" aria-live="polite"></div>
+            <div class="stage-fallback"><p>The 3D bench couldn't start on this device. Use the calculation panel and expected results below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar tt-ctl" id="bench-ctl">
+            <div class="tt-row">
+              <span class="tt-lbl">Pair</span>
+              <div class="tt-opts" role="group" aria-label="Acid-base pair presets">
+                <button class="tt-btn" type="button" data-pair="hcl-naoh" aria-pressed="true">HCl / NaOH</button>
+                <button class="tt-btn" type="button" data-pair="hcl-na2co3" aria-pressed="false">HCl / Na₂CO₃</button>
+                <button class="tt-btn" type="button" data-pair="h2so4-naoh" aria-pressed="false">NaOH / H₂SO₄</button>
+              </div>
+            </div>
+            <div class="tt-row">
+              <label class="tt-lbl" for="bench-titre">Titre</label>
+              <div class="tt-titre-wrap">
+                <input class="tt-titre-in" type="number" id="bench-titre" value="20.00" step="0.05" min="5" max="45" aria-label="Titre volume in cubic centimetres">
+                <span class="tt-titre-unit">cm³ (flask 25.0 cm³)</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-bar tt-act">
+            <div class="tt-acts">
+              <button class="vt-btn" type="button" id="bench-step-f">Step formula</button>
+              <button class="vt-btn" type="button" id="bench-step-m">Step moles</button>
+              <button class="vt-btn zobo" type="button" id="bench-check">Check</button>
+              <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            </div>
+            <span class="stage-hint" id="bench-hint">Choose a pair, step through both routes, then tap Check.</span>
+          </div>
+        </div>
+
+        <div class="tt-calc-panel" id="calc-panel" aria-live="polite">
+          <div class="tt-calc-chip" id="calc-ratio-chip"><b>HCl + NaOH → NaCl + H₂O</b> · Ratio <code>1 : 1</code></div>
+          <div class="tt-calc-cols">
+            <div class="tt-calc-col" id="panel-formula">
+              <h4>Formula route · (CₐVₐ)/(C<sub>b</sub>V<sub>b</sub>) = nₐ/n<sub>b</sub></h4>
+              <ol><li class="tt-wait">Tap Step formula to start.</li></ol>
+            </div>
+            <div class="tt-calc-col" id="panel-moles">
+              <h4>Mole route · n = C × V</h4>
+              <ol><li class="tt-wait">Tap Step moles to start.</li></ol>
+            </div>
+          </div>
+        </div>
+
+        <h3>Your results</h3>
+        <div class="tt-res-wrap">
+          <table class="tt-res" id="results-table">
+            <thead><tr><th>Pair</th><th>Ratio</th><th>Titre / cm³</th><th>C / mol dm⁻³</th><th>ρ / g dm⁻³</th></tr></thead>
+            <tbody><tr class="tt-empty"><td colspan="5">Your solved cases appear here, one row per check.</td></tr></tbody>
+          </table>
+        </div>
+        <p class="sheet-note" id="vars-line">Presets solved: 0 of 3 (HCl/NaOH · HCl/Na₂CO₃ · NaOH/H₂SO₄)</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results <small>open after you test</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Pair (25.0 cm³ unknown)</th><th>Ratio</th><th>Titre / cm³</th><th>C / mol dm⁻³</th><th>ρ / g dm⁻³</th></tr></thead>
+                <tbody>
+                  <tr><td>HCl / NaOH (jerrycan)</td><td>1 : 1</td><td>20.00</td><td>0.0800</td><td>3.20</td></tr>
+                  <tr><td>HCl / Na₂CO₃</td><td>2 : 1</td><td>22.50</td><td>0.0450</td><td>4.77</td></tr>
+                  <tr><td>NaOH / H₂SO₄</td><td>1 : 2</td><td>30.00</td><td>0.0600</td><td>5.88</td></tr>
+                  <tr><td>Tobi's mean (HCl / NaOH)</td><td>1 : 1</td><td>20.07</td><td>0.0803</td><td>3.21</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Note:</strong> Tobi's mean titre of 20.07 cm³ gives 0.0803 mol dm⁻³, which agrees with the class value 0.0800 mol dm⁻³ to within 0.4 %, inside the 0.10 cm³ concordance tolerance.</p>
+            <p><strong>Precautions (past tense):</strong> the equation was balanced before the ratio was read; the units of volume were converted or kept the same on both sides; the mean of concordant titres only was used; working was set out line by line.</p>
+            <p><strong>Sources of error:</strong> using CₐVₐ = C<sub>b</sub>V<sub>b</sub> for a 1:2 or 2:1 case gave an answer wrong by the factor 2; using the molar mass of the wrong compound gave the wrong ρ; using the rough titre in the mean gave an answer too high.</p>
+          </div>
+        </details>
+
+        <h3>Practical analysis questions</h3>
+        <div class="aq" data-answer="l04-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>Why must the equation be written first?</li>
+            <li>How does the formula route agree with the mole route?</li>
+            <li>Which solution was the unknown in each case?</li>
+            <li>What happens to C if the mole ratio is inverted?</li>
+            <li>Why is the answer in g dm⁻³ larger than in mol dm⁻³ here?</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your answers here…" aria-label="Practical analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>Only the balanced equation gives the mole ratio nₐ : n<sub>b</sub>. Without it, you cannot know whether the ratio is 1 : 1, 1 : 2 or 2 : 1.</li>
+                <li>The formula (CₐVₐ)/(C<sub>b</sub>V<sub>b</sub>) = nₐ/n<sub>b</sub> is simply the mole route written as one fraction: nₐ = CₐVₐ ÷ 1000 and n<sub>b</sub> = C<sub>b</sub>V<sub>b</sub> ÷ 1000, and the 1000s cancel.</li>
+                <li>In HCl/NaOH the unknown was the jerrycan NaOH; in HCl/Na₂CO₃ it was Na₂CO₃; in NaOH/H₂SO₄ it was H₂SO₄.</li>
+                <li>Inverting a 1 : 2 or 2 : 1 ratio multiplies by 2 instead of dividing by 2 (or vice versa), making the calculated concentration wrong by a factor of 4.</li>
+                <li>Because ρ = C × M, and the molar masses M (40, 106, 98 g mol⁻¹) are all greater than 1.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= MOVEMENT BREAK ================= -->
+      <section class="l-sec" id="movement-break">
+        <span class="phase" style="--pc:var(--lime)"><b>☺</b>Movement break · 45 min mark · 5 min</span>
+        <h2>Be the <em>mole ratio</em></h2>
+        <p class="intro">Stand up, stretch your shoulders, and act out the three mole ratios with your hands.</p>
+        <ol class="tt-move">
+          <li><strong>1. Ratio 1 : 1 (HCl + NaOH):</strong> Hold up one finger on your left hand and one on your right, then clap them together once. One acid cancels one base.</li>
+          <li><strong>2. Ratio 1 : 2 (H₂SO₄ + 2NaOH):</strong> Hold one finger on the left and two on the right. One acid needs two bases before both hands are empty.</li>
+          <li><strong>3. Ratio 2 : 1 (2HCl + Na₂CO₃):</strong> Hold two fingers on the left and one on the right. Two acids are needed for each carbonate.</li>
+        </ol>
+      </section>
+
+      <!-- ================= 3. MAKE SENSE ================= -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 15 min</span>
+        <h2>From <em>equation</em> to concentration</h2>
+        <p class="intro">Now we connect the balanced equation to the titration formula WAEC, NECO and JAMB expect — and see why every solution on Mr Ayo's shelf depends on a primary standard.</p>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>Titration Calculations I: Concentration from a Titre</b><span class="lv-time">11 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: Titration Calculations I: Concentration from a Titre" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <div class="callout reveal" id="concept-defs">
+          <p><strong>Mole ratio &amp; titration formula:</strong> the <em>mole ratio</em> is the ratio of acid moles to base moles in the balanced equation (<strong>nₐ : n<sub>b</sub></strong>). The <em>titration formula</em> is <strong>(CₐVₐ)/(C<sub>b</sub>V<sub>b</sub>) = nₐ/n<sub>b</sub></strong>, where <strong>a</strong> is always the acid and <strong>b</strong> is always the base. The standard HCl on Mr Ayo's shelf is itself checked against the Na₂CO₃ standard from Lesson 02 (ratio 2 : 1), closing the thread that a measured solution measures every other.</p>
+          <p style="margin-top:8px"><strong>The mole method:</strong> find the moles of the known (<strong>n = C × V</strong>, with V in dm³), use the mole ratio to find the moles of the unknown, and divide by the volume of the unknown in dm³.</p>
+        </div>
+
+        <div class="callout big reveal" id="concept-warning">
+          <p><strong>Watch the ratio:</strong> <strong>CₐVₐ = C<sub>b</sub>V<sub>b</sub></strong> works <em>only</em> when the ratio is 1 : 1. For <span class="chem-eq">H₂SO₄ + 2NaOH</span> the ratio is 1/2; for <span class="chem-eq">2HCl + Na₂CO₃</span> it is 2/1.</p>
+        </div>
+
+        <span class="eq-label">The equations</span>
+        <div class="eq" id="eq-titration" data-note="Master titration formula: a is always the acid and b is always the base. Keep Vₐ and V_b in the same unit (usually cm³).">(Cₐ × Vₐ) ÷ (C_b × V_b) = nₐ ÷ n_b</div>
+        <div class="eq" id="eq-moles" data-note="Moles in a solution: convert volume from cm³ to dm³ by dividing by 1000, then multiply by molar concentration.">n = C × V</div>
+        <div class="eq" id="eq-mass" data-note="Mass concentration: multiply molar concentration (mol dm⁻³) by molar mass M (g mol⁻¹) to get g dm⁻³.">ρ = C × M</div>
+
+        <h3 id="def-compare">Comparison of the three ratios</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead><tr><th>Pair</th><th>Balanced equation</th><th>nₐ : n<sub>b</sub></th><th>Unknown base (C<sub>b</sub>)</th><th>Unknown acid (Cₐ)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>HCl / NaOH</strong></td><td><span class="chem-eq">HCl + NaOH → NaCl + H₂O</span></td><td>1 : 1</td><td>C_b = (CₐVₐ) ÷ V_b</td><td>Cₐ = (C_bV_b) ÷ Vₐ</td></tr>
+              <tr><td><strong>H₂SO₄ / NaOH</strong></td><td><span class="chem-eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</span></td><td>1 : 2</td><td>C_b = (2 × CₐVₐ) ÷ V_b</td><td>Cₐ = (C_bV_b) ÷ (2 × Vₐ)</td></tr>
+              <tr><td><strong>HCl / Na₂CO₃</strong></td><td><span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span></td><td>2 : 1</td><td>C_b = (CₐVₐ) ÷ (2 × V_b)</td><td>Cₐ = (2 × C_bV_b) ÷ Vₐ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="pos-h">Ratio Explorer: formula factor and particle picture</h3>
+        <p>Tap each mole ratio to see where the factor of 2 sits in the rearranged formula and why.</p>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-track"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite">Tap a ratio to inspect its formula factor.</div>
+        </div>
+      </section>
+
+      <!-- ================= ZOOM ================= -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 3D Particle Ratio Zoom</span>
+        <h2>Counted particles: <em>1 : 1, 1 : 2 and 2 : 1</em></h2>
+        <p class="intro">Choose an acid–base pair and tap <strong>Mix</strong> to watch molecules react in their exact equation ratio. Tap <strong>+ Acid</strong> or <strong>+ Base</strong> to see what happens when one reactant is in excess.</p>
+
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="3D particle ratio zoom: a white spotting tile with acid units on the left and base units on the right that move to the middle bay and react in exact 1:1, 1:2, or 2:1 proportions."></canvas>
+            <div class="stage-label"><i></i>3D zoom · particle ratios</div>
+            <div class="stage-toast" id="zoom-toast" role="status" aria-live="polite"></div>
+            <div class="stage-fallback"><p>The 3D particle zoom couldn't start on this device.</p></div>
+          </div>
+          <div class="bench-readout" id="zoom-readout" aria-live="polite"></div>
+          <div class="stage-bar tt-zbar">
+            <div class="tt-zrow" role="group" aria-label="Particle ratio pairs">
+              <button class="tt-btn" type="button" data-zpair="hcl-naoh" aria-pressed="true">1 HCl : 1 NaOH</button>
+              <button class="tt-btn" type="button" data-zpair="h2so4-naoh" aria-pressed="false">1 H₂SO₄ : 2 NaOH</button>
+              <button class="tt-btn" type="button" data-zpair="hcl-na2co3" aria-pressed="false">2 HCl : 1 Na₂CO₃</button>
+            </div>
+            <div class="tt-zacts">
+              <button class="vt-btn zobo" type="button" id="zoom-mix">Mix</button>
+              <button class="vt-btn" type="button" id="zoom-add-acid">+ Acid</button>
+              <button class="vt-btn" type="button" id="zoom-add-base">+ Base</button>
+              <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. WORKED EXAMPLES ================= -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each calculation on paper first, then check every line. Always write the balanced equation before picking the formula.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>The jerrycan (1 : 1, formula route)</h4></div>
+          <div class="example-body">
+            <p class="q">25.0 cm³ of the jerrycan NaOH solution needs 20.00 cm³ of 0.100 mol dm⁻³ HCl. Find the concentration in mol dm⁻³ and g dm⁻³. (<span class="chem-eq">HCl + NaOH → NaCl + H₂O</span>, ratio 1 : 1)</p>
+            <ol class="steps-sol">
+              <li><strong>Rearrange the formula for the base (ratio 1 : 1):</strong> <code>C_b = (Cₐ × Vₐ) ÷ V_b</code></li>
+              <li><strong>Substitute and divide:</strong> <code>C_b = (0.100 × 20.00) ÷ 25.0 = 2.00 ÷ 25.0 = 0.0800 mol dm⁻³</code></li>
+              <li><strong>Convert to mass concentration (M = 40 g mol⁻¹):</strong> <code>ρ = 0.0800 × 40 = 3.20 g dm⁻³</code></li>
+              <li><strong>Check by moles:</strong> <code>n(HCl) = (0.100 × 20.00) ÷ 1000 = 0.00200 mol</code>, then <code>C = 0.00200 ÷ 0.0250 = 0.0800 mol dm⁻³</code></li>
+            </ol>
+            <div class="answer-line" data-nomath>C<sub>b</sub> = 0.0800 mol dm⁻³, ρ<sub>b</sub> = 3.20 g dm⁻³</div>
+            <p class="model-note">Story numbers are a teaching model, not real measurements.</p>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>2 : 1 ratio — Na₂CO₃ by HCl</h4></div>
+          <div class="example-body">
+            <p class="q">25.0 cm³ of a Na₂CO₃ solution needs 22.50 cm³ of 0.100 mol dm⁻³ HCl. Find its concentration in both units. (<span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span>, ratio 2 : 1)</p>
+            <ol class="steps-sol">
+              <li><strong>Product of acid:</strong> <code>Cₐ × Vₐ = 0.100 × 22.50 = 2.250</code></li>
+              <li><strong>Rearrange with nₐ/n_b = 2/1:</strong> <code>C_b = (Cₐ × Vₐ) ÷ (2 × V_b)</code></li>
+              <li><strong>Substitute and divide:</strong> <code>C_b = (0.100 × 22.50) ÷ (2 × 25.0) = 2.250 ÷ 50.0 = 0.0450 mol dm⁻³</code></li>
+              <li><strong>Mass concentration (M = 106 g mol⁻¹):</strong> <code>ρ = 0.0450 × 106 = 4.77 g dm⁻³</code></li>
+            </ol>
+            <div class="answer-line" data-nomath>C<sub>b</sub> = 0.0450 mol dm⁻³, ρ<sub>b</sub> = 4.77 g dm⁻³</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>1 : 2 ratio — H₂SO₄ by NaOH</h4></div>
+          <div class="example-body">
+            <p class="q">25.0 cm³ of a sulfuric acid solution is neutralised by 30.00 cm³ of 0.100 mol dm⁻³ NaOH. Find the acid concentration in both units. (<span class="chem-eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</span>, ratio 1 : 2)</p>
+            <ol class="steps-sol">
+              <li><strong>Product of base:</strong> <code>C_b × V_b = 0.100 × 30.00 = 3.00</code></li>
+              <li><strong>Rearrange with nₐ/n_b = 1/2:</strong> <code>Cₐ = (C_b × V_b) ÷ (2 × Vₐ)</code></li>
+              <li><strong>Substitute and divide:</strong> <code>Cₐ = (0.100 × 30.00) ÷ (2 × 25.0) = 3.00 ÷ 50.0 = 0.0600 mol dm⁻³</code></li>
+              <li><strong>Mass concentration (M = 98 g mol⁻¹):</strong> <code>ρ = 0.0600 × 98 = 5.88 g dm⁻³</code></li>
+            </ol>
+            <div class="answer-line" data-nomath>Cₐ = 0.0600 mol dm⁻³, ρₐ = 5.88 g dm⁻³</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Volume of acid needed</h4></div>
+          <div class="example-body">
+            <p class="q">What volume of 0.100 mol dm⁻³ HCl neutralises 25.0 cm³ of the 0.0450 mol dm⁻³ Na₂CO₃ solution?</p>
+            <ol class="steps-sol">
+              <li><strong>Rearrange for Vₐ (ratio 2 : 1):</strong> <code>Vₐ = (2 × C_b × V_b) ÷ Cₐ</code></li>
+              <li><strong>Substitute and divide:</strong> <code>Vₐ = (2 × 0.0450 × 25.0) ÷ 0.100 = 2.25 ÷ 0.100 = 22.5 cm³</code></li>
+              <li><strong>Check:</strong> This matches the titre of 22.50 cm³ in Example 2.</li>
+            </ol>
+            <div class="answer-line">Vₐ = 22.5 cm³</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= BRIDGE ================= -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · The big idea</span>
+        <h2>The first clue: <em>the jerrycan's strength</em></h2>
+        <p class="intro">Use what you calculated to give Mama Sade a solid number for the unlabelled jerrycan.</p>
+
+        <div class="bridge-card" id="bridge-card">
+          <h4>Checking the jerrycan against Mama Sade's target</h4>
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+          <p class="model-note">Story numbers are a teaching model, not real measurements.</p>
+        </div>
+
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 4:</strong> moles of the known times the equation's ratio gives moles of the unknown; divide by its volume to get its strength.</p>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB questions</em></h2>
+        <p class="intro">Choose an option for instant feedback and a full explanation. Two review questions from Lessons 1 and 3 come at the end.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- ================= 5. REFLECT ================= -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 4.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can write the balanced equation and read the mole ratio.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can use the titration formula for 1 : 1 cases.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can use the titration formula for 1 : 2 and 2 : 1 cases.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can solve any titration calculation by the mole method.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can give the answer in both mol dm⁻³ and g dm⁻³.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>25.0 cm³ of NaOH needs 15.00 cm³ of 0.100 mol dm⁻³ HCl. Find the concentration of the NaOH.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body"><p>Ratio 1 : 1 <b>(1)</b>, so <code>C_b = (0.100 × 15.00) ÷ 25.0 = 1.50 ÷ 25.0 = 0.0600 mol dm⁻³</code> <b>(1)</b>.</p></div>
+          </details>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div class="recall-box" id="recall-box"></div>
+      </section>
+
+      <!-- ================= ASSIGNMENT ================= -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment</span>
+        <h2>Assignment: <em>Part A and Part B</em></h2>
+        <p class="intro">Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print">
+          <button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button>
+        </div>
+
+        <h3>Part A · Home investigation: What would you titrate? (0 marks)</h3>
+        <div class="aq" data-answer="l04-a1">
+          <div class="aq-top"><h4>Reading labels only — no experiments at home</h4></div>
+          <p><strong>You need:</strong> three household products (vinegar, an antacid tablet pack, and a tube of toothpaste or box of baking soda), paper and a pencil.</p>
+          <ol class="sub">
+            <li>Read the ingredients on each label and underline any acid or base you recognise.</li>
+            <li>For each one, write the balanced equation you would use if it were titrated in the laboratory with hydrochloric acid or sodium hydroxide.</li>
+            <li>Under each equation write the mole ratio of acid to base.</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="List your three products, equations and ratios…" aria-label="Part A answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample results <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap"><table class="tbl" style="min-width:0"><thead><tr><th>Product</th><th>Ingredient found</th><th>Equation for the titration</th><th>Ratio acid : base</th></tr></thead><tbody>
+                <tr><td>Vinegar bottle</td><td>ethanoic acid</td><td><span class="chem-eq">CH₃COOH + NaOH → CH₃COONa + H₂O</span></td><td>1 : 1</td></tr>
+                <tr><td>Antacid tablet</td><td>magnesium hydroxide</td><td><span class="chem-eq">2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O</span></td><td>2 : 1</td></tr>
+                <tr><td>Baking soda box</td><td>sodium hydrogencarbonate</td><td><span class="chem-eq">HCl + NaHCO₃ → NaCl + H₂O + CO₂</span></td><td>1 : 1</td></tr>
+              </tbody></table></div>
+              <p>A good answer shows each equation balanced with the coefficients giving the ratio, writes the ratio acid first, and states which solution would go in the burette and why the ratio decides whether CₐVₐ = C<sub>b</sub>V<sub>b</sub> may be used.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+        <div class="aq" data-answer="l04-b1">
+          <div class="aq-top"><h4>1. A 1 : 1 Titration</h4><span class="marks">4 marks</span></div>
+          <p>25.0 cm³ of sodium hydroxide solution needed 21.50 cm³ of 0.100 mol dm⁻³ hydrochloric acid for neutralisation. Write the equation and calculate the concentration of the alkali in mol dm⁻³.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><span class="chem-eq">HCl + NaOH → NaCl + H₂O</span>, so the ratio is 1 : 1. <b>(1)</b></p>
+            <p><code>C_b = (Cₐ × Vₐ) ÷ V_b</code> <b>(1)</b></p>
+            <p><code>C_b = (0.100 × 21.50) ÷ 25.0 = 2.150 ÷ 25.0 = 0.0860 mol dm⁻³</code> <b>(2)</b></p>
+            <p><small><strong>Mark scheme note:</strong> The equation must be balanced and the ratio read before the formula is used. Swapping the volumes gives 0.116 mol dm⁻³ and scores zero for the final two marks. A missing unit loses the last mark.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b2">
+          <div class="aq-top"><h4>2. A 2 : 1 Titration</h4><span class="marks">4 marks</span></div>
+          <p>25.0 cm³ of sodium carbonate solution needed 21.00 cm³ of 0.150 mol dm⁻³ hydrochloric acid. Write the equation and find the concentration of the carbonate in mol dm⁻³.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span>, so nₐ : n<sub>b</sub> is 2 : 1. <b>(1)</b></p>
+            <p><code>C_b = (Cₐ × Vₐ) ÷ (2 × V_b)</code> <b>(1)</b></p>
+            <p><code>C_b = (0.150 × 21.00) ÷ (2 × 25.0) = 3.150 ÷ 50.0 = 0.0630 mol dm⁻³</code> <b>(2)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Leaving out the factor 2 gives 0.126 mol dm⁻³ and loses the formula mark and the answer mark. Putting the 2 on the wrong side gives 0.252 and also scores zero for the answer.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b3">
+          <div class="aq-top"><h4>3. A 1 : 2 Titration</h4><span class="marks">4 marks</span></div>
+          <p>20.0 cm³ of sulfuric acid needed 24.00 cm³ of 0.100 mol dm⁻³ sodium hydroxide. Write the equation and find the concentration of the acid.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><span class="chem-eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</span>, so nₐ : n<sub>b</sub> is 1 : 2. <b>(1)</b></p>
+            <p><code>Cₐ = (C_b × V_b) ÷ (2 × Vₐ)</code> <b>(1)</b></p>
+            <p><code>Cₐ = (0.100 × 24.00) ÷ (2 × 20.0) = 2.400 ÷ 40.0 = 0.0600 mol dm⁻³</code> <b>(2)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Here the acid is in the flask, so Vₐ is the pipetted volume (20.0 cm³) and V<sub>b</sub> is the titre. Using CₐVₐ = C<sub>b</sub>V<sub>b</sub> gives 0.120 mol dm⁻³ and scores zero for the last two marks.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b4">
+          <div class="aq-top"><h4>4. The Same Question by Moles</h4><span class="marks">4 marks</span></div>
+          <p>Solve question 2 again by the mole method, writing one line at a time.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Moles of acid: <code>n(HCl) = (0.150 × 21.00) ÷ 1000 = 3.150 ÷ 1000 = 0.00315 mol</code> <b>(1)</b></p>
+            <p>By the equation, 2 mol HCl react with 1 mol Na₂CO₃: <code>n(Na₂CO₃) = 0.00315 ÷ 2 = 0.001575 mol</code> <b>(1)</b></p>
+            <p>Volume of the carbonate: <code>25.0 cm³ = (25.0 ÷ 1000) dm³ = 0.0250 dm³</code> <b>(1)</b></p>
+            <p><code>C = n ÷ V = 0.001575 ÷ 0.0250 = 0.0630 mol dm⁻³</code>, which agrees with question 2. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Each line is one mark. Forgetting to divide cm³ by 1000 gives an answer 1000 times too large.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b5">
+          <div class="aq-top"><h4>5. Concentration in g dm⁻³</h4><span class="marks">4 marks</span></div>
+          <p>Express the concentrations found in questions 1, 2 and 3 in g dm⁻³ (M: NaOH 40, Na₂CO₃ 106, H₂SO₄ 98 g mol⁻¹), and say which of the three solutions is the most concentrated in (i) mol dm⁻³ and (ii) g dm⁻³.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>NaOH (q1): <code>ρ = 0.0860 × 40 = 3.44 g dm⁻³</code> <b>(1)</b></p>
+            <p>Na₂CO₃ (q2): <code>ρ = 0.0630 × 106 = 6.68 g dm⁻³</code> <b>(1)</b></p>
+            <p>H₂SO₄ (q3): <code>ρ = 0.0600 × 98 = 5.88 g dm⁻³</code> <b>(1)</b></p>
+            <p>The sodium hydroxide solution is the most concentrated in mol dm⁻³ (0.0860); the sodium carbonate solution is the most concentrated in g dm⁻³ (6.68) because its molar mass is largest. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> The molar mass of the substance in the solution must be used; using 40 for all three scores zero for the last two marks.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b6">
+          <div class="aq-top"><h4>6. Volume of Acid Needed</h4><span class="marks">4 marks</span></div>
+          <p>What volume of 0.100 mol dm⁻³ hydrochloric acid neutralises 25.0 cm³ of the 0.0630 mol dm⁻³ sodium carbonate solution from question 2?</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span>, ratio 2 : 1. <b>(1)</b></p>
+            <p><code>Vₐ = (2 × C_b × V_b) ÷ Cₐ</code> <b>(1)</b></p>
+            <p><code>Vₐ = (2 × 0.0630 × 25.0) ÷ 0.100 = 3.150 ÷ 0.100 = 31.5 cm³</code> <b>(2)</b></p>
+            <p><small><strong>Mark scheme note:</strong> The factor 2 is on the top line (more acid is needed). Putting it on the bottom gives 7.88 cm³ and loses the formula and answer marks.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b7">
+          <div class="aq-top"><h4>7. Using the Wrong Formula</h4><span class="marks">3 marks</span></div>
+          <p>A student titrated 25.0 cm³ of sulfuric acid with 20.00 cm³ of 0.100 mol dm⁻³ sodium hydroxide and used CₐVₐ = C<sub>b</sub>V<sub>b</sub>. (a) Calculate the concentration the student obtained. (b) Calculate the correct concentration. (c) Explain the difference.</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>Cₐ = (0.100 × 20.00) ÷ 25.0 = 2.00 ÷ 25.0 = 0.0800 mol dm⁻³</code> <b>(1)</b></p>
+            <p>(b) <code>Cₐ = (0.100 × 20.00) ÷ (2 × 25.0) = 2.00 ÷ 50.0 = 0.0400 mol dm⁻³</code> <b>(1)</b></p>
+            <p>(c) One mole of sulfuric acid needs two moles of sodium hydroxide, so the student's answer is twice too large, because the factor 2 in the mole ratio was left out. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> In (c) both "twice" (or "factor of 2") and the 1 : 2 ratio are needed.</small></p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l04-b8">
+          <div class="aq-top"><h4>8. Which Solution Is in the Burette?</h4><span class="marks">3 marks</span></div>
+          <p>Tobi put the unknown sodium hydroxide solution in the burette and pipetted 25.0 cm³ of 0.100 mol dm⁻³ hydrochloric acid into the flask. The titre was 27.50 cm³. (a) Calculate the concentration of the sodium hydroxide. (b) Why does it matter which solution is in the burette?</p>
+          <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>C_b = (0.100 × 25.0) ÷ 27.50 = 2.50 ÷ 27.50 = 0.0909 mol dm⁻³</code> <b>(2)</b></p>
+            <p>(b) The titre is the volume of whichever solution is in the burette, and it must be given its own symbol; the labels a and b follow the acid and the base, not the apparatus. <b>(1)</b></p>
+            <p><small><strong>Mark scheme note:</strong> Using the acid volume as the titre gives 0.110 mol dm⁻³ and loses both calculation marks.</small></p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- ================= TEACHER NOTES ================= -->
+      <section class="l-sec" id="teacher-notes">
+        <span class="phase" style="--pc:var(--paper-muted)"><b>T</b>Teacher notes</span>
+        <h2>Running this lesson in <em>80 minutes</em></h2>
+        <details class="reveal-box">
+          <summary>Timings, competences and differentiation <small>for the teacher</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timings:</strong> 0–5 Do Now · 5–15 Wonder · 15–45 Investigate · <strong>45–50 movement break</strong> (act out 1:1, 1:2 and 2:1 mole ratios with hands) · 50–65 Make Sense · 65–75 Apply · 75–80 Reflect.</p>
+            <p><strong>Competences:</strong> L1 (check by running the chain backwards) · L4 (equation, ratio, chain and table) · L5 (step the formula and moles side by side) · L6 (a lab technician reports a concentration).</p>
+            <p><strong>Support:</strong> ratio-chip card showing nₐ : n<sub>b</sub> for the three common pairs. <strong>Stretch:</strong> solve a 2 : 1 ratio problem with HCl and Ca(OH)₂.</p>
+          </div>
+        </details>
+
+        <div class="l-pager" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--paper-line);flex-wrap:wrap">
+          <a class="btn btn-ghost" href="../lesson-03/index.html" style="color:var(--paper-ink)">← Lesson 3</a>
+          <a class="btn btn-tour" href="../lesson-05/index.html">Next: Lesson 5, Purity &amp; Mixtures →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

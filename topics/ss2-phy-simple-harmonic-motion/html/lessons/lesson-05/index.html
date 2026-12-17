@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     /* hero art: tokens only */
@@ -56,6 +57,7 @@
     .pd-fault { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 12.5px; color: var(--fg-soft); }
     .pd-fault select { flex: 1; min-height: 40px; border-radius: 10px; background: var(--ink-900); color: var(--fg); border: 1.5px solid var(--line-strong); padding: 0 8px; font: 600 13px var(--font-body); }
     .pd-hint { width: 100%; margin: 0; font-size: 12.5px; }
+    .tbar { text-decoration: overline; }
     .pd-log { margin-top: 8px; font-size: 12.5px; color: var(--paper-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pd-log b { color: var(--paper-ink); }
     .pd-flt { font-family: var(--font-mono); font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: rgba(var(--crimson-rgb), .1); color: var(--paper-ink); }
@@ -361,10 +363,10 @@
         <details class="reveal-box pd-logbox" id="fault-trials"><summary>Fault trials <small>g from each faulty reading</small></summary><div class="reveal-body"><div class="pd-log" id="fault-log" hidden></div><p class="sheet-note" id="fault-empty">Set a fault, then time a length twice.</p></div></details>
 
         <h3>Your composite table</h3>
-        <p class="pd-sub">Fill t̄ (2 d.p.), T = t̄ ÷ 20 (3 d.p.), T² (3 d.p.).</p>
+        <p class="pd-sub">Fill <span class="tbar">t</span> (2 d.p.), T = <span class="tbar">t</span> ÷ 20 (3 d.p.), T² (3 d.p.).</p>
         <div class="pd-sheet">
           <table class="pd-table" id="results-table">
-            <thead><tr><th>l</th><th>t₁</th><th>t₂</th><th>t̄</th><th>T</th><th>T²</th></tr><tr class="pd-units"><th>m</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s²</th></tr></thead>
+            <thead><tr><th>l</th><th>t₁</th><th>t₂</th><th><span class="tbar">t</span></th><th>T</th><th>T²</th></tr><tr class="pd-units"><th>m</th><th>s</th><th>s</th><th>s</th><th>s</th><th>s²</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -402,7 +404,7 @@
               </table>
             </div>
             <p>T² is worked from the unrounded T, so squaring the displayed T (2.220 at 0.550 m, 3.430 at 0.850 m) is also accepted (±0.002 s²). The line passes through the origin. Slope triangle on the line from (0.400, 1.613) to (1.000, 4.032):</p>
-            <div class="eq light">s = (4.032 − 1.613) ÷ (1.000 − 0.400) = 2.419 ÷ 0.600 = 4.03 s² m⁻¹ · g = 4π² ÷ s = 39.48 ÷ 4.03 = 9.79 m s⁻²</div>
+            <div class="eq light" data-note="Reading g from the graph: divide the rise in T² by the run in l to get the slope s, then divide 4π² by s to find g.">s = (4.032 − 1.613) ÷ (1.000 − 0.400) = 2.419 ÷ 0.600 = 4.03 s² m⁻¹ · g = 4π² ÷ s = 39.48 ÷ 4.03 = 9.79 m s⁻²</div>
             <p><strong>Precautions (past tense):</strong></p>
             <ul class="prec-list">
               <li>I measured the length to the centre of the bob.</li>
@@ -469,7 +471,7 @@
         </div>
 
         <h3>Key equations</h3>
-        <div class="eq" id="eq-chain">l = thread + r · T = t̄/n · T² = (4π²/g) l · g = 4π²/s · T² = (4π²/g)(H − y)</div>
+        <div class="eq" id="eq-chain" data-note="Pendulum practical: add the bob's radius r to the thread length to get l; T = t̄/n; and T² = (4π²/g)l is a line through the origin, so g = 4π² ÷ slope. In the ceiling variant l = H − y, giving a negative slope.">l = thread + r · T = t̄/n · T² = (4π²/g) l · g = 4π²/s · T² = (4π²/g)(H − y)</div>
 
         <h3>Precaution or source of error?</h3>
         <div class="tbl-wrap" id="props-table">
@@ -822,6 +824,8 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
 </body>
 </html>

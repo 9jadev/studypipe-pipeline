@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <style>
@@ -304,7 +305,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="eq light">Slope(sin i vs sin r) = 1.50 = n &nbsp;·&nbsp; Slope(LE vs tan r) = 6.00 cm = w &nbsp;·&nbsp; Slope(LN vs sec r) = 6.00 cm = w</div>
+            <div class="eq light" data-note="Internal Right-Angled Triangle LN₀E: Multiply block width w by tan r to get back-face offset LE, and multiply w by sec r (1 ÷ cos r) to get the internal refracted path length LN.">Slope(sin i vs sin r) = 1.50 = n &nbsp;·&nbsp; Slope(LE vs tan r) = 6.00 cm = w &nbsp;·&nbsp; Slope(LN vs sec r) = 6.00 cm = w</div>
           </div>
         </details>
 
@@ -338,13 +339,13 @@
 
         <h3 id="def-shm">1 · Internal Right-Angled Triangle LN₀E (Width w = LN₀)</h3>
         <p>Inside a rectangular glass block of perpendicular width <strong>w = LN<sub>0</sub></strong>, the normal <code>LN₀</code> (adjacent), the offset along the back face <code>N₀E = LE</code> (opposite), and the internal refracted ray path <code>LN</code> (hypotenuse) form a right-angled triangle at <code>N₀</code>:</p>
-        <div class="eq" id="eq-shm" data-hook>tan r = LE ÷ w &nbsp;<span class="arr">⇒</span>&nbsp; LE = w tan r &nbsp;&nbsp;·&nbsp;&nbsp; cos r = w ÷ LN &nbsp;<span class="arr">⇒</span>&nbsp; LN = w sec r = w ÷ cos r</div>
+        <div class="eq" id="eq-shm" data-hook data-note="Internal Right-Angled Triangle LN₀E: Multiply block width w by tan r to get back-face offset LE, and multiply w by sec r (1 ÷ cos r) to get the internal refracted path length LN.">tan r = LE ÷ w &nbsp;<span class="arr">⇒</span>&nbsp; LE = w tan r &nbsp;&nbsp;·&nbsp;&nbsp; cos r = w ÷ LN &nbsp;<span class="arr">⇒</span>&nbsp; LN = w sec r = w ÷ cos r</div>
         <div class="eq" id="eq-omega">Pythagoras Check: &nbsp; LN<sup>2</sup> = LE<sup>2</sup> + w<sup>2</sup> &nbsp;&nbsp;·&nbsp;&nbsp; Ratio of Opposite to Hypotenuse: &nbsp; LE ÷ LN = sin r</div>
 
         <h3 id="def-terms">2 · The Cosine Curve Trap (Variant C: cos i vs cos r)</h3>
         <p>Using <code>sin i = √(1 − cos²i)</code> and <code>sin r = √(1 − cos²r)</code> in Snell’s law gives a non-linear curve. For any coordinate pair <code>(x₁, y₁) = (cos i, cos r)</code> read directly from the curve:</p>
-        <div class="eq" id="eq-vel">n = sin i ÷ sin r = √[(1 − cos<sup>2</sup>i) ÷ (1 − cos<sup>2</sup>r)] = √[(1 − x<sub>1</sub><sup>2</sup>) ÷ (1 − y<sub>1</sub><sup>2</sup>)]</div>
-        <div class="eq" id="eq-pend">Variant F (LE vs LN at fixed i): &nbsp; Slope S = sin r &nbsp;<span class="arr">⇒</span>&nbsp; n = sin i ÷ S &nbsp;&nbsp;·&nbsp;&nbsp; Variant G (sin i vs LE/LN): &nbsp; Slope S = n</div>
+        <div class="eq" id="eq-vel" data-note="Curved Cosine Graph Formula: Read a point (x₁, y₁) = (cos i, cos r) on the curve, subtract each squared coordinate from 1, divide, and take the square root to find n.">n = sin i ÷ sin r = √[(1 − cos<sup>2</sup>i) ÷ (1 − cos<sup>2</sup>r)] = √[(1 − x<sub>1</sub><sup>2</sup>) ÷ (1 − y<sub>1</sub><sup>2</sup>)]</div>
+        <div class="eq" id="eq-pend" data-note="Graph Gradient Calculation: Subtract the two vertical coordinates (Δy) in the numerator, subtract the corresponding horizontal coordinates (Δx) in the denominator, and divide.">Variant F (LE vs LN at fixed i): &nbsp; Slope S = sin r &nbsp;<span class="arr">⇒</span>&nbsp; n = sin i ÷ S &nbsp;&nbsp;·&nbsp;&nbsp; Variant G (sin i vs LE/LN): &nbsp; Slope S = n</div>
 
         <aside class="l-sec" id="movement-break" style="margin:24px 0;padding:18px;border-radius:var(--r-md);background:rgba(62,230,196,.08);border:1px solid rgba(62,230,196,.3)">
           <p style="margin:0"><strong>Active 5-Minute Movement Break (The One-Eye Pin-Base Sighting Drill):</strong> Stand up and hold two pens upright at arm’s length, one 15 cm behind the other. Tilt the back pen slightly sideways while keeping its bottom tip still. Close your left eye and line up the <strong>bottom tips</strong> — notice how the bottom tips stay aligned while the tilted top cap is way off to the side! That is why WAEC examiners always insist on aligning the <strong>bases (feet)</strong> of optical pins.</p>
@@ -601,7 +602,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

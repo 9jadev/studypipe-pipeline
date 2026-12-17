@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <style>
@@ -301,7 +302,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="eq light">sin c = 1 ÷ n = 1 ÷ 1.50 = 0.6667 ⇒ c = 41.8° &nbsp;·&nbsp; v = c₀ sin c = 3.0 × 10⁸ × 0.6667 = 2.0 × 10⁸ m s⁻¹</div>
+            <div class="eq light" data-note="Critical Angle Law: The sine of the critical angle c equals the reciprocal of refractive index (1 ÷ n). Multiplying c₀ by sin c gives the wave speed v = c₀ sin c inside the medium.">sin c = 1 ÷ n = 1 ÷ 1.50 = 0.6667 ⇒ c = 41.8° &nbsp;·&nbsp; v = c₀ sin c = 3.0 × 10⁸ × 0.6667 = 2.0 × 10⁸ m s⁻¹</div>
           </div>
         </details>
 
@@ -335,8 +336,8 @@
 
         <h3 id="def-shm">1 · Critical Angle (c) &amp; Wave Speed Shortcut</h3>
         <p>The <strong>critical angle (c)</strong> is the angle of incidence in an optically denser medium for which the angle of refraction in the optically less dense medium is <strong>90°</strong> (the refracted ray grazes the boundary):</p>
-        <div class="eq" id="eq-shm" data-hook>n<sub>1</sub> sin c = n<sub>2</sub> sin 90° = n<sub>2</sub> &nbsp;&nbsp;<span class="arr">⇒</span>&nbsp;&nbsp; sin c = n<sub>2</sub> ÷ n<sub>1</sub> = v<sub>1</sub> ÷ v<sub>2</sub></div>
-        <div class="eq" id="eq-omega">For medium (n) into air (n<sub>2</sub> = 1): &nbsp; sin c = 1 ÷ n &nbsp;&nbsp;·&nbsp;&nbsp; Speed in medium: &nbsp; v = c<sub>0</sub> ÷ n = c<sub>0</sub> sin c</div>
+        <div class="eq" id="eq-shm" data-hook data-note="Critical Angle Law: The sine of the critical angle c equals the reciprocal of refractive index (1 ÷ n). Multiplying c₀ by sin c gives the wave speed v = c₀ sin c inside the medium.">n<sub>1</sub> sin c = n<sub>2</sub> sin 90° = n<sub>2</sub> &nbsp;&nbsp;<span class="arr">⇒</span>&nbsp;&nbsp; sin c = n<sub>2</sub> ÷ n<sub>1</sub> = v<sub>1</sub> ÷ v<sub>2</sub></div>
+        <div class="eq" id="eq-omega" data-note="Critical Angle Law: The sine of the critical angle c equals the reciprocal of refractive index (1 ÷ n). Multiplying c₀ by sin c gives the wave speed v = c₀ sin c inside the medium.">For medium (n) into air (n<sub>2</sub> = 1): &nbsp; sin c = 1 ÷ n &nbsp;&nbsp;·&nbsp;&nbsp; Speed in medium: &nbsp; v = c<sub>0</sub> ÷ n = c<sub>0</sub> sin c</div>
 
         <h3 id="def-terms">2 · Total Internal Reflection (TIR) &amp; Optical Fibres</h3>
         <p><strong>Total Internal Reflection (TIR)</strong> is the complete reflection of a light ray back into an optically denser medium when it strikes the boundary with a less dense medium at an angle of incidence <strong>greater than the critical angle (<code>i &gt; c</code>)</strong>:</p>
@@ -592,7 +593,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

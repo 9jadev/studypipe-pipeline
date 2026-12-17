@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit demo: circle-stage-props</title>
+<style>
+  html,body{margin:0;background:#0e1620;color:#e8eef5;font:13px/1.35 system-ui,sans-serif}
+  .st{position:relative;width:100%;height:56vh;min-height:290px;overflow:hidden}
+  .st canvas{display:block;width:100%;height:100%;touch-action:none}
+  .story-bubble{position:absolute;left:0;top:0;transform:translate(-50%,-100%);max-width:220px;padding:6px 10px;border-radius:12px;background:#fff;color:#1b1813;font:12.5px/1.3 system-ui;opacity:0;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,0.3)}
+  .story-bubble.on{opacity:1}
+  .story-bubble b{display:block;font-size:11px;color:#1d4ed8}
+  #ui{padding:6px 8px;display:flex;flex-wrap:wrap;gap:6px}
+  #ui h4{width:100%;margin:6px 0 0;font:600 11px system-ui;color:#9fb2c4;text-transform:uppercase;letter-spacing:.06em}
+  button{min-height:36px;padding:0 10px;border-radius:18px;border:0;background:#35505f;color:#fff;font:600 12px system-ui;cursor:pointer}
+  button.on{background:#b4561b}
+  button.act{background:#1f5e8c}
+  #line{padding:4px 10px 14px;font:12px ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head><body>
+<div id="st" class="st"><canvas id="sc"></canvas><div class="story-bubble"></div></div>
+<div id="ui"></div>
+<div id="line"></div>
+<script src="../_vendor/three-bundle.min.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/scene-kit.js"></script>
+<script src="../../.agents/skills/lesson-renderer/assets/lesson-shell/assets/js/story-scene.js"></script>
+<script src="circle-stage-props.js"></script>
+<script>
+(function () {
+  var K = window.CircleStageProps;
+  var QQ = (/[?&]q=(high|low)/.exec(location.search) || [])[1] || "auto", QS = K.quality(QQ);
+  var root = document.getElementById("st"), courtyard = null, studio = null, cast = null;
+  var NAMES = {
+    musa: "Uncle Musa",
+    bola: "Bola",
+    kemi: "Kemi",
+    olatunji: "Engr. Olatunji"
+  };
+
+  var story = StoryStage.create({
+    root: root,
+    canvas: document.getElementById("sc"),
+    bubble: root.querySelector(".story-bubble"),
+    beats: [],
+    names: NAMES,
+    setup: function (api) {
+      courtyard = K.dressCourtyard(api, { quality: QS, lesson: 1, beat: 0 });
+      studio = K.dressStudio(api, { quality: QS, lesson: 1, beat: 0 });
+      cast = K.cast(api, { start: "courtyard" });
+      window.__api = api;
+    },
+    onTick: function (api, dt, t) {
+      if (courtyard) courtyard.update(dt, t);
+      if (studio) studio.update(dt, t);
+    }
+  });
+  var api = story;
+
+  var cur = null, orb = { yaw: 0, pitch: 0 }, drag = null;
+  function shotName(n) {
+    var s = courtyard.shots[n]; if (!s) return;
+    cur = { pos: new THREE.Vector3().fromArray(s[0]), look: new THREE.Vector3().fromArray(s[1]) };
+    orb.yaw = 0; orb.pitch = 0;
+    api.shot(s[0], s[1], true);
+  }
+  function applyOrbit() {
+    if (!cur) return;
+    var d = cur.pos.clone().sub(cur.look), r = d.length(), yaw0 = Math.atan2(d.x, d.z), p0 = Math.asin(d.y / r);
+    var y = yaw0 + orb.yaw, p = Math.max(-0.2, Math.min(1.3, p0 + orb.pitch));
+    var pos = [cur.look.x + Math.sin(y) * Math.cos(p) * r, cur.look.y + Math.sin(p) * r, cur.look.z + Math.cos(y) * Math.cos(p) * r];
+    api.shot(pos, cur.look.toArray(), true);
+  }
+  var cv = document.getElementById("sc");
+  cv.addEventListener("pointerdown", function (e) { drag = [e.clientX, e.clientY, orb.yaw, orb.pitch]; });
+  window.addEventListener("pointerup", function () { drag = null; });
+  cv.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    orb.yaw = drag[2] - (e.clientX - drag[0]) * 0.008;
+    orb.pitch = drag[3] + (e.clientY - drag[1]) * 0.006;
+    applyOrbit();
+  });
+
+  var ui = document.getElementById("ui");
+  function head(t) { var h = document.createElement("h4"); h.textContent = t; ui.appendChild(h); }
+  function btn(label, fn, cls) {
+    var b = document.createElement("button");
+    b.textContent = label;
+    if (cls) b.className = cls;
+    b.onclick = function () { fn(b); };
+    ui.appendChild(b);
+    return b;
+  }
+
+  var shotBtns = [];
+  function shotBtn(label, n, onPick) {
+    var b = btn(label, function () {
+      if (onPick) onPick();
+      shotName(n);
+      shotBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+    });
+    shotBtns.push(b);
+    return b;
+  }
+
+  head("Set 1 · Oke-Ado Courtyard (drag to orbit)");
+  [
+    ["Courtyard", "courtyard"],
+    ["Wide", "courtyardWide"],
+    ["Peg O", "peg"],
+    ["Baffle AB", "baffle"],
+    ["Canopy", "canopy"],
+    ["Tower K", "tower"],
+    ["Safety Rail", "rail"],
+    ["Conduits", "conduits"],
+    ["Easel", "easel"]
+  ].forEach(function (v) { shotBtn(v[0], v[1]); });
+
+  head("Set 2 · Geometry & Technical Drawing Studio");
+  [
+    ["Studio", "studio"],
+    ["Wide", "studioWide"],
+    ["Drafting Table", "table"],
+    ["Chalkboard", "board"],
+    ["Pinboard", "pinboard"],
+    ["Tools", "tools"]
+  ].forEach(function (v) {
+    shotBtn(v[0], v[1], function () {
+      ["musa", "bola", "kemi", "olatunji"].forEach(function (m) { cast.toStudio(m); });
+    });
+  });
+
+  head("Lesson beats (L01–L07) & cast");
+  var beatBtns = [];
+  [1, 2, 3, 4, 5, 6, 7].forEach(function (ln) {
+    var b = btn("L0" + ln, function () {
+      cast.setBeat(ln, 2);
+      beatBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+    }, "act");
+    beatBtns.push(b);
+  });
+  btn("Cast → Courtyard", function () {
+    ["musa", "bola", "kemi", "olatunji"].forEach(function (m) { cast.toCourtyard(m); });
+    shotName("courtyard");
+  }, "act");
+  btn("Cast → Studio", function () {
+    ["musa", "bola", "kemi", "olatunji"].forEach(function (m) { cast.toStudio(m); });
+    shotName("studio");
+  }, "act");
+  btn("Say (Musa)", function () {
+    api.say("musa", "The plasterers buried our brass centre peg O! Rim radius is 10 metres.");
+    api.people.musa.set("point");
+  }, "act");
+  btn("Say (Kemi)", function () {
+    api.say("kemi", "Only a perpendicular line from centre O cuts chord AB cleanly in half!");
+    api.people.kemi.set("talk");
+  }, "act");
+  btn(QS === "low" ? "Detail: low → high" : "Detail: high → low", function () {
+    location.search = "?q=" + (QS === "low" ? "high" : "low");
+  });
+
+  var line = document.getElementById("line"), last = "";
+  setInterval(function () {
+    if (!courtyard || !studio) return;
+    var ren = api.stage.renderer.info.render;
+    var s1t = K.triangles(courtyard.set), s1c = K.drawCalls(courtyard.set);
+    var s2t = K.triangles(studio.set), s2c = K.drawCalls(studio.set);
+    var s = "quality: " + QS + "  ·  frame: " + ren.calls + " calls, " + ren.triangles + " tris" +
+      "\nSet 1 Courtyard: " + s1t + " tris / " + s1c + " calls  (limit <= 65000)" +
+      "\nSet 2 Studio:    " + s2t + " tris / " + s2c + " calls  (limit <= 65000)";
+    if (s !== last) { last = s; line.textContent = s; }
+  }, 300);
+
+  shotName("courtyard");
+  shotBtns[0].classList.add("on");
+  beatBtns[0].classList.add("on");
+
+  window.__kit = K;
+  window.__courtyard = courtyard;
+  window.__studio = studio;
+  window.__cast = cast;
+  window.__shot = shotName;
+  window.__budget = function () {
+    return {
+      quality: QS,
+      set1: { tris: K.triangles(courtyard.set), calls: K.drawCalls(courtyard.set) },
+      set2: { tris: K.triangles(studio.set), calls: K.drawCalls(studio.set) }
+    };
+  };
+  console.log("budget", JSON.stringify(window.__budget()));
+})();
+</script>
+</body></html>

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Circle Theorems: The Oke-Ado Circular Stage Blueprint — StudyPipe SS2 Mathematics</title>
+  <meta name="description" content="A seven-lesson interactive SS2 Mathematics unit on Circle Theorems: chord symmetry, angle at centre, same segment, semicircle, cyclic quadrilaterals, tangents, alternate segment, intersecting chords, and the Mark-Match-Move exam clinic." />
+  <meta name="theme-color" content="#0b1530">
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/hub.css" />
+  <link rel="stylesheet" href="assets/css/narrator.css" />
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/math.css" />
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-mask"></div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>StudyPipe</strong>
+          <small>SS2 Mathematics · Circle Theorems</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#mystery">The Mystery</a>
+        <a href="#journey">7 Lessons</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#master">What You'll Master</a>
+        <a href="#method">How We Learn</a>
+      </nav>
+      <div class="nav-pill">
+        <span class="dot"></span>
+        Offline ready · en-NG Voice
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================== HERO ======================== -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="tag">SS2 Mathematics</span>
+          <span class="sep">·</span>
+          <span>WAEC · NECO · JAMB</span>
+          <span class="sep">·</span>
+          <span>2D Interactive Geometry</span>
+        </div>
+
+        <h1 class="hero-title" data-hook>
+          Circle Theorems: <span class="accent-serif">The Oke-Ado</span>
+          <span class="accent-grad">Circular Stage Blueprint</span>
+        </h1>
+
+        <p class="hero-lede">
+          Across Ibadan’s new 10 m-radius open-air stage at Oke-Ado, apprentice Bola keeps guessing beam distances
+          and canopy angles by eye—and ordering steel to the wrong cuts. Drag points round the rim, watch angles
+          lock into exact ratios, prove every theorem step by step, and master the diagnostic trick that cracks
+          crowded WAEC diagrams in seconds.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-tour>
+            <span>Start guided tour (en-NG)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <a href="lessons/lesson-01/index.html" class="btn btn-ghost">Begin Lesson 1 →</a>
+        </div>
+
+        <dl class="hero-meta">
+          <div><dt>Scope</dt><dd>7 lessons · ~9 h 20 min</dd></div>
+          <div><dt>Interactive</dt><dd>7 2D Paper.js labs + 7 proof zooms</dd></div>
+          <div><dt>Practice</dt><dd>84 quiz questions + 7 × 30-mark papers</dd></div>
+          <div><dt>Exams</dt><dd>WAEC · NECO · JAMB</dd></div>
+        </dl>
+      </div>
+
+      <!-- 2D Paper.js Hero Workbench (window.StudyLab, welcome-lab.js, Rule 5b) -->
+      <div class="hero-stage">
+        <div class="stage-frame" id="lab">
+          <div class="stage-topbar">
+            <div class="stage-dots"><span></span><span></span><span></span></div>
+            <div class="stage-title">LIVE 2D PROVING BOARD · OKE-ADO STAGE (r = 10 m)</div>
+            <div class="stage-hint">Drag rim pins · Live derive()</div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="lab-canvas" aria-label="Interactive 2D Paper.js Circle Theorem Proving Board showing the Oke-Ado circular stage blueprint with centre O and draggable rim points"></canvas>
+            <div class="lab-nogl" id="lab-fallback" hidden>
+              <p>Paper.js could not start on this screen, but every angle readout still works below.</p>
+            </div>
+            <div class="endpoint-toast" id="endpoint-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hud">
+            <div class="lab-modes" role="tablist" aria-label="Proving board mode">
+              <button type="button" class="btn-chip" role="tab" data-mode="centre" aria-selected="true">Centre &amp; Rim</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="cyclic-tangent" aria-selected="false">Cyclic &amp; Tangent</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="solver" aria-selected="false">Solver Preview</button>
+            </div>
+
+            <div class="hud-readouts" id="lab-readouts">
+              <div class="hud-cell"><span class="hud-k" id="hud-k1">Mode</span><span class="hud-v" id="hud-v1">Centre &amp; Rim</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k2">Central ∠AOB</span><span class="hud-v" id="hud-v2">108°</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k3">Rim ∠ACB</span><span class="hud-v" id="hud-v3">54°</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k4">Ratio O ÷ C</span><span class="hud-v is-ok" id="hud-v4">2.00</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k5">Arc case</span><span class="hud-v" id="hud-v5">Major arc</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k6">Invariant</span><span class="hud-v is-ok" id="hud-v6">108° = 2 × 54°</span></div>
+            </div>
+
+            <!-- Controls for Mode 1: Centre & Rim -->
+            <div class="lab-ctrl" id="ctrl-centre" data-for="centre">
+              <div class="lab-row lab-row-3" role="group" aria-label="Centre and rim presets">
+                <button type="button" class="btn-chip" data-preset="oke-ado">Oke-Ado 108°</button>
+                <button type="button" class="btn-chip" data-preset="reflex">Minor Arc (Reflex)</button>
+                <button type="button" class="btn-chip" data-preset="diameter">Diameter 90°</button>
+              </div>
+              <div class="lab-row" role="group" aria-label="Bow-tie and reset">
+                <button type="button" class="btn-chip lab-act" id="lab-toggle-d" aria-pressed="false">Show Seat D (Bow-tie)</button>
+                <button type="button" class="btn-chip" id="lab-reset">Reset Stage</button>
+              </div>
+            </div>
+
+            <!-- Controls for Mode 2: Cyclic & Alternate Segment -->
+            <div class="lab-ctrl" id="ctrl-cyclic" data-for="cyclic-tangent" hidden>
+              <div class="lab-row" role="group" aria-label="Cyclic or alternate segment view">
+                <button type="button" class="btn-chip" data-subview="cyclic" aria-pressed="true">Cyclic Quad (76°/104°)</button>
+                <button type="button" class="btn-chip" data-subview="alt" aria-pressed="false">Alt. Segment (64°)</button>
+              </div>
+              <div class="lab-row" role="group" aria-label="Trap or sweep action">
+                <button type="button" class="btn-chip lab-trap" id="lab-trap" aria-pressed="false">Trap: Pull S onto Centre O</button>
+                <button type="button" class="btn-chip lab-act" id="lab-sweep" hidden>Sweep ∠UMP → ∠MRP</button>
+              </div>
+            </div>
+
+            <!-- Controls for Mode 3: Solver Preview -->
+            <div class="lab-ctrl" id="ctrl-solver" data-for="solver" hidden>
+              <div class="lab-row lab-row-5" role="group" aria-label="Tap an unknown angle to solve">
+                <button type="button" class="btn-chip" data-solver="AOB" aria-pressed="true">∠AOB</button>
+                <button type="button" class="btn-chip" data-solver="ACB" aria-pressed="false">∠ACB</button>
+                <button type="button" class="btn-chip" data-solver="ABC" aria-pressed="false">∠ABC</button>
+                <button type="button" class="btn-chip" data-solver="BCD" aria-pressed="false">∠BCD</button>
+                <button type="button" class="btn-chip" data-solver="TAB" aria-pressed="false">∠TAB</button>
+              </div>
+            </div>
+
+            <p class="lab-info" id="lab-info" aria-live="polite">
+              Drag pins <b>A, B, C</b> round the rim. <b>108° = 2 × 54°</b> <span class="lab-reason">(angle at centre = 2 × rim)</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee: 12 key terms -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>chord</span><span>·</span>
+        <span>subtend</span><span>·</span>
+        <span>radius ⊥ chord</span><span>·</span>
+        <span>angle at centre = 2 × rim</span><span>·</span>
+        <span>same segment</span><span>·</span>
+        <span>semicircle = 90°</span><span>·</span>
+        <span>concyclic</span><span>·</span>
+        <span>cyclic quad = 180°</span><span>·</span>
+        <span>exterior = interior opp.</span><span>·</span>
+        <span>tangent ⊥ radius</span><span>·</span>
+        <span>alternate segment</span><span>·</span>
+        <span>AX·XB = CX·XD</span><span>·</span>
+        <span>chord</span><span>·</span>
+        <span>subtend</span><span>·</span>
+        <span>radius ⊥ chord</span><span>·</span>
+        <span>same segment</span><span>·</span>
+        <span>cyclic quad = 180°</span><span>·</span>
+        <span>alternate segment</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- ======================== 01 · THE MYSTERY ======================== -->
+    <section id="mystery" class="section container">
+      <div class="section-head">
+        <span class="sec-num">01 / The Phenomenon</span>
+        <h2 class="section-title" data-hook>One circular stage, one buried brass peg, and three costly guesses.</h2>
+        <p class="section-sub">
+          Every lesson in this unit solves one blueprint snag at Oke-Ado Youth Centre, Ibadan—turning visual guesses
+          into watertight Euclidean proofs.
+        </p>
+      </div>
+
+      <div class="mystery-card reveal">
+        <div class="mystery-narrative">
+          <span class="pill pill-amber">The Unit Mystery · Oke-Ado, Ibadan</span>
+          <h3>The Oke-Ado Circular Stage Blueprint</h3>
+          <p>
+            At the <strong>Oke-Ado Youth Centre in Ibadan</strong>, site foreman <strong>Uncle Musa</strong> and
+            surveyor <strong>Engr. Olatunji</strong> are overseeing the concrete floorplan of a circular amphitheatre
+            stage (radius <strong>r = 10 m</strong>) centred at a brass peg <strong>O</strong>.
+          </p>
+          <p>
+            Apprentice <strong>Bola</strong> trusts guesswork by eye—claiming side seats see a narrower stage,
+            centre-touching four-sided frames still obey 180°, and tangent angles match corners on the <em>same</em>
+            side of a chord. SS2 technical-drawing student <strong>Kemi</strong> must prove every measurement on paper
+            using pure circle geometry before steel beams are cut or cable trenches are dug.
+          </p>
+          <p class="mystery-question">
+            How can we find exact lengths, hidden centres, and locked viewing angles across a circular stage blueprint—and
+            read any crowded exam diagram in seconds—just from points, chords, and tangents?
+          </p>
+          <ul class="clues">
+            <li><b>Clue 1</b>16 m timber baffle chord sits 6 m from buried peg O.</li>
+            <li><b>Clue 2</b>Every seat along the curved back wall sees the same 54° stage view.</li>
+            <li><b>Clue 3</b>Bola’s inner frame PXOY hits centre O (62° + 124° = 186° ≠ 180°).</li>
+            <li><b>Clue 4</b>Roof-truss angle across the tangent equals 64°, catching Bola’s 116° error.</li>
+          </ul>
+          <p class="case-note">
+            <b>Realism note:</b> stage dimensions (r = 10 m, 6–8–10 and 5–12–13 triples) are a clean teaching blueprint
+            chosen so every angle and length works out cleanly without awkward rounding.
+          </p>
+        </div>
+
+        <aside class="case-card">
+          <div class="case-head">
+            <span>CASE FILE #OKE-ADO</span>
+            <span class="case-status">OPEN</span>
+          </div>
+          <dl class="case-grid">
+            <div><dt>Setting</dt><dd>Oke-Ado Youth Centre circular stage (Ibadan) &amp; School Geometry and Technical Drawing Studio</dd></div>
+            <div><dt>Evidence</dt><dd>16 m baffle chord · 108° speaker arc · 76°/104° canopy frame · 26 m floodlight tower · 64° safety tangent · buried conduits</dd></div>
+            <div><dt>Suspect claims</dt><dd>“Side seats see a narrower view” · “PXOY sums to 180°” · “Same-side corner equals 64°” (Bola)</dd></div>
+            <div><dt>Your mission</dt><dd>Recover peg O, prove every angle and cable length with WAEC reasons, and pass the City Inspector’s 5-angle audit</dd></div>
+          </dl>
+          <div class="case-foot">Opened in <strong>Lesson 1</strong> · Core theorems in <strong>Lessons 2–5</strong> · Chords in <strong>Lesson 6</strong> · Audit closed in <strong>Lesson 7</strong></div>
+        </aside>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-num">Paper 1 &amp; 2</div>
+          <div class="stat-label">
+            <strong>Marks at stake</strong>
+            <span>Recurring WAEC Paper 2 rider/proof topic (2009–2021 Chief Examiner reports flag missing reasons as a top weak spot)</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3 boards</div>
+          <div class="stat-label">
+            <strong>Exam boards</strong>
+            <span>WAEC · NECO · JAMB (proofs, riders, rapid angles &amp; intersecting chords)</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">7 laws</div>
+          <div class="stat-label">
+            <strong>Core laws</strong>
+            <span>7 core circle theorems + chord symmetry, intersecting chords, secants &amp; arc–chord links</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 02 · THE 7-LESSON JOURNEY ======================== -->
+    <section id="journey" class="section container">
+      <div class="section-head">
+        <span class="sec-num">02 / Your Learning Journey</span>
+        <h2 class="section-title" data-hook>Seven lessons, one circular blueprint, from buried peg to final sign-off.</h2>
+        <p class="section-sub">
+          Each lesson takes 80 minutes with an active movement break at 45 minutes, opens with a spaced <em>Do Now</em>,
+          and walks you through a 3D story, a 2D Paper.js proving bench, a proof zoom, worked examples, and a 12-question quiz.
+        </p>
+      </div>
+
+      <div class="lessons">
+        <article class="lesson reveal is-live" data-lesson="1">
+          <div class="lesson-num">01</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-01/index.html">Parts of a Circle &amp; Chord–Centre Symmetry</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Recover the buried brass centre peg O and find hidden chord distances using perpendicular bisectors and Pythagoras.</p>
+            <div class="lesson-tags">
+              <span>vocabulary</span>
+              <span>bisector</span>
+              <span>Pythagoras</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="2">
+          <div class="lesson-num">02</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-02/index.html">Angle at Centre, Same Segment &amp; Semicircle</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Prove why every back-row seat sees an identical 54°, why minor-arc seats use the reflex angle, and why diameters lock 90°.</p>
+            <div class="lesson-tags">
+              <span>Theorem 1</span>
+              <span>reflex</span>
+              <span>semicircle 90°</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="3">
+          <div class="lesson-num">03</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-03/index.html">Cyclic Quadrilaterals &amp; Concyclic Points</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Check four-corner canopy frames (76° + 104° = 180°), match exterior angles, and expose centre-peg traps like PXOY.</p>
+            <div class="lesson-tags">
+              <span>cyclic 180°</span>
+              <span>exterior angle</span>
+              <span>concyclic</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="4">
+          <div class="lesson-num">04</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-04/index.html">Tangents &amp; External Point Symmetry</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Measure twin 24 m floodlight cables from tower K, prove KM = KN by RHS congruence, and master kite symmetry.</p>
+            <div class="lesson-tags">
+              <span>tangent ⊥ radius</span>
+              <span>equal tangents</span>
+              <span>RHS</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="5">
+          <div class="lesson-num">05</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-05/index.html">The Alternate Segment Theorem</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Sweep the 64° tangent–chord angle across tie-chord MP onto the roof truss without falling into Bola’s 116° same-side trap.</p>
+            <div class="lesson-tags">
+              <span>alternate segment</span>
+              <span>diameter proof</span>
+              <span>riders</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="6">
+          <div class="lesson-num">06</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-06/index.html">Intersecting Chords, Secants &amp; Arc Links</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Calculate buried floor trenches and external tangent–secant pipes without digging, plus JAMB arc and chord links.</p>
+            <div class="lesson-tags">
+              <span>AX·XB = CX·XD</span>
+              <span>PT² = PE·PF</span>
+              <span>JAMB</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="7">
+          <div class="lesson-num">07</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-07/index.html">The “Which-Theorem-Applies” Exam Clinic</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Unlock crowded five-theorem WAEC diagrams using Mark, Match, Move, auxiliary lines, and pass the City Inspector’s audit.</p>
+            <div class="lesson-tags">
+              <span>Mark Match Move</span>
+              <span>auxiliary lines</span>
+              <span>WAEC reasons</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="thread-note reveal">
+        <span class="thread-icon" aria-hidden="true">↻</span>
+        <p>
+          <strong>Built-in spaced retrieval:</strong> every lesson’s <em>Do Now</em> retrieves prior geometry rules from
+          earlier lessons via <code>retrieval-bank.js</code>, while each Phase 4 <em>Bridge</em> resolves one more
+          architectural snag on the Oke-Ado blueprint until Lesson 7 passes the final inspection audit.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== 03 · EXPLORER (2D Paper.js) ======================== -->
+    <section id="explorer" class="section container">
+      <div class="section-head">
+        <span class="sec-num">03 / Interactive Sneak Preview</span>
+        <h2 class="section-title" data-hook>Four live 2D graphics that preview the whole unit.</h2>
+        <p class="section-sub">
+          Tap a tab, then drag the slider underneath. Watch the circle geometry on the left drive the live graph on the right.
+        </p>
+      </div>
+
+      <div class="explorer reveal">
+        <div class="combo-tabs" role="tablist" aria-label="Circle theorem graphics" id="combo-tabs">
+          <button type="button" class="combo-tab is-active" role="tab" aria-selected="true" data-combo="centre-rim">Central vs Rim</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="same-opp">Same vs Opposite</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="tangent-sweep">Tangent–Chord</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="chord-dist">Chord Distance</button>
+        </div>
+
+        <div class="combo-body">
+          <div class="combo-chart">
+            <div class="combo-plot" id="combo-curve" role="img" aria-labelledby="combo-title">
+              <canvas id="combo-canvas" aria-hidden="true"></canvas>
+              <span class="combo-marker-dot" id="combo-marker" aria-hidden="true"></span>
+              <div class="combo-nochart" id="combo-fallback" hidden><p>The graphic needs Paper.js; the readings below still update.</p></div>
+            </div>
+            <label class="combo-slide">
+              <span id="combo-slide-label">Slide: move rim point C around the circle</span>
+              <input type="range" id="combo-slider" min="0" max="1000" value="250" aria-describedby="combo-read" />
+            </label>
+            <div class="combo-read" id="combo-read" aria-live="polite"></div>
+          </div>
+
+          <div class="combo-info">
+            <h3 id="combo-title">Central vs Inscribed Angle</h3>
+            <p class="combo-example" id="combo-example">Oke-Ado front speaker arc ∠AOB = 108°</p>
+            <dl class="combo-dl">
+              <div><dt>Where it comes back</dt><dd><a id="combo-jump" href="lessons/lesson-02/index.html">Lesson 2 →</a></dd></div>
+              <div><dt>The rule</dt><dd id="combo-eq">θ_centre = 2 × θ_rim (same arc)</dd></div>
+              <div><dt>Exam point</dt><dd><span class="combo-pill ind-both" id="combo-ind">Slope 1/2 + reflex jump on minor arc</span></dd></div>
+            </dl>
+            <p class="combo-why" id="combo-why">
+              Slide seat C round the circle. Along the major arc ∠ACB stays half of 108° (54°); cross into the minor arc
+              and reflex 252° takes over (126°).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 04 · WHAT YOU'LL MASTER ======================== -->
+    <section id="master" class="section container">
+      <div class="section-head">
+        <span class="sec-num">04 / Learning Outcomes</span>
+        <h2 class="section-title" data-hook>What you will master by the end of Lesson 7.</h2>
+        <p class="section-sub">
+          Every theorem is discovered on a live 2D Paper.js board, proved step by step, and tested with WAEC, NECO, and JAMB-style questions.
+        </p>
+      </div>
+
+      <div class="outcomes reveal">
+        <div class="outcome">
+          <span class="outcome-idx">01</span>
+          <h3>Name every circle part accurately</h3>
+          <p>Distinguish <em>sector</em> from <em>segment</em>, <em>chord</em> from <em>secant</em> and <em>tangent</em>, and use “subtends” and “concyclic” cleanly.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">02</span>
+          <h3>Master chord–centre symmetry</h3>
+          <p>Prove and compute chord lengths, radii, and distances from O using perpendicular bisectors and Pythagoras.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">03</span>
+          <h3>Prove &amp; apply Theorem 1</h3>
+          <p>Use angle at centre = 2 × rim (standard and reflex cases), same-segment bow-ties, and the 90° semicircle rule.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">04</span>
+          <h3>Solve cyclic quads &amp; spot traps</h3>
+          <p>Apply opposite angles = 180° and exterior = interior opposite while rejecting non-cyclic shapes touching centre O.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">05</span>
+          <h3>Command tangents &amp; alternate segment</h3>
+          <p>Use tangent ⊥ radius, equal twin tangents (RHS), kite symmetry, and the Alternate Segment Theorem in riders and proofs.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">06</span>
+          <h3>Crack intersecting chords &amp; WAEC riders</h3>
+          <p>Apply AX·XB = CX·XD and PT² = PE·PF rapidly for JAMB, and decompose crowded WAEC diagrams with Mark, Match, Move.</p>
+        </div>
+      </div>
+
+      <div class="subblock reveal" id="archetypes">
+        <div class="subblock-head">
+          <h3>The 6 calculation archetypes</h3>
+          <p>Almost every numerical circle geometry question in WAEC, NECO, and JAMB follows one of these six verified chains.</p>
+        </div>
+
+        <div class="archetypes">
+          <div class="arch">
+            <span class="arch-tag">Type 1 · Lesson 1</span>
+            <h4>Chord &amp; Pythagoras</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="h = 16 ÷ 2 = 8 m">h = 16 ÷ 2 = 8 m</span><span class="note">Perpendicular from O bisects the 16 m baffle chord.</span></li>
+              <li><span class="tex" data-tex="d = √(10² − 8²) = √(100 − 64) = √36 = 6 m">d = √(10² − 8²) = √(100 − 64) = √36 = 6 m</span><span class="note">Radius r = 10 m is the hypotenuse of right-angled △OMA.</span></li>
+            </ol>
+          </div>
+
+          <div class="arch">
+            <span class="arch-tag">Type 2 · Lesson 2</span>
+            <h4>Isosceles radii &amp; central angle</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="a = 180° − (2 × 36°) = 180° − 72° = 108°">a = 180° − (2 × 36°) = 180° − 72° = 108°</span><span class="note">Equal radii OA = OB make △OAB isosceles with base angles 36°.</span></li>
+              <li><span class="tex" data-tex="b = 108° ÷ 2 = 54°">b = 108° ÷ 2 = 54°</span><span class="note">Major-arc angle = half central angle (minor arc uses reflex 252° ÷ 2 = 126°).</span></li>
+            </ol>
+          </div>
+
+          <div class="arch">
+            <span class="arch-tag">Type 3 · Lesson 3</span>
+            <h4>Cyclic quad &amp; algebra</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="r = 180° − 76° = 104°">r = 180° − 76° = 104°</span><span class="note">Opposite angles of a cyclic quadrilateral sum to 180°.</span></li>
+              <li><span class="tex" data-tex="y = (180 − 30) ÷ 5 = 150 ÷ 5 = 30">y = (180 − 30) ÷ 5 = 150 ÷ 5 = 30</span><span class="note">From (3y + 14)° + (2y + 16)° = 180°, simplifying to 5y + 30 = 180.</span></li>
+            </ol>
+          </div>
+
+          <div class="arch">
+            <span class="arch-tag">Type 4 · Lesson 4</span>
+            <h4>Twin tangents &amp; kite</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="k = √(26² − 10²) = √(676 − 100) = √576 = 24 m">k = √(26² − 10²) = √(676 − 100) = √576 = 24 m</span><span class="note">Tangent ⊥ radius makes OK = 26 m the hypotenuse; KM = KN = 24 m.</span></li>
+              <li><span class="tex" data-tex="b = (180° − 52°) ÷ 2 = 128° ÷ 2 = 64°">b = (180° − 52°) ÷ 2 = 128° ÷ 2 = 64°</span><span class="note">Equal tangents make △GMN isosceles with base angle 64°.</span></li>
+            </ol>
+          </div>
+
+          <div class="arch">
+            <span class="arch-tag">Type 5 · Lesson 5</span>
+            <h4>Alternate segment + triangle sum</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="x = 180° − (64° + 48°) = 180° − 112° = 68°">x = 180° − (64° + 48°) = 180° − 112° = 68°</span><span class="note">First sweep ∠UMP = 64° across chord MP to ∠MRP = 64°, then use △MRP = 180°.</span></li>
+            </ol>
+          </div>
+
+          <div class="arch">
+            <span class="arch-tag">Type 6 · Lesson 6</span>
+            <h4>Intersecting chords &amp; tangent–secant</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="d = (6 × 4) ÷ 3 = 24 ÷ 3 = 8 m">d = (6 × 4) ÷ 3 = 24 ÷ 3 = 8 m</span><span class="note">Internal chords: AX × XB = CX × XD (buried floor conduits).</span></li>
+              <li><span class="tex" data-tex="t = √(4 × 9) = √36 = 6 m">t = √(4 × 9) = √36 = 6 m</span><span class="note">External PT² = PE × PF with whole secant PF = 4 + 5 = 9 m.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="formula-strip">
+          <div class="formula-pill"><code>c = 2√(r² − d²)</code><span>Chord length</span></div>
+          <div class="formula-pill"><code>∠AOB = 2∠ACB</code><span>Theorem 1</span></div>
+          <div class="formula-pill"><code>∠P + ∠R = 180°</code><span>Cyclic quad</span></div>
+          <div class="formula-pill"><code>∠OTP = 90°</code><span>Tangent ⊥ radius</span></div>
+          <div class="formula-pill"><code>PA = PB</code><span>Twin tangents</span></div>
+          <div class="formula-pill"><code>∠TAB = ∠ACB</code><span>Alternate segment</span></div>
+          <div class="formula-pill"><code>AX·XB = CX·XD</code><span>Internal chords</span></div>
+          <div class="formula-pill"><code>PT² = PE·PF</code><span>Tangent–secant</span></div>
+        </div>
+      </div>
+
+      <div class="subblock reveal" id="myths">
+        <div class="subblock-head">
+          <h3>Three myths we will bust</h3>
+          <p>Tap each card to flip it and see the geometry truth:</p>
+        </div>
+
+        <div class="myths">
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 01</span>
+                <h4>“Walking nearer one side of a circular wall narrows the angle between two stage pillars.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p><strong>False.</strong> Anywhere along the same arc on one side of the chord, the subtended angle stays strictly fixed (<em>angles in the same segment</em>)—it only jumps to its supplement 180° − θ when you cross the chord.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 02</span>
+                <h4>“Every four-sided polygon drawn inside a circle has opposite angles adding to 180°.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p><strong>False.</strong> All <strong>four</strong> vertices must lie on the circumference. If one corner sits at centre O (like Bola’s frame PXOY), it is <strong>not</strong> cyclic—Theorem 1 controls the angle at O instead.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 03</span>
+                <h4>“In PT² = PE · PF, PF means only the chord segment EF inside the circle.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p><strong>False.</strong> PE is the outer portion and <strong>PF = PE + EF</strong> is the <strong>entire</strong> secant measured from external point P all the way to the far circumference point F.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 05 · HOW WE LEARN ======================== -->
+    <section id="method" class="section container">
+      <div class="section-head">
+        <span class="sec-num">05 / How Every Lesson Works</span>
+        <h2 class="section-title" data-hook>Drag it first, prove it second, ace the exam third.</h2>
+        <p class="section-sub">
+          After a short spaced Do Now warm-up, every lesson follows the same five-step inquiry loop, with an active
+          movement break at 45 minutes so you discover every invariant before writing the formal proof.
+        </p>
+      </div>
+
+      <ol class="loop reveal">
+        <li>
+          <span class="loop-step">1 · Wonder</span>
+          <h4>Watch the 3D story and pin your prediction</h4>
+          <p>Kemi, Bola, Uncle Musa, and Engr. Olatunji meet a blueprint snag at Oke-Ado. Post your hunch on the Wonder Wall.</p>
+        </li>
+        <li>
+          <span class="loop-step">2 · Investigate</span>
+          <h4>Sort, then drag the 2D Paper.js proving board</h4>
+          <p>Drag chords, rim vertices, and tangents live to test invariants, spring Bola’s traps, and log your trials.</p>
+        </li>
+        <li>
+          <span class="loop-step">3 · Make sense</span>
+          <h4>Step through the formal proof zoom</h4>
+          <p>Watch each WAEC 4-part proof (Given / To Prove / Construction / Proof) animate line by line with exact bracketed reasons.</p>
+        </li>
+        <li>
+          <span class="loop-step">4 · Apply</span>
+          <h4>Worked examples, the Bridge &amp; a 12-question quiz</h4>
+          <p>Step-by-step calculations, a blueprint-solving challenge, and 12 WAEC/NECO/JAMB questions plus spaced review items.</p>
+        </li>
+        <li>
+          <span class="loop-step">5 · Reflect</span>
+          <h4>Rate yourself and unlock the 30-mark paper</h4>
+          <p>Self-rate 1–4, complete the blank-page recall, and attempt the 30-mark written paper before unlocking model solutions.</p>
+        </li>
+      </ol>
+
+      <div class="kit reveal" id="kit">
+        <h3>What’s inside every lesson</h3>
+        <div class="kit-grid">
+          <div><strong>↻ Spaced Do Now</strong><span>4 warm-up cards pulling earlier rules with one-tap Revisit links</span></div>
+          <div><strong>3D Story Scene</strong><span>Oke-Ado stage courtyard and drafting studio with the full cast</span></div>
+          <div><strong>Wonder Wall &amp; Sort Game</strong><span>Pin a prediction, then drag examples into the right bins</span></div>
+          <div><strong>2D Paper.js Proving Lab</strong><span>Draggable pins with live coordinate-driven derive() degree readouts</span></div>
+          <div><strong>2D Proof Zoom</strong><span>Stepped RHS, Theorem 1, cyclic, diameter, and similar-triangle proofs</span></div>
+          <div><strong>Worked Examples</strong><span>Every numerical step checked and typeset with WAEC bracketed reasons</span></div>
+          <div><strong>The Bridge</strong><span>Each lesson solves one more architectural snag on the Oke-Ado blueprint</span></div>
+          <div><strong>Quiz &amp; 30-Mark Paper</strong><span>12 MCQs + 2 review items, self-rating 1–4, locked model solutions</span></div>
+          <div><strong>Nigerian Narrator</strong><span>A spoken, spotlighted tour with Nigerian English (en-NG) voice priority</span></div>
+        </div>
+      </div>
+
+      <div class="finale reveal">
+        <div class="finale-copy">
+          <span class="pill pill-teal">Ready when you are</span>
+          <h2>Let’s recover Uncle Musa’s buried centre peg O.</h2>
+          <p>Start with Lesson 1: lock down circle vocabulary, test chord–centre symmetry, and pinpoint the hidden centre.</p>
+        </div>
+        <div class="finale-actions">
+          <a href="lessons/lesson-01/index.html" class="btn btn-primary btn-lg">Start Lesson 1: Parts of a Circle &amp; Chords →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer container">
+    <p>StudyPipe · SS2 Mathematics · Circle Theorems · 100% Offline Edition</p>
+  </footer>
+
+  <script src="assets/js/paper-core.min.js"></script>
+  <!-- optional 2D kit (window.CircleTheorems2D): the director overwrites this placeholder once kits/circle-theorems-2d/ ships; the hub works standalone without it -->
+  <script src="assets/js/circle-theorems-2d.js"></script>
+  <script src="assets/js/welcome-lab.js"></script>
+  <script src="assets/js/welcome-explorer.js"></script>
+  <script src="assets/js/welcome.js"></script>
+  <script src="assets/js/welcome-narration.js"></script>
+  <script src="assets/js/narrator.js"></script>
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="assets/js/study-math.js"></script>
+</body>
+</html>

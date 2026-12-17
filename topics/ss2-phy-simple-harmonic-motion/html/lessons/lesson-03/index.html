@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     .hero-art {
@@ -432,8 +433,8 @@
         </div>
 
         <h3>Equations</h3>
-        <div class="eq" id="eq-xva">x = A sin ωt · v = ω√(A² − x²) · a = −ω²x</div>
-        <div class="eq" id="eq-max">v<sub>max</sub> = ωA (at x = 0) · a<sub>max</sub> = ω²A (at x = ±A)</div>
+        <div class="eq" id="eq-xva" data-note="Reference-circle results: the displacement is x = A sin ωt, the speed v = ω√(A² − x²) falls to zero at x = ±A, and the acceleration a = −ω²x always points back to the centre.">x = A sin ωt · v = ω√(A² − x²) · a = −ω²x</div>
+        <div class="eq" id="eq-max" data-note="Extreme values: the greatest speed ωA is at the centre (x = 0) and the greatest acceleration ω²A is at the ends (x = ±A), where the body is momentarily at rest.">v<sub>max</sub> = ωA (at x = 0) · a<sub>max</sub> = ω²A (at x = ±A)</div>
         <p><small>Always work out ωt in <strong>radians</strong> before taking the sine (set your calculator to RAD).</small></p>
 
         <div class="callout reveal" id="lift-rule">
@@ -780,7 +781,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/video-embed.js"></script>
 </body>
 </html>

@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 2 · Angle at the Centre, Same Segment &amp; Semicircle · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2): Theorem 1 (angle at centre = 2 × circumference, including outside-O and reflex cases), angles in the same segment, and angle in a semicircle = 90°, with interactive 2D Paper.js labs.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%235ad1c0' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f3b23a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .hero-art { position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .hero-art svg { width: 100%; height: auto; max-width: 310px; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .timeline span { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* sibling lesson switcher in top nav */
+    .ct-sibs { display: flex; gap: 4px; align-items: center; font-family: var(--font-mono); font-size: 11px; }
+    .ct-sibs a { padding: 4px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg-soft); text-decoration: none; font-weight: 600; }
+    .ct-sibs a.now { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    @media (max-width: 560px) { .ct-sibs { display: none; } }
+
+    /* compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    /* compact 2D Paper.js bench & zoom stages */
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas, #zoom-stage .stage-canvas { height: clamp(290px, 84vw, 390px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 14px; display: block; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    #bench-stage .bench-readout b.sm { font-size: 11px; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+
+    .ct-grid-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    @media (min-width: 560px) { .ct-grid-btns { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .ct-chip { min-height: 36px; padding: 5px 8px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; text-align: center; }
+    .ct-chip[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .ct-toggles { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+    .ct-toggles .ct-chip { flex: 1 1 auto; }
+    .ct-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; width: 100%; }
+    .ct-actions .vt-btn { flex: 1; min-width: 110px; }
+    .ct-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); width: 100%; margin: 2px 0 0; }
+
+    /* results table (compact phone rows) */
+    #results-table td .rc-sub { display: block; font-size: 11px; color: var(--paper-muted); margin-top: 2px; cursor: pointer; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+    .sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr { display: grid; grid-template-columns: 1.6fr 0.8fr 0.8fr 0.7fr; padding: 6px 10px; background: rgba(var(--paper-ink-rgb), .03); }
+      #results-table tbody tr { display: grid; grid-template-columns: 1.6fr 0.8fr 0.8fr 0.7fr; padding: 8px 10px; border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 13px; }
+      #results-table th { font-size: 10.5px; }
+      #results-table td::before { content: none; }
+    }
+    @media (max-width: 480px) {
+      #expected .tbl th, #expected .tbl td { padding: 6px 5px; font-size: 12px; line-height: 1.3; }
+    }
+
+    /* formal WAEC proof card */
+    .ct-proof { background: var(--paper-card); border: 1px solid var(--paper-line); border-left: 4px solid var(--crimson); border-radius: var(--radius); padding: 14px 16px; margin: 14px 0; font-size: 15px; line-height: 1.65; }
+    .ct-proof p { margin: 6px 0; }
+    .ct-proof ol { margin: 8px 0 4px 18px; padding: 0; }
+    .ct-proof li { margin: 5px 0; }
+
+    /* stage position explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    @media (min-width: 560px) { .pos-track { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 50px; padding: 6px 4px; font-weight: 700; font-size: 12px; line-height: 1.25; cursor: pointer; font-family: var(--font-mono); }
+    .pos-pin small { font-weight: 500; opacity: .8; }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 14px 16px; font-size: 14.5px; min-height: 92px; line-height: 1.55; }
+    .pos-info b { color: var(--crimson); }
+
+    /* zoom counters & caption */
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    .ct-zcap { font-family: var(--font-body); font-size: 13px; color: var(--fg-soft); padding: 6px 12px 0; margin: 0; line-height: 1.4; }
+    .ct-zsteps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+
+    /* bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 26px); margin-top: 18px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq:first-child { margin-top: 0; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 15px; line-height: 1.45; }
+    .ct-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-bq .opts button { min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 13px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 8px 0 0; font-size: 13px; color: var(--fg-soft); display: none; line-height: 1.45; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius); background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); line-height: 1.5; }
+    .vt-verdict.on { display: block; }
+
+    /* pager */
+    .ct-pager { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--paper-line); }
+    .ct-pager .btn-ghost { color: var(--paper-ink); border-color: rgba(var(--paper-ink-rgb), .22); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/lesson-video.css">
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l02">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <nav class="ct-sibs" aria-label="Lessons 1 to 7">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html" class="now" aria-current="page">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="../lesson-06/index.html">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="l-crumb">Lesson 2 of 7 · <b>Angle at Centre &amp; Semicircle</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 02 · Interactive 2D theorem lab + formal proof · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Angle at the Centre, <em>Same Segment</em> &amp; Semicircle</h1>
+        <p class="question reveal">Why does every back-row seat along the curved wall see the exact same 54° stage width — and why does a diameter lock every view at 90°?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>State and formally prove <strong>Theorem 1</strong> (angle at centre = 2 × circumference), covering standard, outside-O, and <strong>reflex</strong> cases.</span></li>
+          <li><b>02</b><span>Deduce and apply <strong>Corollary 1</strong>: angles subtended by the same arc or chord in the <strong>same segment</strong> are equal.</span></li>
+          <li><b>03</b><span>Deduce and apply <strong>Corollary 2</strong>: the angle in a <strong>semicircle</strong> is 90° (and its diameter converse).</span></li>
+          <li><b>04</b><span>Spot hidden <strong>isosceles triangles formed by two radii</strong> (OA = OB) immediately whenever centre O is marked.</span></li>
+          <li><b>05</b><span>Write crisp calculations with standard <strong>WAEC bracketed reasons</strong> for every line.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply &amp; Bridge</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 300 240" role="img">
+          <circle cx="150" cy="122" r="88" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+          <path d="M 79 174 A 88 88 0 0 0 221 174" fill="none" stroke="var(--amber)" stroke-width="4"/>
+          <polyline points="79,174 150,122 221,174" fill="none" stroke="var(--amber)" stroke-width="2.2"/>
+          <polyline points="79,174 150,34 221,174" fill="none" stroke="var(--teal)" stroke-width="2.2"/>
+          <circle cx="150" cy="122" r="4" fill="var(--amber)"/>
+          <circle cx="150" cy="34" r="4" fill="var(--teal)"/>
+          <text x="150" y="152" fill="var(--amber)" font-family="var(--font-mono)" font-size="14" font-weight="700" text-anchor="middle">108°</text>
+          <text x="150" y="72" fill="var(--teal)" font-family="var(--font-mono)" font-size="14" font-weight="700" text-anchor="middle">54°</text>
+          <text x="150" y="230" fill="var(--fg-soft)" font-family="var(--font-mono)" font-size="12" text-anchor="middle">∠AOB = 2 × ∠ACB</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Sort clues</a></li>
+        <li><a href="#practical">2D Angle Lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Proof Zoom</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#bridge">The Bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>retrieve your Lesson 1 toolkit</em></h2>
+        <p class="intro">Four quick cards from Lesson 1 and triangle geometry. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>Do side seats see a <em>narrower stage?</em></h2>
+        <p class="intro">At Oke-Ado Youth Centre in Ibadan, front speakers A and B subtend 108° at centre peg O. Bola insists side seats along the curved back wall get squeezed to 30° — Kemi disagrees.</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story: Uncle Musa, Bola, Kemi and Engr. Olatunji at the Oke-Ado circular concrete stage and drafting studio discussing the 108-degree speaker arc and back-row sightlines."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado Stage, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story could not start on this device. Read the full dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>or use the 3D player above</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa:</strong> points to front speakers A and B (∠AOB = 108° at peg O). <em>“Our sound engineer wants the audience viewing angle between speakers A and B to stay fair across the back row.”</em></p>
+            <p><strong>Scene 2 · Bola:</strong> waves towards the far left corner of the back rim. <em>“A seat dead centre at the back gets the wide 54° view, obviously — but anyone sitting off to the side gets squeezed down to 30° or 35°!”</em></p>
+            <p><strong>Scene 3 · Kemi:</strong> walks along the back rim with a sighting frame and laughs. <em>“Wait until we measure it, Bola. Moving along this back arc doesn't shrink the angle by a single degree!”</em></p>
+            <p><strong>Scene 4 · Uncle Musa:</strong> points to the front apron (minor arc AB) and diameter poles P, Q. <em>“What about a VIP bench on the front apron — or a spotlight camera mounted anywhere on the rim facing diameter PQ?”</em></p>
+            <p><strong>Scene 5 · Engr. Olatunji (Drafting Studio):</strong> opens the 2D circle prover. <em>“One central-angle law explains all three — the back row, the front apron, and the 90° diameter camera — as soon as you draw a line through centre O and use equal radii.”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">If ∠AOB = 108°, what happens to ∠ACB as seat C slides sideways along the back arc towards A — and what happens if C hops onto the front apron between A and B?</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I predict angle ACB will…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">Side seats must see a narrower angle than the middle seat! — Bola</button>
+            <button type="button">I bet it stays 54° everywhere along the back curve. — Kemi</button>
+            <button type="button">On the front apron between A and B, it looks wider than 90°. — Tolu</button>
+            <button type="button">Wait — why does a diameter always give 90°? — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3A. SORT GAME -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Which rule <em>unlocks it?</em></h2>
+        <p class="intro">Sort each geometric clue into the theorem that directly gives the next step. Drag a card, or tap a card then tap its bin.</p>
+        <div class="sort" id="ct-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="centre-twice" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="Angle at Centre = 2 × Rim bin">
+              <h4><i></i>Angle at Centre = 2 × Rim</h4><small>Theorem 1 (incl. reflex &amp; radii)</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="same-segment" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="Angles in the Same Segment bin">
+              <h4><i></i>Angles in Same Segment</h4><small>Corollary 1 (bow-tie)</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="semicircle-90" style="--bc:var(--sky)" tabindex="0" role="button" aria-label="Angle in a Semicircle = 90° bin">
+              <h4><i></i>Angle in Semicircle = 90°</h4><small>Corollary 2 (diameter)</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B. 2D PAPER.JS VIRTUAL LAB -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Circle Lab · 25 min</span>
+        <h2>The 2D Angle-Ratio Bench: <em>drag &amp; prove</em></h2>
+        <p class="intro">Drag rim points A, B, C (and D) directly on the circular floorplan. Test all four cases below and tap <strong>Record View</strong> to build your evidence table.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Arrowhead (O inside)</h4><p>Drag C across the major arc; watch ∠ACB and ratio.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Cross to O outside</h4><p>Slide C near A or B; check if ∠AOB = 2∠ACB holds.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Minor arc (Reflex)</h4><p>Hop C onto the front apron; watch the reflex 252° arc.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Bow-tie &amp; Diameter</h4><p>Toggle point D for same segment, then test diameter 90°.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js circle geometry lab with draggable points A, B, C and D around centre O, live angle arcs, reflex arc, bow-tie and diameter presets."></canvas>
+            <div class="stage-label"><i></i>2D Circle Lab · drag A, B, C or D</div>
+            <div class="stage-fallback"><p>The 2D geometry canvas could not start on this device. Use the expected results table and worked examples below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="ct-grid-btns" role="group" aria-label="Stage presets">
+              <button class="ct-chip" type="button" data-preset="inside" aria-pressed="true">O inside</button>
+              <button class="ct-chip" type="button" data-preset="outside" aria-pressed="false">O outside</button>
+              <button class="ct-chip" type="button" data-preset="reflex" aria-pressed="false">Minor / Reflex</button>
+              <button class="ct-chip" type="button" data-preset="bowtie" aria-pressed="false">Bow-tie</button>
+              <button class="ct-chip" type="button" data-preset="diameter" aria-pressed="false">Diameter 90°</button>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <div class="ct-toggles">
+              <button class="ct-chip" type="button" id="bench-toggle-d" aria-pressed="false">Show point D</button>
+              <button class="ct-chip" type="button" id="bench-toggle-reflex" aria-pressed="true">Show reflex arc</button>
+            </div>
+            <div class="ct-actions">
+              <button class="vt-btn zobo" type="button" id="bench-record">Record View</button>
+              <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+              <p class="ct-hint" id="bench-hint">Recorded 0 of 4 key configurations.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Your investigation table</h3>
+        <p>Tap <strong>Record View</strong> on each configuration to log the central angle, rim angle, and ratio.</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead><tr><th>Configuration</th><th>Central (°)</th><th>∠ACB (°)</th><th>Ratio</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="sheet-note" id="results-line">Views recorded: 0</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results, precautions &amp; common errors <small>open after recording your views</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Config</th><th>O (°)</th><th>∠ACB</th><th>Ratio</th><th>Rule</th></tr></thead>
+                <tbody>
+                  <tr><td>Arrowhead (90°)</td><td>108°</td><td>54°</td><td>2.00</td><td>O inside</td></tr>
+                  <tr><td>Slanted (20°)</td><td>108°</td><td>54°</td><td>2.00</td><td>O outside</td></tr>
+                  <tr><td>Minor arc (270°)</td><td>252°</td><td>126°</td><td>2.00</td><td>Reflex</td></tr>
+                  <tr><td>Bow-tie (same side)</td><td>108°</td><td>54° (D = 54°)</td><td>2.00</td><td>Same seg.</td></tr>
+                  <tr><td>Diameter (180°/0°)</td><td>180°</td><td>90°</td><td>2.00</td><td>Semicircle</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Diagram-reading precautions (past tense):</strong> The arc that both angles stood upon was traced with two fingers from A and B before reading the central angle; whenever two radii met a chord at O, equal-length tick marks were added first; exam diagrams were never measured with a protractor because they are not drawn to scale.</p>
+            <p><strong>Common errors &amp; consequences:</strong> Using the non-reflex 108° when C sits on the minor arc gave 54° instead of <strong>126°</strong> (<strong>too low by 72°</strong>); forgetting OA = OB hid the isosceles base angles and stalled multi-step questions; omitting bracketed reasons lost theory method marks even when the degree value was right.</p>
+          </div>
+        </details>
+
+        <h3>Investigation analysis questions</h3>
+        <div class="aq" data-answer="l02-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then compare with the model answers.</h4></div>
+          <ol class="sub">
+            <li>When seat C moved from dead centre (90°) to the far flank (20°) on the major arc, why did ∠ACB stay 54°?</li>
+            <li>Why did ∠ACB jump from 54° to 126° as soon as C crossed point A onto the minor arc?</li>
+            <li>Notice 54° + 126° = 180°. Using Theorem 1, why must a major-arc angle and a minor-arc angle on the same chord AB always add to 180°?</li>
+            <li>How does ∠ACB = 90° in a semicircle follow directly from Theorem 1?</li>
+            <li>Suppose a surveyor draws chord PQ and finds ∠PRQ = 90° at a rim point R. What can the surveyor conclude about PQ?</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Type your five answers here…" aria-label="Investigation analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>At both positions, C stands on the same minor arc AB on the same side of chord AB, so both angles equal half of the same 108° central angle (<em>angles in the same segment</em>).</li>
+                <li>Crossing onto the minor arc switches the subtended arc from minor arc AB (108°) to major arc AB, whose central angle is the reflex angle <code>r = 360° − 108° = 252°</code>, giving <code>e = 252° ÷ 2 = 126°</code>.</li>
+                <li>Around centre O, non-reflex ∠AOB + reflex ∠AOB = 360° (<em>angles at a point</em>). Since these equal 2∠ACB and 2∠AEB by Theorem 1, 2∠ACB + 2∠AEB = 360°, so ∠ACB + ∠AEB = 180°.</li>
+                <li>A diameter AB is a straight line through O, so its central angle is ∠AOB = 180°. By Theorem 1, <code>c = 180° ÷ 2 = 90°</code>.</li>
+                <li>By the converse of the semicircle rule, central ∠POQ = 2 × 90° = 180°, so PQ must be a <strong>diameter</strong> passing straight through centre O.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. MAKE SENSE (CONCEPTS) -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)">Phase 3 · Make sense</span>
+        <h2>Theorem 1, formal proof &amp; <em>its two corollaries</em></h2>
+        <p class="intro">Now turn your live observations into the exact theorem statements, 4-part WAEC proof, and bracketed reasons examiners award marks for.</p>
+        <!-- studypipe:video -->
+        <figure class="lesson-video" id="lesson-video">
+          <figcaption class="lesson-video-cap"><span class="chip" style="--c:var(--violet)"><i></i>Explainer video</span><b>Angle at the Centre, Same Segment &amp; Semicircle</b><span class="lv-time">13 min · narrated · captions</span><span class="lv-done">Watched ✓</span></figcaption>
+          <iframe class="lesson-video-frame" src="video.html" title="Explainer video: Angle at the Centre, Same Segment &amp; Semicircle" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe>
+        </figure>
+        <!-- /studypipe:video -->
+
+        <div class="callout big reveal" id="movement-break">
+          <p><strong>Movement break (45 min mark, 5 minutes — “Walk the Same Segment”):</strong> stand up. Pick two spots A and B at the front of the room. Point both arms at A and B, then step sideways along a wide back curve while keeping your arms aimed at A and B — feel your arm-angle stay steady! Now stand opposite a diameter line across the room and watch your arms lock to 90°.</p>
+        </div>
+
+        <div class="callout big reveal" id="theorem-1-box" data-hook>
+          <p><strong>Theorem 1:</strong> The angle an arc subtends at the centre of a circle is twice the angle it subtends at any point on the remaining part of the circumference. <em>(WAEC reason: <strong>angle at centre = 2 × angle at circumference</strong>.)</em></p>
+        </div>
+
+        <div class="ct-proof" id="formal-proof">
+          <p><strong>Formal WAEC 4-Part Proof (Arrowhead Case):</strong></p>
+          <p><strong>Given:</strong> Circle with centre O, arc AB subtending ∠AOB at O and ∠ACB at C on the remaining circumference.</p>
+          <p><strong>To Prove:</strong> ∠AOB = 2∠ACB.</p>
+          <p><strong>Construction:</strong> Join C to O and produce CO straight through O to point D.</p>
+          <p><strong>Proof:</strong> Let ∠OCA = x and ∠OCB = y.</p>
+          <ol>
+            <li>OA = OC (radii), so △OAC is isosceles and ∠OAC = ∠OCA = x (<em>base angles of isosceles triangle</em>).</li>
+            <li>∠AOD is an exterior angle of △OAC, so ∠AOD = x + x = 2x (<em>exterior angle = sum of interior opposite angles</em>).</li>
+            <li>Similarly, OB = OC (radii), so ∠OBC = ∠OCB = y and exterior ∠BOD = 2y.</li>
+            <li>Adding (for O inside ∠ACB): ∠AOB = ∠AOD + ∠BOD = 2x + 2y = 2(x + y) = 2∠ACB. <em>(For O outside ∠ACB, subtract: 2y − 2x = 2(y − x) = 2∠ACB; for C on the minor arc, 2x + 2y gives the <strong>reflex</strong> ∠AOB.) Proved.</em></li>
+          </ol>
+        </div>
+
+        <p><strong>Corollary 1:</strong> <em>Angles in the same segment of a circle are equal.</em> Both ∠ACB and ∠ADB equal ½∠AOB, so ∠ACB = ∠ADB. (WAEC reason: <em>angles in the same segment</em>.)</p>
+        <p><strong>Corollary 2:</strong> <em>The angle in a semicircle is a right angle (90°).</em> When AB is a diameter, ∠AOB = 180°, so ∠ACB = 90°. (WAEC reason: <em>angle in a semicircle</em>.) <strong>Converse:</strong> If a chord subtends 90° at the circumference, that chord is a diameter.</p>
+
+        <div class="eq" id="eq-theorem1" data-note="Theorem 1: Both angles must stand on the same arc; use reflex ∠AOB if C lies on the minor arc.">∠AOB = 2 × ∠ACB</div>
+        <div class="eq" data-note="Corollary 1 (Same Segment): Angles standing on the same chord from the same side are equal.">∠ACB = ∠ADB</div>
+        <div class="eq" data-note="Corollary 2 (Semicircle): When chord AB passes through centre O (a diameter), any rim point C forms a 90° right angle.">∠ACB = 90°</div>
+
+        <h3>Three configurations of Theorem 1</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead><tr><th>Configuration</th><th>Position of C</th><th>Proof with x and y</th><th>Central angle used</th><th>Common exam mistake</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Arrowhead</strong> (O inside)</td><td>Major arc (between rays OA, OB)</td><td>2x + 2y = 2(x + y)</td><td>Non-reflex ∠AOB (&lt; 180°)</td><td>Forgetting OA = OB isosceles radii</td></tr>
+              <tr><td><strong>Slanted</strong> (O outside)</td><td>Major arc (near A or B)</td><td>2y − 2x = 2(y − x)</td><td>Non-reflex ∠AOB (&lt; 180°)</td><td>Adding 2x + 2y instead of subtracting</td></tr>
+              <tr><td><strong>Minor-arc</strong> (Reflex)</td><td>Minor arc (front apron)</td><td>2x + 2y (reflex)</td><td>Reflex ∠AOB = 360° − non-reflex</td><td>Halving non-reflex ∠AOB (too low!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="pos-h">Interactive stage position explorer</h3>
+        <p>Tap each of the 6 presets on the Oke-Ado ∠AOB = 108° stage to inspect exact x, y, 2x, 2y, and ∠ACB.</p>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-track"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite">Tap a stage position pin to inspect x, y, 2x and 2y.</div>
+        </div>
+      </section>
+
+      <!-- 5. 2D PAPER.JS STEPPED PROOF ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof Zoom</span>
+        <h2>Inside Theorem 1: <em>the ray COD proof</em></h2>
+        <p class="intro">Step through the 4-frame proof, then switch between Inside, Outside, Reflex, Same Segment, and Semicircle to watch the same logic cover every case.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="Interactive 2D Paper.js stepped proof of Theorem 1 showing ray COD, equal radii OA = OC = OB, isosceles triangles OAC and OBC, exterior angles 2x and 2y, and corollary views."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · Theorem 1</div>
+            <div class="stage-fallback"><p>The 2D proof zoom could not start on this device. Review the 4-part proof above.</p></div>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <p class="ct-zcap" id="zoom-caption" aria-live="polite"></p>
+          <div class="stage-bar">
+            <div class="ct-zsteps" role="group" aria-label="Proof steps">
+              <button class="ct-chip" type="button" data-zstep="1" aria-pressed="true">1. Ray COD</button>
+              <button class="ct-chip" type="button" data-zstep="2" aria-pressed="false">2. △OAC (2x)</button>
+              <button class="ct-chip" type="button" data-zstep="3" aria-pressed="false">3. △OBC (2y)</button>
+              <button class="ct-chip" type="button" data-zstep="4" aria-pressed="false">4. 2(x + y)</button>
+            </div>
+          </div>
+          <div class="stage-bar">
+            <div class="ct-grid-btns" role="group" aria-label="Case and corollary switcher">
+              <button class="ct-chip" type="button" data-zcase="inside" aria-pressed="true">Inside</button>
+              <button class="ct-chip" type="button" data-zcase="outside" aria-pressed="false">Outside</button>
+              <button class="ct-chip" type="button" data-zcase="reflex" aria-pressed="false">Reflex</button>
+              <button class="ct-chip" type="button" data-zcase="same-segment" aria-pressed="false">Same Seg.</button>
+              <button class="ct-chip" type="button" data-zcase="semicircle" aria-pressed="false">Semicircle</button>
+            </div>
+            <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each question on paper with bracketed WAEC reasons first, then check every line.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Major-arc &amp; minor-arc central angles</h4></div>
+          <div class="example-body">
+            <p class="q">Points A, B on a circle with centre O form non-reflex ∠AOB = 132°. Calculate (a) ∠ACB when C lies on the major arc AB, and (b) ∠AEB when E lies on the minor arc AB.</p>
+            <ol class="steps-sol">
+              <li>∠ACB faces minor arc AB, so halve the non-reflex central angle (<em>angle at centre = 2 × angle at circumference</em>): <code>c = 132° ÷ 2 = 66°</code>.</li>
+              <li>E sits on the minor arc AB, so ∠AEB faces the <strong>major</strong> arc; first find reflex ∠AOB (<em>angles at a point = 360°</em>): <code>r = 360° − 132° = 228°</code>.</li>
+              <li>Halve reflex ∠AOB (<em>angle at centre = 2 × angle at circumference</em>): <code>e = 228° ÷ 2 = 114°</code>.</li>
+            </ol>
+            <div class="answer-line">∠ACB = 66° · ∠AEB = 114°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Hidden isosceles radii pattern (WAEC classic)</h4></div>
+          <div class="example-body">
+            <p class="q">In a circle with centre O, point K lies on the major arc MN and ∠OMN = 28°. Find, with reasons, ∠MKN.</p>
+            <ol class="steps-sol">
+              <li>Mark equal radii OM = ON; △OMN is isosceles, so ∠ONM = 28° (<em>base angles of isosceles triangle</em>).</li>
+              <li>Find central angle ∠MON (<em>angle sum of a triangle = 180°</em>): <code>m = 180° − (2 × 28°) = 180° − 56° = 124°</code>.</li>
+              <li>Find ∠MKN (<em>angle at centre = 2 × angle at circumference</em>): <code>k = 124° ÷ 2 = 62°</code>.</li>
+            </ol>
+            <div class="answer-line">∠MKN = 62°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>Same-segment bow-tie &amp; intersecting chords angle</h4></div>
+          <div class="example-body">
+            <p class="q">Points P, Q, R, S lie in clockwise order on a circle, and chords PR and QS intersect at X. Given ∠QPR = 34° and ∠PXS = 106°, calculate (a) ∠QSR and (b) ∠PRS.</p>
+            <ol class="steps-sol">
+              <li>∠QSR and ∠QPR stand on the same chord QR on the same side (<em>angles in the same segment</em>): <code>q = 34°</code>.</li>
+              <li>Since QXS is a straight line, find ∠PXQ (<em>angles on a straight line = 180°</em>): <code>x = 180° − 106° = 74°</code>.</li>
+              <li>In △PXQ, find ∠PQS (<em>angle sum of a triangle = 180°</em>): <code>p = 180° − (34° + 74°) = 180° − 108° = 72°</code>.</li>
+              <li>∠PRS stands on chord PS in the same segment as ∠PQS (<em>angles in the same segment</em>): <code>r = 72°</code>.</li>
+            </ol>
+            <div class="answer-line">∠QSR = 34° · ∠PRS = 72°</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Semicircle &amp; right-triangle angle sum</h4></div>
+          <div class="example-body">
+            <p class="q">AB is a diameter of a circle with C on one semicircle and D on the opposite semicircle. If ∠CAB = 37° and ∠ABD = 58°, calculate ∠CBA and ∠BAD.</p>
+            <ol class="steps-sol">
+              <li>Since AB is a diameter, ∠ACB = 90° and ∠ADB = 90° (<em>angle in a semicircle</em>).</li>
+              <li>In △ABC, find ∠CBA (<em>angle sum of triangle</em>): <code>b = 180° − (90° + 37°) = 180° − 127° = 53°</code>.</li>
+              <li>In △ABD, find ∠BAD (<em>angle sum of triangle</em>): <code>d = 180° − (90° + 58°) = 180° − 148° = 32°</code>.</li>
+            </ol>
+            <div class="answer-line">∠CBA = 53° · ∠BAD = 32°</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. THE BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · The Bridge</span>
+        <h2>Back to Oke-Ado: <em>settle Bola's sightline claim</em></h2>
+        <p class="intro">Verify all three stage layouts on the blueprint — the back-row seats, the front VIP apron, and the diameter spotlight rig.</p>
+        <div class="bridge-card" id="bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 2:</strong> One law rules all three — central angle equals twice the rim angle on the same arc; same-segment invariance and the 90° semicircle follow immediately.</p>
+        </div>
+      </section>
+
+      <!-- 8. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">Two spaced-retrieval questions from Lesson 1 followed by 12 original Lesson 2 exam questions. Choose an option for instant feedback.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 9. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 5 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 2.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can state and prove Theorem 1 (∠AOB = 2∠ACB) using the ray COD construction and isosceles radii.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I know when to use the <strong>reflex</strong> angle at the centre for a point on the minor arc.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can spot equal angles in the <strong>same segment</strong> (“bow-tie”) even when diagrams are rotated.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can recognise a diameter immediately to unlock a <strong>90° semicircle angle</strong> (and use the 90° ⇒ diameter converse).</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I remember to mark OA = OB as equal radii first and write full bracketed WAEC reasons.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="l02-exit">
+          <div class="aq-top"><h4>O is the centre of circle XYZ. Point Y lies on the minor arc XZ and ∠XYZ = 118°. Calculate the non-reflex ∠XOZ, giving reasons.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Write your calculation and reasons…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Reflex ∠XOZ: <code>r = 2 × 118° = 236°</code> (<em>angle at centre = 2 × angle at circumference</em>) <b>(1)</b>.<br>
+              Non-reflex ∠XOZ: <code>x = 360° − 236° = 124°</code> (<em>angles at a point</em>) <b>(1)</b>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout tip reveal" id="recall-box">
+          <p><strong>Memory checklist:</strong> Theorem 1 statement &amp; proof steps (ray COD, x, y, 2x, 2y) · outside-O &amp; reflex cases · Corollary 1 (same segment) · Corollary 2 (semicircle = 90° + converse) · mark equal radii first.</p>
+        </div>
+      </section>
+
+      <!-- 10. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>Theorem 1, Same Segment &amp; Semicircle</em></h2>
+        <p class="intro">Complete Part A (hands-on sightline check) and Part B (30-mark written paper). Type your attempt first to unlock each model solution and mark-scheme note.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home investigation</h3>
+        <div class="aq" data-answer="l02-a1">
+          <div class="aq-top"><h4>Protractor sightline test on a circular stage plan (r = 8.0 cm, ∠AOB = 100°).</h4><span class="marks">Practical task</span></div>
+          <p>You need: a compass (or round plate), plain paper, a ruler, a sharp pencil, and a protractor. Draw a circle of radius 8.0 cm marking centre O, set ∠AOB = 100°, and measure ∠AC₁B (middle of major arc), ∠AC₂B (near A on major arc), ∠AEB (minor arc), and ∠PR₁Q on a diameter PQ. Record your measured vs theoretical angles in a 4-row table.</p>
+          <textarea class="l-textarea" placeholder="Record your four measured angles, ratios, and one practical error direction…" aria-label="Part A home investigation answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample results &amp; guide <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Configuration</th><th>Central (°)</th><th>Measured (°)</th><th>Theory (°)</th><th>Ratio</th></tr></thead>
+                  <tbody>
+                    <tr><td>C₁ (major arc middle)</td><td>100</td><td>50</td><td>50</td><td>2.00</td></tr>
+                    <tr><td>C₂ (major arc near A)</td><td>100</td><td>49</td><td>50</td><td>2.04</td></tr>
+                    <tr><td>E (minor arc)</td><td>260</td><td>131</td><td>130</td><td>1.98</td></tr>
+                    <tr><td>R₁ on diameter PQ</td><td>180</td><td>90</td><td>90</td><td>2.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>What a good answer shows:</strong> ∠AC₁B and ∠AC₂B both read close to 50°, confirming that moving along the major arc leaves the viewing angle unchanged; crossing onto the minor arc at E jumps the angle to ~130° (half of reflex 260°); and any point facing diameter PQ stays at 90°. Aligning the protractor baseline slightly off ray AC₁ makes the measured angle read ~1° <strong>too low</strong> (49° instead of 50°).</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l02-b1">
+          <div class="aq-top"><h4>b1. State in full, and give the standard WAEC bracketed reason for: (a) Theorem 1; (b) the same-segment corollary; (c) the semicircle corollary.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) The angle an arc subtends at the centre of a circle is twice the angle it subtends at any point on the remaining part of the circumference (<em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b><br>
+            (b) Angles subtended by the same arc (or chord) in the same segment of a circle are equal (<em>angles in the same segment</em>). <b>(1)</b><br>
+            (c) The angle in a semicircle is a right angle, 90° (<em>angle in a semicircle</em>). <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Each mark requires both the accurate theorem statement and its WAEC reason wording. Omitting “remaining part of the circumference” in (a) loses the mark.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b2">
+          <div class="aq-top"><h4>b2. (a) Chord AB splits a circle (centre O) into a major arc (containing C) and minor arc (containing E). Using Theorem 1, prove that ∠ACB + ∠AEB = 180°. (b) Three rim pegs P, Q, R give ∠PRQ = 90°. What must segment PQ be?</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Let non-reflex ∠AOB = x and reflex ∠AOB = y. By <em>angle at centre = 2 × angle at circumference</em>, x = 2∠ACB and y = 2∠AEB. <b>(1)</b> Around centre O (<em>angles at a point</em>), x + y = 360°, so 2∠ACB + 2∠AEB = 360°, giving ∠ACB + ∠AEB = 180°. <b>(1)</b><br>
+            (b) PQ must be a diameter of the circle (passing through O). <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Quoting “opposite angles of a cyclic quad” without deriving it from Theorem 1 earns only 1 mark in (a).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b3">
+          <div class="aq-top"><h4>b3. Prove that the angle subtended by an arc AB at the centre O of a circle is twice the angle it subtends at point C on the remaining circumference (for the case where O lies inside ∠ACB).</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="Given… To Prove… Construction… Proof…" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Given:</strong> Circle centre O, arc AB subtending ∠AOB at O and ∠ACB at C on the major arc, with O inside ∠ACB. <strong>To Prove:</strong> ∠AOB = 2∠ACB. <b>(1)</b><br>
+            <strong>Construction:</strong> Join C to O and extend CO straight to point D. <b>(1)</b><br>
+            <strong>Proof:</strong> Let ∠OCA = x and ∠OCB = y. Since OA = OC (radii), △OAC is isosceles so ∠OAC = x (<em>base angles of isosceles triangle</em>); similarly OB = OC gives ∠OBC = y. <b>(1)</b> By <em>exterior angle of a triangle = sum of interior opposite angles</em>, ∠AOD = x + x = 2x and ∠BOD = y + y = 2y. <b>(1)</b> Adding gives ∠AOB = ∠AOD + ∠BOD = 2x + 2y = 2(x + y) = 2∠ACB. <em>Proved.</em> <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Every step (equal radii, isosceles base angles, exterior angle of triangle, and algebraic factoring) must be written explicitly.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b4">
+          <div class="aq-top"><h4>b4. Points K, L, M, and N lie in clockwise order on a circle (centre O), with L on minor arc KM and N on major arc KM. Given ∠OKM = 34°, calculate with reasons: (a) ∠KOM; (b) ∠KNM; (c) ∠KLM.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Mark equal radii OK = OM, so △OKM is isosceles and ∠OMK = 34° (<em>base angles of isosceles triangle</em>). <b>(1)</b> In △OKM (<em>angle sum of triangle</em>): <code>o = 180° − (2 × 34°) = 180° − 68° = 112°</code> (∠KOM). <b>(1)</b><br>
+            (b) N sits on the major arc facing minor arc KM (<em>angle at centre = 2 × angle at circumference</em>): <code>n = 112° ÷ 2 = 56°</code>. <b>(1)</b><br>
+            (c) L sits on the minor arc KM, facing reflex ∠KOM: <code>r = 360° − 112° = 248°</code> (<em>angles at a point</em>), so ∠KLM is <code>l = 248° ÷ 2 = 124°</code> (<em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Missing the equal-radii step or omitting bracketed reasons loses method marks. Writing 56° in (c) is the minor-arc reflex error and scores zero for (c).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b5">
+          <div class="aq-top"><h4>b5. Points A, B, C, and D lie in clockwise order on a circle in which AC is a diameter, and diagonals AC and BD intersect at X. Given ∠BAC = 38° and ∠ACD = 55°, calculate with reasons: (a) ∠BCA; (b) ∠ADB and ∠BDC; (c) ∠DXC.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Since AC is a diameter, ∠ABC = 90° (<em>angle in a semicircle</em>). <b>(1)</b> In △ABC (<em>angle sum of triangle</em>): <code>c = 180° − (90° + 38°) = 180° − 128° = 52°</code> (∠BCA). <b>(1)</b><br>
+            (b) Both ∠ADB and ∠BCA stand on chord AB on the same side (<em>angles in the same segment</em>), so ∠ADB = 52°. <b>(1)</b> Also ∠ADC = 90° (<em>angle in a semicircle</em>), so ∠BDC is <code>d = 90° − 52° = 38°</code> (also checks as ∠BDC = ∠BAC = 38° by <em>angles in the same segment</em>). <b>(1)</b><br>
+            (c) In △DXC (<em>angle sum of triangle</em>): <code>x = 180° − (38° + 55°) = 180° − 93° = 87°</code>. <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Bracketed reasons must accompany every deduction. Error carried forward applies into (b) and (c).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b6">
+          <div class="aq-top"><h4>b6. A student records central and circumference angles for chord AB: Trial 3 (Minor arc, non-reflex 100°, ∠ACB = 130°), Trial 4 (Major arc, central 128°), Trial 5 (Semicircle, central 180°). (a) Calculate the three missing entries. (b) Explain why major-arc trials at the middle and near A give identical ∠ACB. (c) Why would halving 100° in Trial 3 fail?</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Trial 3 reflex central angle: <code>r = 360° − 100° = 260°</code> <b>(1)</b>; Trial 4 ∠ACB: <code>c = 128° ÷ 2 = 64°</code> <b>(1)</b>; Trial 5 ∠ACB: <code>s = 180° ÷ 2 = 90°</code> <b>(1)</b>.<br>
+            (b) In both trials, C remains on the same side of chord AB, so both angles equal half of the same 100° central angle (<em>angles in the same segment</em>). <b>(1)</b><br>
+            (c) On the minor arc, C faces the <strong>major</strong> arc AB, whose central angle is the reflex angle 260°, not 100°. <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> In (c), mentioning the reflex central angle facing the major arc is required for the mark.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b7">
+          <div class="aq-top"><h4>b7. (a) State two precautions taken when reading or solving Theorem 1 problems on printed exam diagrams. (b) With non-reflex ∠AOB = 108°, Bola forgets to use the reflex central angle for minor-arc point E. State his wrong value, whether it is too high or too low, and by how many degrees.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two, in the past tense: the arc that both angles stood upon was traced from endpoints A and B before choosing the central angle <b>(1)</b>; equal-length tick marks were added to every pair of radii from O before computing angles <b>(1)</b> (also accept: printed angles were never measured with a protractor because exam diagrams are not drawn to scale).<br>
+            (b) Bola halves 108° to get 54° instead of 126°, which is <strong>too low by 72°</strong>. <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Present-tense commands in (a) earn zero. All three details (54°, too low, 72°) are needed in (b).</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l02-b8">
+          <div class="aq-top"><h4>b8. On the Oke-Ado stage floorplan, speakers A and B subtend non-reflex ∠AOB = 108° at centre peg O. (a) Explain why a side seat C on the back major arc sees the same 54° stage view as a seat dead centre. (b) Calculate the viewing angle ∠AEB from a VIP bench E on the minor-arc front apron, stating reasons.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two seats on the major arc stand on the same chord AB on the same side, so both see half of 108°, which is 54° (<em>angles in the same segment</em> / <em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b><br>
+            (b) Reflex central angle at O: <code>f = 360° − 108° = 252°</code> (<em>angles at a point</em>); then ∠AEB is <code>e = 252° ÷ 2 = 126°</code> (<em>angle at centre = 2 × angle at circumference</em>). <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> In (b), 180° − 54° = 126° is also credited if cyclic quadrilateral AEBC is explicitly named.</p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- 11. TEACHER NOTES -->
+      <section class="l-sec" id="teacher-notes">
+        <details class="reveal-box">
+          <summary>Teacher &amp; pacing notes <small>80 min · L1, L2, L4, L5</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder · 14–45 Investigate (Sort + 2D Angle-Ratio Stage) · <strong>45–50 Active Movement Break</strong> (<em>“Walk the Same Segment”</em>) · 50–65 Make Sense · 65–75 Apply &amp; Bridge · 75–80 Reflect.</p>
+            <p><strong>Support / Stretch:</strong> Support learners with colour-coded arc tracing from endpoints A and B; stretch fast finishers by proving the <em>O-outside</em> subtraction case (2y − 2x) formally.</p>
+            <p><strong>Transversal Competences:</strong> <strong>L1</strong> (testing predictions dynamically), <strong>L2</strong> (stage sightlines in civic design &amp; formal English proof writing), <strong>L4</strong> (multi-diagram reasoning), <strong>L5</strong> (dragging constrained rim points).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost" href="../lesson-01/index.html">← Lesson 1: Parts &amp; Chord Symmetry</a>
+          <a class="btn btn-tour" href="../lesson-03/index.html">Next: Lesson 3 — Cyclic Quadrilaterals →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+  <script src="../../assets/js/video-embed.js"></script>
+</body>
+</html>

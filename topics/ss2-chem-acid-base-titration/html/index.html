@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Acid–Base Titration: The Jerrycan at Mama Sade's Soap Works — StudyPipe SS2 Chemistry</title>
+  <meta name="description" content="A six-lesson interactive chemistry unit on acid–base titration: acids, alkalis and indicators, the mole and standard solutions, the titration practical, concentration from a titre, purity and mixtures, and the errors that cost marks." />
+  <meta name="theme-color" content="#060912">
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/hub.css" />
+  <link rel="stylesheet" href="assets/css/narrator.css" />
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/css/math.css" />
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-mask"></div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>StudyPipe</strong>
+          <small>SS2 Chemistry · Titration</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#mystery">The Mystery</a>
+        <a href="#journey">6 Lessons</a>
+        <a href="#explorer">Explorer</a>
+        <a href="#master">What You'll Master</a>
+        <a href="#method">How We Learn</a>
+      </nav>
+      <div class="nav-pill">
+        <span class="dot"></span>
+        Offline ready · en-NG Voice
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================== HERO ======================== -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="tag">SS2 Chemistry</span>
+          <span class="sep">·</span>
+          <span>WAEC · NECO · JAMB</span>
+          <span class="sep">·</span>
+          <span>Paper 3 Practical</span>
+        </div>
+
+        <h1 class="hero-title" data-hook>
+          Acid–Base Titration: <span class="accent-serif">The Jerrycan at</span>
+          <span class="accent-grad">Mama Sade’s Soap Works</span>
+        </h1>
+
+        <p class="hero-lede">
+          Mama Sade’s last batch of soap came out soft and greasy. She blames the “pure” caustic soda pellets she
+          dissolved in an unlabelled white jerrycan, and across the road Mama Kemi’s sour water has no label either.
+          Drop colour into a test tube, weigh a standard solution, drip an acid from a burette until the colour just
+          turns, and turn one number from a glass tube into the exact strength of a liquid. Then judge whether the
+          pellets were telling the truth.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-tour>
+            <span>Start guided tour (en-NG)</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </button>
+          <a href="lessons/lesson-01/index.html" class="btn btn-ghost">Begin Lesson 1 →</a>
+        </div>
+
+        <dl class="hero-meta">
+          <div><dt>Scope</dt><dd>6 lessons · ~8 h</dd></div>
+          <div><dt>Interactive</dt><dd>3 practicals + 3 calculation benches</dd></div>
+          <div><dt>Practice</dt><dd>72 quiz questions + 6 × 30-mark papers</dd></div>
+          <div><dt>Practical</dt><dd>Paper 3: titration tabulation and calculation</dd></div>
+        </dl>
+      </div>
+
+      <!-- 3D Hero Lab (window.StudyLab, welcome-lab.js) -->
+      <div class="hero-stage">
+        <div class="stage-frame" id="lab">
+          <div class="stage-topbar">
+            <div class="stage-dots"><span></span><span></span><span></span></div>
+            <div class="stage-title">LIVE 3D LAB · MR AYO’S TITRATION BENCH</div>
+            <div class="stage-hint">Drag to turn · Tap a part</div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="lab-canvas" aria-label="Interactive 3D lab: a retort stand with a clamped burette over a conical flask on a white tile, a bulb pipette with its rubber filler, a wash bottle, a funnel, a dropper bottle of indicator and a rack of three test tubes"></canvas>
+            <div class="lab-nogl" id="lab-fallback" hidden>
+              <p>This phone cannot draw the 3D lab, but every reading still works. Use the controls below.</p>
+            </div>
+            <div class="endpoint-toast" id="endpoint-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="hud">
+            <div class="lab-modes" role="tablist" aria-label="Lab mode">
+              <button type="button" class="btn-chip" role="tab" data-mode="indicator" aria-selected="true">Indicator</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="titrate" aria-selected="false">Titrate</button>
+              <button type="button" class="btn-chip" role="tab" data-mode="curve" aria-selected="false">Curve</button>
+            </div>
+
+            <div class="hud-readouts" id="lab-readouts">
+              <div class="hud-cell"><span class="hud-k" id="hud-k1">Mode</span><span class="hud-v" id="hud-v1">Indicator</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k2">Indicator</span><span class="hud-v" id="hud-v2">Methyl orange</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k3">Colour</span><span class="hud-v" id="hud-v3">not added</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k4">Burette</span><span class="hud-v" id="hud-v4">0.00 cm³</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k5">Titre</span><span class="hud-v" id="hud-v5">0.00 cm³</span></div>
+              <div class="hud-cell"><span class="hud-k" id="hud-k6">Acid added</span><span class="hud-v" id="hud-v6">0.00000 mol</span></div>
+            </div>
+
+            <div class="lab-ctrl lab-ctrl-common" id="ctrl-common">
+              <div class="lab-row" role="group" aria-label="Indicator">
+                <button type="button" class="btn-chip" data-ind="mo" aria-pressed="true">Methyl orange</button>
+                <button type="button" class="btn-chip" data-ind="pp" aria-pressed="false">Phenolphthalein</button>
+              </div>
+            </div>
+
+            <div class="lab-ctrl" id="ctrl-indicator" data-for="indicator">
+              <div class="lab-row" role="group" aria-label="Test tubes">
+                <button type="button" class="btn-chip lab-act" id="lab-drop">Drop in 2 drops</button>
+                <button type="button" class="btn-chip" id="lab-clear">Clear the tubes</button>
+              </div>
+            </div>
+
+            <div class="lab-ctrl" id="ctrl-titrate" data-for="titrate" hidden>
+              <div class="lab-row lab-row-3" role="group" aria-label="Add acid from the burette">
+                <button type="button" class="btn-chip" id="lab-add-1">+ 1.0 cm³</button>
+                <button type="button" class="btn-chip" id="lab-add-01">+ 0.10 cm³</button>
+                <button type="button" class="btn-chip" id="lab-add-drop">1 drop</button>
+              </div>
+              <div class="lab-row" role="group" aria-label="Tap and reset">
+                <button type="button" class="btn-chip lab-act is-hold" id="lab-hold">Hold: open the tap</button>
+                <button type="button" class="btn-chip" id="lab-reset">Refill and reset</button>
+              </div>
+            </div>
+
+            <p class="lab-info" id="lab-info" aria-live="polite">
+              Pick an indicator, then tap <b>Drop in 2 drops</b>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee: 12 key terms -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>acid</span><span>·</span>
+        <span>alkali</span><span>·</span>
+        <span>salt</span><span>·</span>
+        <span>neutralisation</span><span>·</span>
+        <span>indicator</span><span>·</span>
+        <span>mole</span><span>·</span>
+        <span>n = m/M</span><span>·</span>
+        <span>C = n/V</span><span>·</span>
+        <span>titre</span><span>·</span>
+        <span>end-point</span><span>·</span>
+        <span>standard solution</span><span>·</span>
+        <span>percentage purity</span><span>·</span>
+        <span>acid</span><span>·</span>
+        <span>alkali</span><span>·</span>
+        <span>salt</span><span>·</span>
+        <span>neutralisation</span><span>·</span>
+        <span>indicator</span><span>·</span>
+        <span>mole</span><span>·</span>
+      </div>
+    </div>
+
+    <!-- ======================== 01 · THE MYSTERY ======================== -->
+    <section id="mystery" class="section container">
+      <div class="section-head">
+        <span class="sec-num">01 / The Phenomenon</span>
+        <h2 class="section-title" data-hook>Three bottles, no labels, and a bag that says “pure”.</h2>
+        <p class="section-sub">
+          Every lesson in this unit closes one piece of the same case file, from a colour in a test tube to a verdict
+          on a sack of caustic soda pellets.
+        </p>
+      </div>
+
+      <div class="mystery-card reveal">
+        <div class="mystery-narrative">
+          <span class="pill pill-amber">The Unit Mystery · Bodija, Ibadan</span>
+          <h3>The Jerrycan at Mama Sade’s Soap Works</h3>
+          <p>
+            At Bodija, <strong>Mama Sade</strong> makes black soap and bar soap. Her niece <strong>Tobi</strong>, an SS2
+            student, brings the problem to the school lab: the latest batch will not lather, and Mama says the bag of
+            caustic soda pellets is “lying” even though it says <em>pure</em>.
+          </p>
+          <p>
+            In her yard the dissolved caustic soda sits in an unlabelled white jerrycan, and next to her stall
+            <strong>Mama Kemi</strong> sells a clear sour liquid for ogi and salad, also unlabelled and “strong enough”.
+            Tobi’s classmate <strong>Uche</strong> says a colour change means the acid is finished and the liquid is
+            neutral. Their teacher <strong>Mr Ayo</strong> keeps repeating: “Do not taste, do not guess, measure.”
+          </p>
+          <p class="mystery-question">
+            Which bottle is which, how strong is the liquid in the jerrycan, and were the pellets really pure?
+          </p>
+          <ul class="clues">
+            <li><b>Clue 1</b>The soap is soft and greasy.</li>
+            <li><b>Clue 2</b>The bag says “pure”.</li>
+            <li><b>Clue 3</b>Three unlabelled bottles: the jerrycan liquid, a vinegar-like liquid and water.</li>
+            <li><b>Clue 4</b>Indicators turn different colours in each.</li>
+          </ul>
+          <p class="case-note">
+            <b>Realism note:</b> story numbers are a teaching model, chosen to be realistic and easy to work with, not
+            measurements from a real soap works.
+          </p>
+        </div>
+
+        <aside class="case-card">
+          <div class="case-head">
+            <span>CASE FILE #JERRYCAN</span>
+            <span class="case-status">OPEN</span>
+          </div>
+          <dl class="case-grid">
+            <div><dt>Setting</dt><dd>Mama Sade’s soap yard and Mama Kemi’s stall at Bodija, Ibadan; Mr Ayo’s school chemistry laboratory</dd></div>
+            <div><dt>Evidence</dt><dd>Soft, greasy soap · a bag stamped “pure” · three unlabelled bottles · indicators that change colour differently in each</dd></div>
+            <div><dt>Suspect claim</dt><dd>“A colour change means the acid is finished and the liquid is neutral.” (Uche)</dd></div>
+            <div><dt>Your mission</dt><dd>Sort the bottles, make a standard solution, run the titration, turn the titre into a concentration, find the percentage purity and judge the faults</dd></div>
+          </dl>
+          <div class="case-foot">Opened in <strong>Lesson 1</strong> · First clue in <strong>Lesson 4</strong> · The core reveal in <strong>Lesson 5</strong> · Closed in <strong>Lesson 6</strong></div>
+        </aside>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-num">Practical</div>
+          <div class="stat-label">
+            <strong>Marks at stake</strong>
+            <span>Titration appears in the WAEC and NECO practical papers</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3 boards</div>
+          <div class="stat-label">
+            <strong>Exam boards</strong>
+            <span>WAEC · NECO · JAMB</span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Mole ratio</div>
+          <div class="stat-label">
+            <strong>Core skill</strong>
+            <span>The mole ratio in the balanced equation links every titration question</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 02 · THE 6-LESSON JOURNEY ======================== -->
+    <section id="journey" class="section container">
+      <div class="section-head">
+        <span class="sec-num">02 / Your Learning Journey</span>
+        <h2 class="section-title" data-hook>Six lessons, one unlabelled jerrycan, from a colour in a tube to a verdict.</h2>
+        <p class="section-sub">
+          Each lesson takes about 80 minutes with a movement break, opens with a <em>Do Now</em> warm-up, and walks you
+          through a 3D story, a virtual practical, a zoom, worked examples and a WAEC-style quiz.
+        </p>
+      </div>
+
+      <div class="lessons">
+        <article class="lesson reveal is-live" data-lesson="1">
+          <div class="lesson-num">01</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-01/index.html">Acids, Bases, Salts &amp; Indicators</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Sort the three mystery bottles by what the colours say, without tasting a drop.</p>
+            <div class="lesson-tags">
+              <span>indicator</span>
+              <span>neutralisation</span>
+              <span>ions</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="2">
+          <div class="lesson-num">02</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-02/index.html">The Mole and Concentration</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Make a standard solution: weigh exactly, dissolve, fill to the mark, and turn “strong” into a number.</p>
+            <div class="lesson-tags">
+              <span>n = m/M</span>
+              <span>C = n/V</span>
+              <span>practical</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="3">
+          <div class="lesson-num">03</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-03/index.html">The Titration Practical</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>Burette, pipette and end-point: add just enough liquid, one drip at a time, and tabulate the titres.</p>
+            <div class="lesson-tags">
+              <span>technique</span>
+              <span>titre table</span>
+              <span>practical</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="4">
+          <div class="lesson-num">04</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-04/index.html">Calculations I: Concentration from a Titre</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>The first clue: a titre of 20.00 cm³ becomes the strength of the jerrycan, for 1 : 1, 1 : 2 and 2 : 1 reactions.</p>
+            <div class="lesson-tags">
+              <span>mole ratio</span>
+              <span>formula</span>
+              <span>moles method</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="5">
+          <div class="lesson-num">05</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-05/index.html">Calculations II: Purity, Mixtures &amp; Back-reasoning</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>The core reveal: was the “pure” bag really pure, and how strong is Mama Kemi’s vinegar?</p>
+            <div class="lesson-tags">
+              <span>purity</span>
+              <span>mixture</span>
+              <span>scale-up</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="lesson reveal is-live" data-lesson="6">
+          <div class="lesson-num">06</div>
+          <div class="lesson-body">
+            <div class="lesson-top">
+              <h3><a href="lessons/lesson-06/index.html">Errors, Precautions &amp; the Practical Clinic</a></h3>
+              <span class="lesson-time">80 min · Live</span>
+            </div>
+            <p>The verdict: which faults raise or lower a titre, and how to write the answer so it earns the marks.</p>
+            <div class="lesson-tags">
+              <span>faults</span>
+              <span>precautions</span>
+              <span>Paper 3</span>
+              <span>Start lesson →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="thread-note reveal">
+        <span class="thread-icon" aria-hidden="true">↻</span>
+        <p>
+          <strong>Built-in spaced retrieval:</strong> every <em>Do Now</em> pulls cards from earlier lessons, and every
+          lesson hands Tobi one more clue. By Lesson 6 you can label the bottles, prepare the standard, run the
+          titration, convert the titre to a concentration, find the percentage purity, and judge the faults.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== 03 · EXPLORER (Paper.js) ======================== -->
+    <section id="explorer" class="section container">
+      <div class="section-head">
+        <span class="sec-num">03 / Interactive Sneak Preview</span>
+        <h2 class="section-title" data-hook>Four graphics that preview the whole unit.</h2>
+        <p class="section-sub">
+          Tap a tab, then slide along the graphic. You will meet each one again in a lesson, with your own readings.
+        </p>
+      </div>
+
+      <div class="explorer reveal">
+        <div class="combo-tabs" role="tablist" aria-label="Titration graphics" id="combo-tabs">
+          <button type="button" class="combo-tab is-active" role="tab" aria-selected="true" data-combo="ranges">Indicator ranges</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="curve">Titration curve</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="converter">Concentration converter</button>
+          <button type="button" class="combo-tab" role="tab" aria-selected="false" data-combo="meniscus">Meniscus reader</button>
+        </div>
+
+        <div class="combo-body">
+          <div class="combo-chart">
+            <div class="combo-plot" id="combo-curve" role="img" aria-labelledby="combo-title">
+              <canvas id="combo-canvas" aria-hidden="true"></canvas>
+              <span class="combo-marker-dot" id="combo-marker" aria-hidden="true"></span>
+              <div class="combo-nochart" id="combo-fallback" hidden><p>The graphic needs Paper.js; the readings below still update.</p></div>
+            </div>
+            <div class="combo-tools" id="combo-tools" role="group" aria-label="Choose a compound" hidden>
+              <button type="button" class="btn-chip" data-mr="40" aria-pressed="true">NaOH · 40</button>
+              <button type="button" class="btn-chip" data-mr="36.5" aria-pressed="false">HCl · 36.5</button>
+              <button type="button" class="btn-chip" data-mr="106" aria-pressed="false">Na₂CO₃ · 106</button>
+              <button type="button" class="btn-chip" data-mr="98" aria-pressed="false">H₂SO₄ · 98</button>
+              <button type="button" class="btn-chip" data-mr="60" aria-pressed="false">CH₃COOH · 60</button>
+            </div>
+            <label class="combo-slide">
+              <span id="combo-slide-label">Slide: move the pH marker</span>
+              <input type="range" id="combo-slider" min="0" max="1000" value="500" aria-describedby="combo-read" />
+            </label>
+            <div class="combo-read" id="combo-read" aria-live="polite"></div>
+          </div>
+
+          <div class="combo-info">
+            <h3 id="combo-title">Indicator ranges</h3>
+            <p class="combo-example" id="combo-example">Four indicators against pH 0 to 14</p>
+            <dl class="combo-dl">
+              <div><dt>Where it comes back</dt><dd><a id="combo-jump" href="lessons/lesson-01/index.html">Lesson 1 →</a></dd></div>
+              <div><dt>The rule</dt><dd id="combo-eq">Each indicator changes colour in its own narrow band of pH</dd></div>
+              <div><dt>Exam point</dt><dd><span class="combo-pill ind-both" id="combo-ind">Methyl orange and phenolphthalein sit far apart</span></dd></div>
+            </dl>
+            <p class="combo-why" id="combo-why">
+              Slide the pH marker. Each indicator changes colour only inside its own narrow band, so one indicator can
+              say “acid” or “alkali” but never how strong.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 04 · WHAT YOU'LL MASTER ======================== -->
+    <section id="master" class="section container">
+      <div class="section-head">
+        <span class="sec-num">04 / Learning Outcomes</span>
+        <h2 class="section-title" data-hook>What you will master by the end of Lesson 6.</h2>
+        <p class="section-sub">
+          Every skill is practised on a virtual bench, seen up close in a zoom and tested with WAEC, NECO and JAMB-style questions.
+        </p>
+      </div>
+
+      <div class="outcomes reveal">
+        <div class="outcome">
+          <span class="outcome-idx">01</span>
+          <h3>Sort acids, alkalis and salts</h3>
+          <p>Use indicators and ions to classify liquids, and explain neutralisation as <code>H⁺ + OH⁻ → H₂O</code>.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">02</span>
+          <h3>Use the mole and concentration</h3>
+          <p>Apply <code>n = m/M</code> and <code>C = n/V</code>, and convert between <code>g dm⁻³</code> and <code>mol dm⁻³</code>.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">03</span>
+          <h3>Carry out and tabulate a titration</h3>
+          <p>Rinse, fill, pipette, titrate to the first permanent colour change, and find the mean of concordant titres.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">04</span>
+          <h3>Pick the indicator for a pair</h3>
+          <p>Match the indicator to the acid and alkali, and say why its colour band must sit inside the steep part.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">05</span>
+          <h3>Solve titration problems</h3>
+          <p>Use the formula and the moles method for 1 : 1, 1 : 2 and 2 : 1 reactions.</p>
+        </div>
+        <div class="outcome">
+          <span class="outcome-idx">06</span>
+          <h3>Find purity and judge errors</h3>
+          <p>Find the percentage purity and the composition of a mixture, then predict the direction of each fault.</p>
+        </div>
+      </div>
+
+      <div class="subblock reveal" id="archetypes">
+        <div class="subblock-head">
+          <h3>The 6 calculation archetypes</h3>
+          <p>Almost every number question on titration in WAEC, NECO and JAMB is one of these six. Each step has a note under it.</p>
+        </div>
+
+        <div class="archetypes">
+          <div class="arch">
+            <span class="arch-tag">Type 1 · Lessons 1–2</span>
+            <h4>Moles from mass</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="M = 23 + 16 + 1 = 40 g mol⁻¹">M = 23 + 16 + 1 = 40 g mol⁻¹</span><span class="note">Add the atomic masses in NaOH: Na 23, O 16, H 1.</span></li>
+              <li><span class="tex" data-tex="n = m ÷ M = 4.00 ÷ 40 = 0.100 mol">n = m ÷ M = 4.00 ÷ 40 = 0.100 mol</span><span class="note">4.00 g of pure NaOH is one-tenth of a mole.</span></li>
+            </ol>
+          </div>
+          <div class="arch">
+            <span class="arch-tag">Type 2 · Lesson 2</span>
+            <h4>Concentration</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="V = 250 ÷ 1000 = 0.250 dm³">V = 250 ÷ 1000 = 0.250 dm³</span><span class="note">Change cm³ to dm³ by dividing by 1000.</span></li>
+              <li><span class="tex" data-tex="C = n ÷ V = 0.100 ÷ 0.250 = 0.400 mol dm⁻³">C = n ÷ V = 0.100 ÷ 0.250 = 0.400 mol dm⁻³</span><span class="note">Moles in every dm³ of solution.</span></li>
+              <li><span class="tex" data-tex="ρ = C × M = 0.400 × 40 = 16.0 g dm⁻³">ρ = C × M = 0.400 × 40 = 16.0 g dm⁻³</span><span class="note">Multiply by the molar mass to get grams in every dm³.</span></li>
+            </ol>
+          </div>
+          <div class="arch">
+            <span class="arch-tag">Type 3 · Lesson 2</span>
+            <h4>Dilution</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="F = 250 ÷ 25.0 = 10">F = 250 ÷ 25.0 = 10</span><span class="note">The dilution factor F: 25.0 cm³ of stock is made up to 250 cm³ with water.</span></li>
+              <li><span class="tex" data-tex="C₂ = (C₁ × V₁) ÷ V₂ = (0.400 × 25.0) ÷ 250 = 0.0400 mol dm⁻³">C₂ = (C₁ × V₁) ÷ V₂ = (0.400 × 25.0) ÷ 250 = 0.0400 mol dm⁻³</span><span class="note">The moles stay the same, so C₁V₁ = C₂V₂; the particles just spread out.</span></li>
+            </ol>
+          </div>
+          <div class="arch">
+            <span class="arch-tag">Type 4 · Lesson 4</span>
+            <h4>Titration with the formula</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="C_b = (Cₐ × Vₐ) ÷ V_b = (0.100 × 20.00) ÷ 25.0 = 0.0800 mol dm⁻³">C_b = (Cₐ × Vₐ) ÷ V_b = (0.100 × 20.00) ÷ 25.0 = 0.0800 mol dm⁻³</span><span class="note">HCl and NaOH react 1 : 1, so the ratio nₐ/n_b is 1. This is the jerrycan.</span></li>
+              <li><span class="tex" data-tex="ρ = C × M = 0.0800 × 40 = 3.20 g dm⁻³">ρ = C × M = 0.0800 × 40 = 3.20 g dm⁻³</span><span class="note">Give the answer in both units.</span></li>
+            </ol>
+          </div>
+          <div class="arch">
+            <span class="arch-tag">Type 5 · Lesson 4</span>
+            <h4>Titration by moles</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="n(HCl) = C × V = 0.100 × 0.02250 = 0.002250 mol">n(HCl) = C × V = 0.100 × 0.02250 = 0.002250 mol</span><span class="note">Moles of the known solution: 22.50 cm³ of 0.100 mol dm⁻³ HCl.</span></li>
+              <li><span class="tex" data-tex="n(Na₂CO₃) = 0.002250 ÷ 2 = 0.001125 mol">n(Na₂CO₃) = 0.002250 ÷ 2 = 0.001125 mol</span><span class="note">2HCl + Na₂CO₃: two moles of acid for each mole of carbonate.</span></li>
+              <li><span class="tex" data-tex="C = n ÷ V = 0.001125 ÷ 0.0250 = 0.0450 mol dm⁻³">C = n ÷ V = 0.001125 ÷ 0.0250 = 0.0450 mol dm⁻³</span><span class="note">Divide by the volume of the unknown, 25.0 cm³ = 0.0250 dm³.</span></li>
+            </ol>
+          </div>
+          <div class="arch">
+            <span class="arch-tag">Type 6 · Lessons 5–6</span>
+            <h4>Purity of the pellets</h4>
+            <ol class="arch-steps">
+              <li><span class="tex" data-tex="n = C × V = 0.200 × 0.02250 = 0.00450 mol">n = C × V = 0.200 × 0.02250 = 0.00450 mol</span><span class="note">Moles of HCl (and so of NaOH) in the 25.0 cm³ portion.</span></li>
+              <li><span class="tex" data-tex="n(250 cm³) = 0.00450 × (250 ÷ 25.0) = 0.00450 × 10 = 0.0450 mol">n(250 cm³) = 0.00450 × (250 ÷ 25.0) = 0.00450 × 10 = 0.0450 mol</span><span class="note">Scale up from the portion to the whole flask.</span></li>
+              <li><span class="tex" data-tex="m = n × M = 0.0450 × 40 = 1.80 g">m = n × M = 0.0450 × 40 = 1.80 g</span><span class="note">Mass of real NaOH in the 2.00 g of pellets.</span></li>
+              <li><span class="tex" data-tex="p = (1.80 ÷ 2.00) × 100 % = 0.900 × 100 % = 90.0 %">p = (1.80 ÷ 2.00) × 100 % = 0.900 × 100 % = 90.0 %</span><span class="note">Mass found ÷ mass weighed × 100 %: the pellets are 90.0 % pure.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="formula-strip">
+          <div class="formula-pill"><code>n = m/M</code><span>Moles from mass</span></div>
+          <div class="formula-pill"><code>C = n/V</code><span>Concentration</span></div>
+          <div class="formula-pill"><code>ρ = C × M</code><span>Mass concentration</span></div>
+          <div class="formula-pill"><code>C₁V₁ = C₂V₂</code><span>Dilution</span></div>
+          <div class="formula-pill"><code>(CₐVₐ)/(C_bV_b) = nₐ/n_b</code><span>Titration formula</span></div>
+          <div class="formula-pill"><code>p = (m_found ÷ m_weighed) × 100 %</code><span>Percentage purity (p)</span></div>
+        </div>
+      </div>
+
+      <div class="subblock reveal" id="myths">
+        <div class="subblock-head">
+          <h3>Three myths we will bust</h3>
+          <p>Tap each card to flip it and see the chemistry:</p>
+        </div>
+
+        <div class="myths">
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 01</span>
+                <h4>“The end-point is the same as neutral pH 7.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p>The <strong>end-point</strong> is where the chosen indicator turns; the <strong>equivalence point</strong> is where the amounts are in the equation ratio. For strong with strong they nearly meet at about 7. For ethanoic acid with NaOH the solution at equivalence is slightly alkaline, so phenolphthalein is the right choice.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 02</span>
+                <h4>“Always rinse the conical flask with the solution being titrated.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p>The <strong>burette and pipette</strong> are rinsed with the solution they will hold. The <strong>flask</strong> is rinsed with distilled water only, because extra water does not change the moles pipetted in.</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="myth-card" aria-expanded="false">
+            <div class="myth-inner">
+              <div class="myth-face myth-front">
+                <span class="myth-badge">MYTH 03</span>
+                <h4>“A bigger titre always means a stronger sample.”</h4>
+                <span class="myth-flip-hint">Tap to reveal the truth ↻</span>
+              </div>
+              <div class="myth-face myth-back">
+                <span class="myth-badge myth-badge-true">TRUTH</span>
+                <p>It depends which solution is in the burette. <strong>Check where each solution is</strong> before reasoning: if the unknown is in the flask, a bigger titre of standard acid means a stronger sample; if it is in the burette, it means a weaker one.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 05 · HOW WE LEARN ======================== -->
+    <section id="method" class="section container">
+      <div class="section-head">
+        <span class="sec-num">05 / How Every Lesson Works</span>
+        <h2 class="section-title" data-hook>Measure it first, then explain it.</h2>
+        <p class="section-sub">
+          After a short Do Now warm-up, every lesson follows the same five-step inquiry loop, with a movement break
+          at 45 minutes, so you test an idea before you memorise it.
+        </p>
+      </div>
+
+      <ol class="loop reveal">
+        <li>
+          <span class="loop-step">1 · Wonder</span>
+          <h4>Watch the 3D story and pin your prediction</h4>
+          <p>Tobi, Mama Sade, Mama Kemi, Uche and Mr Ayo meet a real puzzle. Post your guess on the Wonder Wall.</p>
+        </li>
+        <li>
+          <span class="loop-step">2 · Investigate</span>
+          <h4>Sort, then work the virtual bench</h4>
+          <p>Test liquids with indicators, weigh a standard, drip acid from a burette, and tabulate the readings.</p>
+        </li>
+        <li>
+          <span class="loop-step">3 · Make sense</span>
+          <h4>Zoom in and build the rules</h4>
+          <p>See ions pair up, particles counted in a ratio and a meniscus read at eye level, then write the rules.</p>
+        </li>
+        <li>
+          <span class="loop-step">4 · Apply</span>
+          <h4>Worked examples, the Bridge and a quiz</h4>
+          <p>Step-by-step calculations, a case-solving challenge and 12 exam-style questions every lesson.</p>
+        </li>
+        <li>
+          <span class="loop-step">5 · Reflect</span>
+          <h4>Rate yourself and unlock solutions</h4>
+          <p>Rate each goal 1–4, do the blank-page recall, then try the 30-mark paper before opening the model answers.</p>
+        </li>
+      </ol>
+
+      <div class="kit reveal" id="kit">
+        <h3>What’s inside every lesson</h3>
+        <div class="kit-grid">
+          <div><strong>↻ Spaced Do Now</strong><span>4 warm-up cards from earlier lessons</span></div>
+          <div><strong>3D Story Scene</strong><span>Mama Sade’s soap yard and the school lab, with the whole cast</span></div>
+          <div><strong>Wonder Wall &amp; Sort Game</strong><span>Pin a prediction, then drag examples into the right bins</span></div>
+          <div><strong>Virtual Bench</strong><span>Readings from a chemistry model, with colours that follow the pH</span></div>
+          <div><strong>Concept Zoom</strong><span>Ions, flask necks, meniscus, mole ratios and scale-up up close</span></div>
+          <div><strong>Worked Examples</strong><span>Every step written out with a note under each line</span></div>
+          <div><strong>The Bridge</strong><span>Each lesson hands Tobi one more clue for the case</span></div>
+          <div><strong>Quiz &amp; 30-Mark Paper</strong><span>12 questions, self-rating 1–4, solutions unlock after you try</span></div>
+          <div><strong>Nigerian Narrator</strong><span>A spoken, spotlighted tour in Nigerian English</span></div>
+        </div>
+      </div>
+
+      <div class="finale reveal">
+        <div class="finale-copy">
+          <span class="pill pill-teal">Ready when you are</span>
+          <h2>Let’s find out what is in Mama Sade’s jerrycan.</h2>
+          <p>Start with Lesson 1: let the colours sort the three unlabelled bottles.</p>
+        </div>
+        <div class="finale-actions">
+          <a href="lessons/lesson-01/index.html" class="btn btn-primary btn-lg">Start Lesson 1: Acids, Bases, Salts &amp; Indicators →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer container">
+    <p>StudyPipe · SS2 Chemistry · Acid–Base Titration · 100% Offline Edition</p>
+  </footer>
+
+  <script src="assets/js/three.min.js"></script>
+  <script src="assets/js/paper-core.min.js"></script>
+  <script src="assets/js/scene-kit.js"></script>
+  <script src="assets/js/hub-model.js"></script>
+  <script src="assets/js/welcome-lab.js"></script>
+  <!-- optional 2D kit (window.TitrationCurves2D): the director overwrites this placeholder with kits/titration-curves-2d/titration-curves-2d.js once it ships; the hub explorer works without it -->
+  <script src="assets/js/titration-curves-2d.js"></script>
+  <script src="assets/js/welcome-explorer.js"></script>
+  <script src="assets/js/welcome.js"></script>
+  <script src="assets/js/welcome-narration.js"></script>
+  <script src="assets/js/narrator.js"></script>
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="assets/js/study-math.js"></script>
+</body>
+</html>

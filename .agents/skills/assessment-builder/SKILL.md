@@ -24,7 +24,7 @@ Goal: write a complete, exam-rigorous assessment suite that tests every learning
   - `q`: question stem (may use `<strong>`, `<sub>`, `<sup>`)
   - `o`: array of 4 concise options
   - `a`: 0-based index of the correct option (`0`–`3`)
-  - `e`: clear explanation of *why* the correct answer is right and why the main distractor is wrong. For every calculation question, include the full equation chain (`LHS = Formula = Substitution = Intermediate = Final Unit`) so `StudyMath` (`math-kit.js`) renders a step-by-step LaTeX calculation card with an explainer note underneath each step.
+  - `e`: clear explanation of *why* the correct answer is right and why the main distractor is wrong. For every calculation question, include the full equation chain as plain text (`T = 2π√(m/k) = 2π√(0.80 ÷ 20) = 2π√0.040 = 2 × 3.142 × 0.20 = 1.26 s`): formula, substitution, intermediate values, answer with unit. Every `=` must be true to the rounding shown, at most three operations per step, brackets around fractions of products, no prose words between `=` signs (put them before or after the chain). The build (`scripts/compile-math.mjs`) parses and checks every chain and generates the LaTeX step card; a wrong value fails QA (rules: `.agents/skills/math-solver/SKILL.md`).
   - `src`: exam style tag (`"WAEC-style"`, `"NECO-style"`, `"JAMB-style"`, `"WAEC Practical"`)
 
 ### Part 2: Home Investigation & 30-Mark Written Assignment

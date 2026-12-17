@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 1 · Acids, Bases, Salts &amp; Indicators · StudyPipe</title>
+  <meta name="description" content="StudyPipe Chemistry (SS2): acids, alkalis, salts, neutralisation and indicators, with a 3D test-tube rack bench and particle-level ion zoom.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='16' fill='%23e2358d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .hero-art { position: relative; border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 14px; box-shadow: var(--shadow-lg); }
+    .hero-art .ha-big { font-family: var(--font-mono); font-size: 22px; color: var(--amber); text-align: center; }
+    .hero-art .ha-sm { font-family: var(--font-mono); font-size: 13.5px; color: var(--fg-soft); text-align: center; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; font-family: var(--font-mono); font-size: 11.5px; }
+    .timeline span { padding: 5px 10px; border-radius: 999px; background: transparent; color: var(--fg-soft); border: 1px solid var(--line); }
+    .timeline span b { color: var(--amber); font-weight: 600; }
+    @media (max-width: 520px) { .l-nav .offline-pill { display: none; } .l-switch a { min-width: 24px; height: 26px; font-size: 11px; } .l-back { padding: 8px 6px; font-size: 13px; } }
+
+    /* compact method cards */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+
+    /* compact bench */
+    #bench-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(320px, 92vw, 440px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 12px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 6px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    #bench-stage .bench-readout b { font-size: 13px; display: block; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b.sm { font-size: 11px; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+    .tb-ind { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%; }
+    .tb-ind button { min-height: 36px; padding: 4px 4px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; }
+    .tb-ind button[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .tb-tubes { display: flex; flex-wrap: wrap; gap: 5px; width: 100%; }
+    .tb-chip { flex: 1 1 auto; min-height: 34px; padding: 4px 8px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; }
+    .tb-chip[aria-pressed="true"] { background: var(--amber); color: var(--ink-950); border-color: var(--amber); }
+    .tb-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+    .tb-acts .vt-btn { width: 100%; padding-left: 4px; padding-right: 4px; font-size: 13px; }
+    .stage-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); }
+
+    /* results table */
+    #results-table td .rc-sub { display: block; font-size: 11px; color: var(--paper-muted); margin-top: 2px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+
+    /* pH explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 14px; }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink); border-radius: calc(12px * var(--corner, 1)); min-height: 48px; padding: 5px 2px; font-weight: 700; font-size: 11.5px; line-height: 1.25; cursor: pointer; font-family: var(--font-mono); }
+    .pos-pin small { font-weight: 500; font-size: 9.5px; opacity: .78; }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius); padding: 12px 14px; font-size: 14.5px; min-height: 82px; line-height: 1.5; }
+    .pos-info b { color: var(--crimson); }
+    .tb-strip { margin-top: 14px; }
+    .tb-strip .stage-canvas { height: 220px; }
+    .tb-strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    /* zoom counters */
+    #zoom-stage .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 6px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    #zoom-stage .counter i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    #zoom-stage .tb-acts { grid-template-columns: 1fr 1fr; }
+
+    /* bridge */
+    .bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 26px); margin-top: 18px; }
+    .br-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .br-row:last-of-type { border-bottom: 0; }
+    .br-row p { margin: 2px 0 0; font-size: 13px; color: var(--fg-soft); }
+    .br-sel { width: 100%; min-height: 42px; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line-strong); background: var(--ink-950); color: var(--fg); font-family: var(--font-body); font-size: 13.5px; font-weight: 600; }
+    .br-sel.ok { border-color: var(--ok); }
+    .br-sel.no { border-color: var(--crimson); }
+    .br-msg { margin: 10px 0 0; font-size: 13.5px; color: var(--fg-soft); display: none; }
+    .br-msg.on { display: block; }
+    .chem-eq { font-family: var(--font-mono); font-weight: 600; }
+    .tn-list { margin: 8px 0 0; padding-left: 20px; }
+    .tn-list li { margin: 4px 0; }
+    @media (max-width: 500px) { .br-row { grid-template-columns: 1fr; } }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l01">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 1 of 6 · <b>Acids, Bases, Salts &amp; Indicators</b></span>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">SS2 Chemistry · Lesson 1 of 6 · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Acids, Bases, Salts <em>&amp; Indicators</em></h1>
+        <p class="question reveal">Which bottle is the acid, which the alkali and which is neutral, and how do we know?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Describe <strong>acids</strong>, <strong>alkalis</strong> and <strong>salts</strong> by their behaviour and the ions they release (<span class="chem-eq">H⁺</span> as <span class="chem-eq">H₃O⁺</span>, <span class="chem-eq">OH⁻</span>).</span></li>
+          <li><b>02</b><span>State what an <strong>indicator</strong> does, and name the colours of litmus, methyl orange, methyl red and phenolphthalein.</span></li>
+          <li><b>03</b><span>Write word, balanced and ionic equations for <strong>neutralisation</strong> (<span class="chem-eq">H⁺ + OH⁻ → H₂O</span>).</span></li>
+          <li><b>04</b><span>Work out formula masses (<span class="chem-eq">M</span>) for the unit's compounds.</span></li>
+          <li><b>05</b><span>Explain why a <strong>colour change</strong> is a clue and not a measurement.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>L1 Critical thinking</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>L2 Local context</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>L3 Safety</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>L4 Numeracy</span>
+          <span class="chip" style="--c:var(--sky)"><i></i>L5 Digital tools</span>
+        </div>
+        <div class="timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–15</b> Wonder</span><span><b>15–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–80</b> Apply &amp; reflect</span>
+        </div>
+        <nav class="l-switch reveal" aria-label="Lessons in this unit">
+          <a class="home" href="../../index.html">Hub</a>
+          <a href="index.html" aria-current="page">L1</a><a href="../lesson-02/index.html">L2</a><a href="../lesson-03/index.html">L3</a><a href="../lesson-04/index.html">L4</a><a href="../lesson-05/index.html">L5</a><a href="../lesson-06/index.html">L6</a>
+        </nav>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="hero-art reveal" aria-hidden="true">
+        <span class="ha-big">H⁺ + OH⁻ → H₂O</span>
+        <span class="ha-sm">Litmus: red in acid · blue in alkali</span>
+        <span class="ha-sm">Methyl orange: red · orange · yellow</span>
+        <span class="ha-sm">Phenolphthalein: colourless · pink</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <aside class="l-rail" aria-label="Lesson sections">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">Wonder</a></li>
+        <li><a href="#sort">Investigate</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#examples">Apply</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+      </ol>
+    </aside>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--amber)"><b>0</b>Do Now · 5 min</span>
+        <h2>Warm-up from <em>earlier chemistry</em></h2>
+        <p class="intro">Try each question in your head before you tap Reveal, then mark yourself honestly.</p>
+        <div class="donow" id="donow-list"></div>
+      </section>
+
+      <!-- 1. WONDER: STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--pink)"><b>1</b>Wonder · 10 min</span>
+        <h2>The mystery at <em>Bodija Soap Works</em></h2>
+        <p class="intro">Mama Sade's new batch of soap came out greasy with no foam. Three unlabelled bottles sit on the bench. How do we tell them apart safely?</p>
+        <div class="stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="3D story scene of Mama Sade's soap yard and the school chemistry lab"></canvas>
+            <div class="story-caption" aria-live="polite"></div>
+            <div class="story-bubble" aria-live="polite"><b></b><span></span></div>
+          </div>
+          <div class="stage-bar story-bar">
+            <button class="vt-btn pri" type="button" data-story-play>Play story</button>
+            <button class="vt-btn" type="button" data-story-next>Next beat</button>
+            <span class="story-step" data-story-step>Beat 1 / 6</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the full story transcript <small>if 3D is slow or off</small></summary>
+          <div class="reveal-body">
+            <p><strong>1. Mama Sade:</strong> "Look at this, Tobi. Greasy, no foam. The caustic soda must be lying to me."</p>
+            <p><strong>2. Tobi:</strong> "Which of these is which? Nobody wrote anything on them."</p>
+            <p><strong>3. Mama Kemi:</strong> "Mine is only sour water, for my ogi. It is strong enough."</p>
+            <p><strong>4. Uche &amp; Mr Ayo:</strong> Uche says, "Easy. Taste a drop on your tongue." Mr Ayo stops him with a raised hand: "Never taste a chemical. We let colour talk for us."</p>
+            <p><strong>5. Mr Ayo (in the lab):</strong> "An indicator is a dye that wears a different coat in acid and in alkali."</p>
+            <p><strong>6. Mr Ayo:</strong> "Today we sort the bottles by what the dyes say. But remember: a colour tells us acid or alkali, not how strong. That comes later."</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 1B. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--pink)"><b>1B</b>Wonder Wall</span>
+        <h2>Your <em>question</em> before we test</h2>
+        <p class="intro"><strong>Prompt:</strong> Without tasting or smelling, how could you tell whether a clear liquid is acidic, alkaline or neither?</p>
+        <div class="wonder">
+          <div class="wonder-form">
+            <input type="text" id="wonder-input" placeholder="Type your idea or question…" aria-label="Your wonder note">
+            <button class="btn btn-ink btn-sm" type="button" id="wonder-add">Pin note</button>
+          </div>
+          <div class="wonder-seeds" id="wonder-seeds"></div>
+          <div class="wonder-board" id="wonder-board" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 2A. INVESTIGATE: SORT -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--amber)"><b>2A</b>Investigate · Sort</span>
+        <h2>Acid, alkali or <em>neutral?</em></h2>
+        <p class="intro">Drag each liquid (or tap a card, then tap a bin) into the right group, then tap Check.</p>
+        <div class="sort" id="chem-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Liquids to sort"></div>
+          <div class="sort-bins">
+            <div class="bin" data-bin="acid" tabindex="0"><h4>Acid <small>releases H⁺ (H₃O⁺)</small></h4><div class="drop"></div></div>
+            <div class="bin" data-bin="alkali" tabindex="0"><h4>Alkali <small>releases OH⁻</small></h4><div class="drop"></div></div>
+            <div class="bin" data-bin="neutral" tabindex="0"><h4>Neutral <small>neither acid nor alkali</small></h4><div class="drop"></div></div>
+          </div>
+          <div class="sort-actions">
+            <button class="btn btn-ink btn-sm" type="button" id="sort-check">Check</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Reset</button>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback"></div>
+        </div>
+      </section>
+
+      <!-- 2B. INVESTIGATE: VIRTUAL BENCH -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--amber)"><b>2B</b>Investigate · Virtual Bench</span>
+        <h2>Testing the <em>five-tube rack</em></h2>
+        <p class="intro">Follow the four steps to test dilute HCl, vinegar, NaOH solution, lime juice and distilled water with litmus, methyl orange and phenolphthalein.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method" id="m1"><b>01</b><h4>Prepare five tubes</h4><p>Dilute HCl, vinegar, NaOH, lime juice and water.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Dip litmus paper</h4><p>Test each tube with red and blue litmus.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Add MO &amp; PP</h4><p>Add 2 drops of methyl orange, then phenolphthalein.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Classify liquids</h4><p>Sort into acid, alkali or neutral; try zobo too.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="3D five-tube indicator rack bench"></canvas>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="tb-ind" id="bench-ind" role="group" aria-label="Choose indicator">
+              <button type="button" data-ind="litmus" aria-pressed="false">Litmus</button>
+              <button type="button" data-ind="mo" aria-pressed="true">MO</button>
+              <button type="button" data-ind="pp" aria-pressed="false">PP</button>
+              <button type="button" data-ind="zobo" id="bench-zobo" aria-pressed="false">Zobo</button>
+            </div>
+            <div class="tb-tubes" id="bench-tubes" role="group" aria-label="Choose tube">
+              <button type="button" class="tb-chip" data-tube="hcl" aria-pressed="true">HCl</button>
+              <button type="button" class="tb-chip" data-tube="vinegar" aria-pressed="false">Vinegar</button>
+              <button type="button" class="tb-chip" data-tube="naoh" aria-pressed="false">NaOH</button>
+              <button type="button" class="tb-chip" data-tube="lime" aria-pressed="false">Lime</button>
+              <button type="button" class="tb-chip" data-tube="water" aria-pressed="false">Water</button>
+              <button type="button" class="tb-chip" data-tube="soap" aria-pressed="false" hidden>Soap</button>
+            </div>
+            <div class="tb-acts">
+              <button class="vt-btn pri" type="button" id="bench-drop">Drop</button>
+              <button class="vt-btn" type="button" id="bench-all">Test all</button>
+              <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            </div>
+            <span class="stage-hint" id="bench-hint" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <h3 style="margin-top:22px;">Your results table</h3>
+        <p class="sheet-note" id="results-line">Liquids recorded: 0</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead>
+              <tr>
+                <th>Liquid</th>
+                <th>Red litmus</th>
+                <th>Blue litmus</th>
+                <th>MO</th>
+                <th>PP</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results, precautions &amp; analysis <small>compare after testing</small></summary>
+          <div class="reveal-body">
+            <p><strong>Expected colours:</strong> Dilute HCl and lime juice turn blue litmus red, methyl orange red, and leave phenolphthalein colourless. Vinegar turns methyl orange red and leaves phenolphthalein colourless. NaOH solution turns red litmus blue, methyl orange yellow, and phenolphthalein bright pink. Distilled water leaves litmus purple (unchanged), turns methyl orange yellow-orange, and leaves phenolphthalein colourless. Zobo is red in acid, greenish-blue in soapy water, and green to yellow-green in strong NaOH.</p>
+            <p><strong>Key takeaway:</strong> Methyl orange is yellow in water and in alkali, so it cannot separate them; phenolphthalein separates them. The unlabelled jerrycan turns phenolphthalein pink, so it is an alkali.</p>
+            <p><strong>Precautions (past tense):</strong> Goggles were worn · nothing was tasted or smelled directly · a clean dropper was used for each liquid · only 2 drops of indicator were added · the NaOH solution was handled with care and spills were washed at once.</p>
+            <p><strong>Sources of error:</strong> A dirty dropper carried acid into an alkali · too much indicator gave a muddy colour · a colour was judged by eye under poor light.</p>
+          </div>
+        </details>
+
+        <h3 style="margin-top:22px;">Analysis questions</h3>
+        <div class="aq" data-answer="l01-an1">
+          <div class="aq-top"><h4>1. Which two indicators did you need to tell all five liquids apart?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 1"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Methyl orange (or blue litmus) to pick out the acids, and phenolphthalein to separate the alkali (NaOH) from neutral water.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l01-an2">
+          <div class="aq-top"><h4>2. Why did methyl orange fail to tell water from NaOH?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 2"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>Methyl orange changes colour between pH 3.1 and 4.4, so it is already yellow at pH 7 (water) as well as in alkali.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l01-an3">
+          <div class="aq-top"><h4>3. What colour does phenolphthalein show in vinegar, and what does that tell you about its alkalinity?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 3"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>It stays colourless, showing vinegar is not alkaline (its pH is well below 8.3).</p></div></details>
+        </div>
+        <div class="aq" data-answer="l01-an4">
+          <div class="aq-top"><h4>4. Is a liquid that turns zobo green safe to taste? Explain.</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 4"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>No. Green zobo means the liquid is alkaline, and alkalis such as caustic soda can burn skin and mouth tissue.</p></div></details>
+        </div>
+        <div class="aq" data-answer="l01-an5">
+          <div class="aq-top"><h4>5. What does an indicator tell you, and what can it not tell you?</h4><span class="marks">1 mark</span></div>
+          <textarea class="l-textarea" placeholder="Type your answer…" aria-label="Analysis question 5"></textarea>
+          <details class="reveal-box solution"><summary>Model answer <small>unlocks after you try</small></summary><div class="reveal-body"><p>It tells you which side of neutral a liquid is on (acidic or alkaline), but it cannot measure how much acid or alkali is dissolved.</p></div></details>
+        </div>
+      </section>
+
+      <!-- MOVEMENT BREAK -->
+      <section class="l-sec" id="break">
+        <div class="callout tip">
+          <p><strong>45–50 min · Movement break:</strong> Stand up and stretch your arms wide. When the teacher calls "acid", cross your arms in an X; when they call "alkali", raise both hands like an OH⁻ pair; when they call "neutral", drop your arms smoothly to your sides.</p>
+        </div>
+      </section>
+
+      <!-- 3. MAKE SENSE: CONCEPTS -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 15 min</span>
+        <h2>Acids, alkalis, salts &amp; <em>neutralisation</em></h2>
+        <p class="intro">Every indicator colour comes from ions in water. Here are the core definitions and equations you need for WAEC, NECO and JAMB.</p>
+
+        <ul>
+          <li><strong>Acid:</strong> a substance that releases hydrogen ions (<span class="chem-eq">H⁺</span>, present in water as hydronium ions, <span class="chem-eq">H₃O⁺</span>) and turns blue litmus red.</li>
+          <li><strong>Alkali:</strong> a base that dissolves in water and releases hydroxide ions (<span class="chem-eq">OH⁻</span>), turning red litmus blue.</li>
+          <li><strong>Salt:</strong> a compound whose positive ion came from a base (a metal ion or <span class="chem-eq">NH₄⁺</span>) and whose negative ion came from an acid.</li>
+          <li><strong>Neutralisation:</strong> the reaction of an acid with a base to form a salt and water.</li>
+          <li><strong>Indicator:</strong> a dye whose colour depends on the acidity (pH) of the solution.</li>
+        </ul>
+
+        <div class="eq" data-nomath data-note="Hydrochloric acid + sodium hydroxide gives sodium chloride + water (1 : 1).">HCl + NaOH → NaCl + H₂O</div>
+        <div class="eq" data-nomath data-note="Sulfuric acid needs two NaOH units to balance sulfate (1 : 2).">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</div>
+        <div class="eq" data-nomath data-note="An acid with a carbonate also gives carbon dioxide gas (turns limewater milky).">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</div>
+        <div class="eq" data-nomath data-note="The ionic equation for every strong-acid + strong-alkali neutralisation.">H⁺ + OH⁻ → H₂O</div>
+
+        <div class="callout big">
+          <p>The colour change says which side of neutral the liquid is on. It does <strong>not</strong> say how much acid or alkali is in it. For that we need a measurement: a <strong>titration</strong>.</p>
+        </div>
+
+        <h3>Indicator comparison</h3>
+        <table class="tbl" id="props-table">
+          <thead>
+            <tr><th>Indicator</th><th>In acid</th><th>In alkali</th><th>pH range</th><th>Best titration pair</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Litmus</strong></td><td>Red</td><td>Blue</td><td>5.0 – 8.0</td><td>Quick acid/alkali check (too wide for titration)</td></tr>
+            <tr><td><strong>Methyl orange</strong></td><td>Red</td><td>Yellow</td><td>3.1 – 4.4</td><td>Strong acid + strong or weak base</td></tr>
+            <tr><td><strong>Methyl red</strong></td><td>Red</td><td>Yellow</td><td>4.4 – 6.2</td><td>Strong acid + weak base</td></tr>
+            <tr><td><strong>Phenolphthalein</strong></td><td>Colourless</td><td>Pink</td><td>8.3 – 10.0</td><td>Weak acid + strong base (and strong/strong)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:22px;">pH Explorer</h3>
+        <div id="ph-explorer">
+          <p class="intro">Tap any pH pin from 1 to 13 to compare all four indicators at that acidity.</p>
+          <div class="stage tb-strip">
+            <div class="stage-canvas">
+              <canvas id="ph-2d-canvas" aria-label="2D indicator colour ranges across pH 0 to 14"></canvas>
+            </div>
+          </div>
+          <div class="pos-track" id="ph-track" role="group" aria-label="pH scale pins"></div>
+          <div class="pos-info" id="ph-info" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B. MAKE SENSE: 3D ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3B</b>Concept Zoom</span>
+        <h2>Inside the beaker: <em>ions meeting</em></h2>
+        <p class="intro">Watch at the particle level: <span class="chem-eq">H₃O⁺</span> and <span class="chem-eq">Cl⁻</span> sit on one side, <span class="chem-eq">Na⁺</span> and <span class="chem-eq">OH⁻</span> on the other. Tap <strong>Mix</strong> to lift the divider.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="3D particle-level neutralisation zoom"></canvas>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="tb-acts">
+              <button class="vt-btn pri" type="button" id="zoom-mix">Mix H₃O⁺ + OH⁻</button>
+              <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. APPLY: WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples</span>
+        <h2>Step-by-step <em>chemistry</em></h2>
+        <p class="intro">Follow each calculation line by line. Atomic masses: H = 1, C = 12, O = 16, Na = 23, S = 32, Cl = 35.5.</p>
+
+        <article class="ex" id="ex1">
+          <h3>Example 1 · Formula masses (M) of the unit's compounds</h3>
+          <p class="q">Find the molar mass <span class="chem-eq">M</span> of NaOH, HCl and H₂SO₄.</p>
+          <ol class="steps-sol">
+            <li>For NaOH, add one Na (23), one O (16) and one H (1): <code>M = 23 + 16 + 1 = 40 g mol⁻¹</code></li>
+            <li>For HCl, add one H (1) and one Cl (35.5): <code>M = 1 + 35.5 = 36.5 g mol⁻¹</code></li>
+            <li>For H₂SO₄, four oxygens give <code>M(O₄) = 4 × 16 = 64 g mol⁻¹</code>, then add H₂ (2) and S (32): <code>M = 2 + 32 + 64 = 98 g mol⁻¹</code></li>
+          </ol>
+        </article>
+
+        <article class="ex" id="ex2">
+          <h3>Example 2 · Writing a balanced neutralisation equation</h3>
+          <p class="q">Write the balanced equation for sulfuric acid reacting with sodium hydroxide.</p>
+          <ol class="steps-sol">
+            <li>Name the salt: sodium sulfate, <span class="chem-eq">Na₂SO₄</span>.</li>
+            <li>Write the unbalanced skeleton: <span class="chem-eq">H₂SO₄ + NaOH → Na₂SO₄ + H₂O</span>.</li>
+            <li>Two sodium ions are needed on the left, so write <span class="chem-eq">2NaOH</span>.</li>
+            <li>Balance hydrogen and oxygen: <span class="chem-eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</span>. Acid to alkali ratio is <code data-nomath>1 : 2</code>.</li>
+          </ol>
+        </article>
+
+        <article class="ex" id="ex3">
+          <h3>Example 3 · Reading an indicator table</h3>
+          <p class="q">A clear bottle turns methyl orange yellow and phenolphthalein pink. Classify the liquid.</p>
+          <ol class="steps-sol">
+            <li>Yellow methyl orange means pH is above 4.4 (so it could be weakly acidic, neutral or alkaline).</li>
+            <li>Pink phenolphthalein means pH is above 8.3 (fully pink by about pH 10).</li>
+            <li>Both results together prove the liquid is an <strong>alkali</strong> (Mama Sade's jerrycan).</li>
+          </ol>
+        </article>
+
+        <article class="ex" id="ex4">
+          <h3>Example 4 · Ions in neutralisation</h3>
+          <p class="q">Dilute HCl and NaOH solution are mixed. Which ions form water and which stay as the salt?</p>
+          <ol class="steps-sol">
+            <li>The ions in dilute HCl are <span class="chem-eq">H⁺</span> (as <span class="chem-eq">H₃O⁺</span>) and <span class="chem-eq">Cl⁻</span>.</li>
+            <li>The ions in NaOH solution are <span class="chem-eq">Na⁺</span> and <span class="chem-eq">OH⁻</span>.</li>
+            <li><span class="chem-eq">H⁺ + OH⁻ → H₂O</span> forms water, while <span class="chem-eq">Na⁺</span> and <span class="chem-eq">Cl⁻</span> stay dissolved as spectator ions (forming <span class="chem-eq">NaCl</span> only if evaporated).</li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- 4B. THE BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4B</b>The Bridge</span>
+        <h2>Label Mama Sade's <em>three bottles</em></h2>
+        <p class="intro">Use the indicator clues from the lab to label each bottle from Bodija Soap Works.</p>
+        <div class="bridge-card">
+          <div class="br-row">
+            <div><strong>1. White jerrycan</strong><p>Turns phenolphthalein bright pink; turns red litmus blue.</p></div>
+            <select class="br-sel" id="br-jerrycan" aria-label="White jerrycan classification">
+              <option value="">Choose…</option>
+              <option value="acid">Acid</option>
+              <option value="alkali">Alkali</option>
+              <option value="neutral">Neutral</option>
+            </select>
+          </div>
+          <div class="br-row">
+            <div><strong>2. Mama Kemi's bottle</strong><p>Turns methyl orange red; leaves phenolphthalein colourless.</p></div>
+            <select class="br-sel" id="br-kemi" aria-label="Mama Kemi's bottle classification">
+              <option value="">Choose…</option>
+              <option value="acid">Acid</option>
+              <option value="alkali">Alkali</option>
+              <option value="neutral">Neutral</option>
+            </select>
+          </div>
+          <div class="br-row">
+            <div><strong>3. Third clear bottle</strong><p>Leaves both red and blue litmus unchanged; phenolphthalein stays colourless.</p></div>
+            <select class="br-sel" id="br-plain" aria-label="Third clear bottle classification">
+              <option value="">Choose…</option>
+              <option value="acid">Acid</option>
+              <option value="alkali">Alkali</option>
+              <option value="neutral">Neutral</option>
+            </select>
+          </div>
+          <div style="margin-top:14px;">
+            <button class="vt-btn pri" type="button" id="bridge-check">Check labels</button>
+          </div>
+          <p class="br-msg" id="bridge-msg" aria-live="polite"></p>
+          <div class="vt-verdict" id="bridge-verdict">
+            <strong>Case update:</strong> The jerrycan is definitely an alkali, and Mama Kemi's sour water is an acid. Next lesson we measure how much alkali is actually inside that jerrycan!
+          </div>
+        </div>
+        <div class="callout big" id="big-idea" style="margin-top:18px;">
+          <p>An indicator sorts liquids into sides of neutral; to say how strong, we must measure.</p>
+        </div>
+      </section>
+
+      <!-- 4C. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4C</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">Choose an option for instant feedback and a full explanation.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 12</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 5. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 1.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can name the colour of each indicator in acid and alkali.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can write a balanced neutralisation equation.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I can explain neutralisation as <span class="chem-eq">H⁺ + OH⁻ → H₂O</span>.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can classify liquids as acid, alkali or neutral from test results.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can calculate a molar mass from atomic masses.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div id="recall-box">
+          <div class="callout tip"><p>Close your notes and write down: acid, alkali and salt definitions · three indicator colours · neutralisation equation · ionic equation · two precautions · what an indicator cannot tell you.</p></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="exit">
+          <div class="aq-top"><h4>Find the molar mass of sodium carbonate, Na₂CO₃. (C = 12, O = 16, Na = 23)</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Your calculation and answer…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Sodium: <code>M(Na₂) = 2 × 23 = 46 g mol⁻¹</code>; oxygen: <code>M(O₃) = 3 × 16 = 48 g mol⁻¹</code> <b>(1)</b>; then <code>M = 46 + 12 + 48 = 106 g mol⁻¹</code> <b>(1)</b>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 6. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>zobo detective &amp; written paper</em></h2>
+        <p class="intro">Part A is a safe home investigation; Part B is a 30-mark written paper. Type your attempt first to unlock each model solution.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Home investigation: Zobo as a colour detective</h3>
+        <div class="aq" data-answer="l01-a1">
+          <div class="aq-top"><h4>Soak a handful of dried zobo (hibiscus) petals in hot water for ten minutes, pour off the deep red extract and let it cool. Test four household liquids in clear cups: lime juice, vinegar-type sour water, soapy water and plain water (add 5 drops of extract to a teaspoon of each). Predict each colour first, record your results in a table, and state a safety rule. (No caustic soda at home; never taste unknown liquids.)</h4><span class="marks">Practical task (0 marks)</span></div>
+          <textarea class="l-textarea" placeholder="Your predictions, colours observed, verdicts and safety note…" aria-label="Part A answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p><strong>Sample results:</strong> Lime juice → bright red (acid); vinegar-type sour water → bright red (acid); plain water → dull red-purple (neutral); soapy water → greenish-blue, record what you see (alkaline).</p>
+              <p>The extract is red in acid and shifts towards green-blue in alkali, so it behaves as an indicator. Colours sort the liquids into acidic, neutral or alkaline, but do not say how strong they are. Safety: nothing was tasted, and soapy water was kept away from the eyes.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written paper (30 marks)</h3>
+        <div class="aq" data-answer="l01-b1">
+          <div class="aq-top"><h4>b1. A student tested eight clear liquids P to W: P (blue litmus red, MO red, PP colourless); Q (red litmus blue, MO yellow, PP pink); R (litmus no change, MO yellow, PP colourless); S (blue litmus red, MO red, PP colourless); T (litmus not tested, MO yellow, PP pink); U (litmus no change, MO yellow, PP colourless); V (blue litmus red, others not tested); W (red litmus blue, MO not tested, PP pink). Classify each as acid, alkali or neutral.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="P: … Q: … R: … S: … T: … U: … V: … W: …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>P: acid; Q: alkali <b>(1 for P and Q both right)</b>. R: neutral; S: acid <b>(1)</b>. T: alkali; U: neutral <b>(1)</b>. V: acid; W: alkali <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> One mark per correct pair. In R and U, yellow methyl orange alone must not be used to call a liquid alkaline; no litmus change with colourless PP means neutral.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b2">
+          <div class="aq-top"><h4>b2. (a) State the colours of litmus, methyl orange and phenolphthalein in acid and in alkali. (b) State the colour of methyl orange in distilled water and say what this means for using it to separate water from an alkali.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Litmus: red in acid, blue in alkali <b>(1)</b>. Methyl orange: red in acid, yellow in alkali <b>(1)</b>. Phenolphthalein: colourless in acid, pink in alkali <b>(1)</b>.<br>(b) Methyl orange is yellow (yellow-orange) in water, the same colour as in alkali, so it cannot separate water from an alkali <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> Both colours are required for each mark in (a); in (b) the idea that the two colours are the same must be stated.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b3">
+          <div class="aq-top"><h4>b3. Write the word equation and balanced symbol equation for: (a) hydrochloric acid with sodium hydroxide; (b) sulfuric acid with sodium hydroxide; (c) hydrochloric acid with sodium carbonate.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) hydrochloric acid + sodium hydroxide → sodium chloride + water; <span class="chem-eq">HCl + NaOH → NaCl + H₂O</span> <b>(1)</b>.<br>(b) sulfuric acid + sodium hydroxide → sodium sulfate + water; <span class="chem-eq">H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</span> <b>(1)</b>.<br>(c) hydrochloric acid + sodium carbonate → sodium chloride + water + carbon dioxide <b>(1)</b>; <span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span> <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> An unbalanced equation scores zero for the symbol line; writing H₂ instead of water in (b) or leaving out CO₂ in (c) loses the mark.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b4">
+          <div class="aq-top"><h4>b4. (a) Write the ionic equation for the neutralisation of a strong acid by a strong alkali. (b) Name the spectator ions when HCl neutralises NaOH. (c) Explain why they are called spectators. (d) What solid is left when the water is evaporated from the final liquid?</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (d) …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <span class="chem-eq">H⁺ + OH⁻ → H₂O</span> <b>(1)</b>.<br>(b) <span class="chem-eq">Na⁺</span> and <span class="chem-eq">Cl⁻</span> <b>(1)</b>.<br>(c) They are present before and after the reaction and do not change; they only watch the H⁺ and OH⁻ join <b>(1)</b>.<br>(d) Sodium chloride (<span class="chem-eq">NaCl</span>) <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> Naming H⁺ or OH⁻ in (b) scores zero; "they are not important" in (c) is not accepted.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b5">
+          <div class="aq-top"><h4>b5. Calculate the molar mass of (a) NaOH; (b) HCl; (c) H₂SO₄; (d) Na₂CO₃. (H = 1, C = 12, O = 16, Na = 23, S = 32, Cl = 35.5)</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (d) …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <code>M = 23 + 16 + 1 = 40 g mol⁻¹</code> <b>(1)</b><br>(b) <code>M = 1 + 35.5 = 36.5 g mol⁻¹</code> <b>(1)</b><br>(c) <code>M(O₄) = 4 × 16 = 64 g mol⁻¹</code>, so <code>M = 2 + 32 + 64 = 98 g mol⁻¹</code> <b>(1)</b><br>(d) <code>M(Na₂) = 2 × 23 = 46 g mol⁻¹</code> and <code>M(O₃) = 3 × 16 = 48 g mol⁻¹</code>, so <code>M = 46 + 12 + 48 = 106 g mol⁻¹</code> <b>(1)</b></p>
+            <p><em>Mark scheme:</em> The unit g mol⁻¹ is required; missing units lose one mark in total.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b6">
+          <div class="aq-top"><h4>b6. Dilute hydrochloric acid was added to sodium carbonate in a test tube. (a) Write the balanced equation. (b) Describe a test for the gas given off and state what is observed.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) <span class="chem-eq">2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂</span>: correct formulae <b>(1)</b> and balanced <b>(1)</b>.<br>(b) The gas was bubbled through limewater (calcium hydroxide solution) <b>(1)</b>, and the limewater turned milky (cloudy) because carbon dioxide forms insoluble calcium carbonate <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> "Put out a flame" is not accepted as a specific test for carbon dioxide.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b7">
+          <div class="aq-top"><h4>b7. Mama Sade's jerrycan liquid turned phenolphthalein pink. Tobi says: "So it is exactly the strength she meant." (a) Say what the colour does show. (b) Say what it does not show. (c) State what must be done to find the strength.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) It shows that the liquid is an alkali (above about pH 8.3) <b>(1)</b>.<br>(b) It does not show how much alkali is dissolved (its concentration or strength) <b>(1)</b>.<br>(c) A titration (measuring volumes against a standard solution) must be done <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> In (a) "it is strong" scores zero; in (c) "test again with indicator" scores zero.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l01-b8">
+          <div class="aq-top"><h4>b8. Kemi soaks zobo petals to make a red extract. It stays red in her sour water for ogi and turns green-blue in a soapy liquid. (a) Classify each liquid. (b) Why must Kemi not taste either liquid to decide? (c) Why can the extract not tell her how strong the sour water is?</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) … (b) … (c) …" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) The sour water is acidic; the soapy liquid is alkaline <b>(1)</b>.<br>(b) Unknown liquids may be harmful or corrosive (alkalis burn the mouth), and taste cannot be measured or repeated safely <b>(1)</b>.<br>(c) The extract only shows a colour on one side of neutral; it does not measure the amount of acid <b>(1)</b>.</p>
+            <p><em>Mark scheme:</em> Writing "strong acid" for the sour water in (a) loses that mark; "it may taste bad" in (b) scores zero.</p>
+          </div></details>
+        </div>
+      </section>
+
+      <!-- TEACHER NOTES -->
+      <section class="l-sec" id="teacher-notes">
+        <span class="phase" style="--pc:var(--muted)"><b>T</b>Teacher notes</span>
+        <h2>For the <em>teacher</em></h2>
+        <ul class="tn-list">
+          <li><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–15 Wonder · 15–45 Investigate · <strong>45–50 movement break</strong> · 50–65 Make sense · 65–80 Apply and Reflect (assignment at home).</li>
+          <li><strong>Competences:</strong> L1 predict a colour before dropping · L2 students name household liquids from their own kitchens (zobo, lime juice, ogi water, soap water) in their own words and in Yoruba, Igbo or Hausa as well as English, and say which they expect to be acidic · L3 safe handling of caustic soda, never taste or smell chemicals, goggles · L4 read a colour table and write balanced equations · L5 use the virtual bench.</li>
+          <li><strong>Support &amp; stretch:</strong> Support: provide a colour-table card. Stretch: ask why phenolphthalein does not distinguish acids of different strengths.</li>
+        </ul>
+        <div class="l-pager" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--paper-line);">
+          <a class="btn btn-ghost" href="../../index.html">← Unit Overview</a>
+          <a class="btn btn-tour" href="../lesson-02/index.html">Next: Lesson 2 — The Mole and Concentration →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/soap-works-props.js"></script>
+  <script src="../../assets/js/titration-bench.js"></script>
+  <script src="../../assets/js/titration-zoom.js"></script>
+  <script src="../../assets/js/titration-curves-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

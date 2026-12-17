@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <style>
     .hero-art { position: relative; border-radius: var(--radius-lg);
@@ -404,12 +405,12 @@
         </div>
 
         <span class="eq-label">The equations</span>
-        <div class="eq" id="eq-force">F = −mg sin θ</div>
-        <div class="eq" id="eq-acc">a ≈ −(g/l)x</div>
-        <div class="eq" id="eq-omega">ω² = g/l</div>
-        <div class="eq" id="eq-period">T = 2π√(l/g)</div>
-        <div class="eq" id="eq-ratio">T₂/T₁ = √(l₂/l₁)</div>
-        <div class="eq" id="eq-length">l = gT²/4π²</div>
+        <div class="eq" id="eq-force" data-note="Restoring force on the bob: only the weight component along the arc, mg sin θ, pulls the bob back. The minus sign shows that it acts towards the lowest point.">F = −mg sin θ</div>
+        <div class="eq" id="eq-acc" data-note="Small-angle step: when θ is small, sin θ ≈ θ ≈ x/l, so the force is about −mg(x/l). Dividing by m cancels the mass and leaves a ≈ −(g/l)x.">a ≈ −(g/l)x</div>
+        <div class="eq" id="eq-omega" data-note="Matching a = −(g/l)x with a = −ω²x gives ω² = g/l. Only the length l and gravity g set the swing, not the mass of the bob.">ω² = g/l</div>
+        <div class="eq" id="eq-period" data-note="Period of a simple pendulum: divide the length by g, take the square root and multiply by 2π. Only l and g matter for small swings; the mass of the bob does not.">T = 2π√(l/g)</div>
+        <div class="eq" id="eq-ratio" data-note="Period ratio: because T ∝ √l, dividing the two periods leaves the square root of the length ratio; the constants 2π and g cancel.">T₂/T₁ = √(l₂/l₁)</div>
+        <div class="eq" id="eq-length" data-note="Length from the period: square T = 2π√(l/g), then multiply by g and divide by 4π² to make l the subject.">l = gT²/4π²</div>
 
         <h3 id="def-compare">Simple pendulum vs loaded spring</h3>
         <div class="tbl-wrap" id="props-table">
@@ -638,7 +639,7 @@
           <p>A pendulum in a school hall is 1.21 m long. (Take g = 9.8 m s⁻².) Calculate: (a) its period; (b) the time for 50 oscillations; (c) the length needed for a period of 1.10 s; (d) the frequency of the 1.10 s pendulum.</p>
           <textarea class="l-textarea" placeholder="Your answer…" aria-label="Question 4 answer"></textarea>
           <details class="reveal-box solution"><summary>Model solution <small>unlocks after you try</small></summary><div class="reveal-body">
-            <p>(a) <code>T = 2π√(1.21 ÷ 9.8) = 2π × 0.3514 = 2.21 s</code> (1) (b) <code>t = 50 × 2.208 = 110 s</code> (1) (c) <code>l = 9.8 × 1.21 ÷ 39.48 = 0.300 m</code> (1) (d) <code>f = 1 ÷ 1.10 = 0.909 Hz</code> (1)</p>
+            <p>(a) <code>T = 2π√(1.21 ÷ 9.8) = 2π√0.1235 = 2π × 0.3514 = 2.21 s</code> (1) (b) <code>t = 50 × 2.208 = 110 s</code> (1) (c) <code>l = 9.8 × 1.21 ÷ 39.48 = 0.300 m</code> (1) (d) <code>f = 1 ÷ 1.10 = 0.909 Hz</code> (1)</p>
             <p><small><strong>Mark scheme note:</strong> Error carried forward into (b). In (c) forgetting to square T gives 0.273 m and loses the mark. Units required.</small></p>
           </div></details>
         </div>
@@ -729,6 +730,8 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
 </body>
 </html>

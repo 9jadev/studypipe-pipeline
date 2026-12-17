@@ -149,7 +149,7 @@
       q: "The driver pendulum of a Barton's set is 0.40 m long. What is its frequency? (Take g = 9.8 m s⁻².)",
       o: ["1.27 Hz", "4.95 Hz", "0.79 Hz", "0.032 Hz"],
       a: 2,
-      e: "T = 2π√(l/g) = 2π√(0.40 ÷ 9.8) = 2π × 0.202 = 1.27 s, so f = 1/T = 1 ÷ 1.27 = 0.79 Hz. A is the period, not the frequency. B is ω = √(g/l) = 4.95 rad s⁻¹, which is not in hertz. D is (1/2π)√(l/g), the ratio inside the root turned over."
+      e: "T = 2π√(l/g) = 2π√(0.40 ÷ 9.8) = 2π√0.04082 = 2π × 0.202 = 1.27 s, so f = 1/T = 1 ÷ 1.27 = 0.79 Hz. A is the period, not the frequency. B is ω = √(g/l) = 4.95 rad s⁻¹, which is not in hertz. D is (1/2π)√(l/g), the ratio inside the root turned over."
     },
     {
       q: "Tunde said \"faster is always worse\", yet at 30 km/h the crates arrive whole. Which explanation is correct?",

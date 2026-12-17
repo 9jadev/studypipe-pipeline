@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../../assets/css/style.css">
   <link rel="stylesheet" href="../../assets/css/lesson.css">
   <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <link rel="stylesheet" href="../../assets/css/math.css">
   <link rel="stylesheet" href="../../assets/css/code.css">
   <style>
@@ -350,7 +351,7 @@
                 </tbody>
               </table>
             </div>
-            <div class="eq light">Slope = ΔV ÷ ΔI = (2.77 − 0.55) ÷ (1.00 − 0.20) = 2.22 ÷ 0.80 = 2.77 Ω = R</div>
+            <div class="eq light" data-note="Graph Gradient Calculation: Subtract the two vertical coordinates (Δy) in the numerator, subtract the corresponding horizontal coordinates (Δx) in the denominator, and divide.">Slope = ΔV ÷ ΔI = (2.77 − 0.55) ÷ (1.00 − 0.20) = 2.22 ÷ 0.80 = 2.77 Ω = R</div>
             <p>The constantan line is straight through the origin, so the wire is ohmic. The <strong>filament lamp</strong> instead gives a curve that bends upwards, because its resistance rises as it heats.</p>
           </div>
         </details>
@@ -398,7 +399,7 @@
           <p><strong>Ohm's law:</strong> for a metallic conductor kept at a steady temperature and physical condition, the current through it is directly proportional to the p.d. across it, so <strong>V/I is constant</strong> and equals its resistance R. A filament lamp, a diode or an electrolyte do not keep this ratio constant, so they are <strong>non-ohmic</strong>.</p>
         </div>
 
-        <div class="eq" id="eq-rho" data-hook>I = Q/t &nbsp;·&nbsp; V = IR &nbsp;·&nbsp; R = ρL/A &nbsp;<span class="st">with A = πd²/4, so R ∝ L/d²</span> &nbsp;·&nbsp; P = IV = I²R = V²/R</div>
+        <div class="eq" id="eq-rho" data-hook data-note="Ohm's Law: Potential difference V equals current I multiplied by resistance R (at constant temperature). Dividing V by I gives resistance R in ohms (Ω). (with A = πd²/4, so R ∝ L/d²)">I = Q/t &nbsp;·&nbsp; V = IR &nbsp;·&nbsp; R = ρL/A &nbsp;<span class="st">with A = πd²/4, so R ∝ L/d²</span> &nbsp;·&nbsp; P = IV = I²R = V²/R</div>
 
         <h3>What changes a wire's resistance</h3>
         <div class="tbl-wrap" id="props-table">
@@ -630,7 +631,9 @@
   <script src="lesson.js"></script>
   <script src="narration.js"></script>
   <script src="../../assets/js/narrator.js"></script>
-  <script src="../../assets/js/math-kit.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
   <script src="../../assets/js/code-kit.js"></script>
 </body>
 </html>

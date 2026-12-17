@@ -1,0 +1,150 @@
+{
+  "id": "titration-curves-2d",
+  "version": 1,
+  "title": "Titration 2D kit (Paper.js): indicator-range chart, titration curves (strong and weak acid, equivalence, indicator suitability), cm³↔dm³ and g dm⁻³↔mol dm⁻³ converter, meniscus reader with parallax, purity bar",
+  "type": "interactive-2d",
+  "needs3d": false,
+  "renderer": "paper.js (window.paper)",
+  "global": "TitrationCurves2D",
+  "file": "titration-curves-2d.js",
+  "subjects": [
+    "Chemistry"
+  ],
+  "concepts": [
+    "indicator transition range",
+    "titration curve",
+    "equivalence point",
+    "strong and weak acid",
+    "choice of indicator",
+    "unit conversion cm³ and dm³",
+    "ρ = C × M",
+    "reading a meniscus",
+    "parallax error",
+    "percentage purity"
+  ],
+  "params": {
+    "scene": {
+      "type": "string",
+      "default": "ranges",
+      "doc": "ranges | curve | converter | units (converter in volume mode) | meniscus | purity"
+    },
+    "pH": {
+      "type": "number",
+      "default": 7.0,
+      "doc": "ranges: marker position 0-14"
+    },
+    "V": {
+      "type": "number",
+      "default": 20.0,
+      "doc": "curve: cm³ of acid added"
+    },
+    "pair": {
+      "type": "string",
+      "default": "both",
+      "doc": "curve: strong | weak | both"
+    },
+    "bands": {
+      "type": "array",
+      "default": [
+        "mo",
+        "mr",
+        "pp"
+      ],
+      "doc": "curve: indicator strips (litmus, mo, mr, pp)"
+    },
+    "indicator": {
+      "type": "string",
+      "default": null,
+      "doc": "curve: selected indicator id (window on the volume axis, flask swatch, computed verdict); litmus is never judged suitable (gradual change)"
+    },
+    "chips": {
+      "type": "boolean",
+      "default": false,
+      "doc": "curve: draw tap/drag indicator chips and the zoom chip"
+    },
+    "zoom": {
+      "type": "boolean",
+      "default": false,
+      "doc": "curve: x window 19.5-20.5 cm³"
+    },
+    "mode": {
+      "type": "string",
+      "default": "conc",
+      "doc": "converter: conc | volume"
+    },
+    "C": {
+      "type": "number",
+      "default": 0.4,
+      "doc": "converter: mol dm⁻³ (0-1)"
+    },
+    "M": {
+      "type": "number",
+      "default": 40,
+      "doc": "converter: molar mass, g mol⁻¹"
+    },
+    "Vcm3": {
+      "type": "number",
+      "default": 250,
+      "doc": "converter volume mode: 0-1000 cm³"
+    },
+    "e": {
+      "type": "number",
+      "default": 0,
+      "doc": "meniscus: eye position -1 below, 0 level, +1 above"
+    },
+    "sample": {
+      "type": "number",
+      "default": 2.0,
+      "doc": "purity: sample mass in g"
+    },
+    "pct": {
+      "type": "number",
+      "default": 90,
+      "doc": "purity: percentage 0-100"
+    },
+    "found": {
+      "type": "number",
+      "doc": "purity: mass of pure compound in g"
+    },
+    "titre": {
+      "type": "number",
+      "doc": "purity: titre in cm³ (computes the purity)"
+    },
+    "Cacid": {
+      "type": "number",
+      "default": 0.2,
+      "doc": "purity: acid concentration, mol dm⁻³"
+    },
+    "u": {
+      "type": "number",
+      "doc": "hub slider 0-1, mapped per scene"
+    }
+  },
+  "api": [
+    "create",
+    "setScene",
+    "setMode",
+    "setState",
+    "setLive",
+    "reading",
+    "rect",
+    "highlight",
+    "resize",
+    "refreshTheme",
+    "destroy",
+    "parts",
+    "state"
+  ],
+  "events": {
+    "onChange": "callback(reading) on drag, tap, setState",
+    "tc2d:change": "CustomEvent on the canvas (bubbles), detail = reading()"
+  },
+  "used_in": [
+    "ss2-chem-acid-base-titration"
+  ],
+  "files": [
+    "titration-curves-2d.js",
+    "demo.html",
+    "README.md"
+  ]
+}

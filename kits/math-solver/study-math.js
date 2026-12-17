@@ -50,7 +50,7 @@
   function lookup(text) {
     if (collecting) { collecting.c[text] = 1; return null; }
     var e = DATA.c[text];
-    if (!e) misses.push({ kind: "chain", text: text });
+    if (!e && !(DATA.n && DATA.n[text])) misses.push({ kind: "chain", text: text }); // DATA.n = chains the build reported as "not typeset": plain text on purpose
     return e || null;
   }
 
@@ -74,6 +74,7 @@
   // ---------- targets ----------
   function each(root, sel, fn) {
     Array.prototype.forEach.call((root || document).querySelectorAll(sel), function (el) {
+      if (el.closest("[data-nomath]")) return;
       if (!collecting) { if (el.getAttribute("data-math-upgraded")) return; el.setAttribute("data-math-upgraded", "1"); }
       fn(el);
     });
@@ -84,7 +85,14 @@
     each(root, "ol.steps-sol > li code", function (code) {
       var text = norm(code), e = lookup(text);
       if (!e) return;
-      code.outerHTML = e.s ? cardHtml(e, text) : mathSpan(e.t, false, text);
+      if (!e.s) { code.outerHTML = mathSpan(e.t, false, text); return; }
+      // the card is a block: drop punctuation left stranded after it ("." or ", and")
+      var after = code.nextSibling;
+      if (after && after.nodeType === 3) {
+        var rest = after.nodeValue.replace(/^[\s.,;:]+/, "");
+        after.nodeValue = /^[\s.,;:]*$/.test(after.nodeValue) ? "" : rest.charAt(0).toUpperCase() + rest.slice(1);
+      }
+      code.outerHTML = cardHtml(e, text);
     });
   }
 
@@ -104,7 +112,11 @@
   // prose with calculations written in sentences (quiz explanations, Do Now answers, solutions)
   function upgradeProse(root) {
     each(root, ".qexp, .dn-a, .solution .reveal-body", function (el) {
-      if (el.querySelector("code")) return;
+      if (el.querySelector("code, .sp-math")) {
+        // mixed paragraph: its <code> chains get typeset; the sentence chains are only checked at build time
+        if (collecting) { var c = el.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll("code"), function (n) { n.parentNode.removeChild(n); }); collecting.q[norm(c)] = 1; }
+        return;
+      }
       var text = norm(el);
       if (collecting) { collecting.p[text] = 1; return; }
       var keys = DATA.p[text];
@@ -122,7 +134,8 @@
       if (collecting) { segs.forEach(function (s) { collecting.c[s] = 1; }); return; }
       var html = segs.map(function (s) {
         var e = DATA.c[s];
-        return e ? mathSpan(e.t, false, s) : '<span class="sp-text">' + esc(s) + "</span>";
+        if (e) return mathSpan(e.t, false, s);
+        return /\\/.test(s) ? mathSpan(s, false) : '<span class="sp-text">' + esc(s) + "</span>"; // authored LaTeX is typeset as written (and render-checked at build)
       }).join('<span class="sp-sep" aria-hidden="true"> · </span>');
       el.innerHTML = '<div class="eq-latex-wrap"><div class="sp-math-display">' + html + "</div>" +
         (note && el.classList.contains("eq") ? '<div class="m-eq-note"><i class="m-step-note-icon" aria-hidden="true">📐</i><span>' + esc(note) + "</span></div>" : "") +
@@ -138,7 +151,7 @@
       el.innerHTML = parts.map(function (p) {
         var m = p.match(/^(\([a-z]\)\s*)?([\s\S]+)$/i), lab = m[1] || "", body = m[2], e = DATA.c[body];
         return (lab ? "<strong>" + esc(lab) + "</strong> " : "") +
-          (e ? mathSpan("\\boxed{" + e.t + "}", false, body) : esc(body));
+          (e ? mathSpan("\\boxed{" + e.t + "}", false, body) : /\\/.test(body) ? mathSpan(body, false) : esc(body));
       }).join(" &nbsp;·&nbsp; ");
     });
   }
@@ -180,11 +193,11 @@
 
   // build time only: every key this page would look up (no DOM changes)
   function collect() {
-    collecting = { c: {}, p: {}, l: {} };
+    collecting = { c: {}, p: {}, l: {}, q: {} };
     try {
       upgradePage(document);
       Array.prototype.forEach.call(document.querySelectorAll("[data-tex]"), function (n) { collecting.c[normStr(n.getAttribute("data-tex"))] = 1; });
-      return { c: Object.keys(collecting.c), p: Object.keys(collecting.p), l: Object.keys(collecting.l) };
+      return { c: Object.keys(collecting.c), p: Object.keys(collecting.p), l: Object.keys(collecting.l), q: Object.keys(collecting.q) };
     } finally { collecting = null; }
   }
 

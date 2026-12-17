@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lesson 6 · Intersecting Chords, Tangent–Secant &amp; Arc–Chord Links · StudyPipe</title>
+  <meta name="description" content="StudyPipe Mathematics (SS2 Circle Theorems, Lesson 6): Intersecting chords (AX·XB = CX·XD), tangent–secant (PT² = PE·PF), secant–secant, quadratic chord splits, and arc–chord mensuration links for WAEC, NECO &amp; JAMB.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='5'/%3E%3Cline x1='14' y1='22' x2='50' y2='42' stroke='%2314b8a6' stroke-width='4'/%3E%3Cline x1='20' y1='48' x2='44' y2='16' stroke='%23f59e0b' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../assets/css/fonts.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lesson.css">
+  <link rel="stylesheet" href="../../assets/css/narrator.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/math.css">
+  <style>
+    .ct-hero-art { position: relative; border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 30%, rgba(var(--amber-rgb), .16), transparent 70%), var(--ink-900);
+      border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; box-shadow: var(--shadow-lg); padding: 14px; }
+    .ct-hero-art svg { width: 100%; height: auto; max-width: 320px; }
+    .ct-nav-pills { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+    .ct-nav-pills a { font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 4px 7px;
+      border-radius: 999px; color: var(--fg-soft); border: 1px solid var(--line); text-decoration: none; }
+    .ct-nav-pills a.active { background: var(--amber); color: var(--on-amber); border-color: var(--amber); }
+    @media (max-width: 560px) { .ct-nav-pills { display: none; } }
+
+    .ct-timeline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 11.5px; }
+    .ct-timeline span { padding: 5px 10px; border-radius: 999px; background: rgba(var(--paper-rgb), .06); color: var(--fg-soft); border: 1px solid var(--line); }
+    .ct-timeline span b { color: var(--amber); font-weight: 600; }
+
+    /* compact method cards (phone first) */
+    #method-cards { gap: 6px; margin-top: 10px; }
+    #method-cards div.method { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; row-gap: 0; padding: 6px 10px; align-items: start; }
+    #method-cards div.method:hover { transform: none; }
+    #method-cards div.method b { grid-row: 1 / span 2; font-size: 11px; align-self: center; }
+    #method-cards div.method h4 { font-size: 13.5px; margin: 0; }
+    #method-cards div.method p { font-size: 12px; line-height: 1.35; margin: 0; }
+    .method.done { border-color: var(--ok); }
+    .method.now { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), .25); }
+
+    /* compact 2D Paper.js bench & zoom */
+    #bench-stage, #zoom-stage { margin-top: 14px; }
+    #bench-stage .stage-canvas { height: clamp(290px, 84vw, 390px); }
+    #zoom-stage .stage-canvas { height: clamp(270px, 78vw, 360px); }
+    #bench-stage .bench-readout { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 8px 10px 0; gap: 5px; }
+    #bench-stage .bench-readout div { padding: 5px 4px; }
+    #bench-stage .bench-readout span { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #bench-stage .bench-readout b { font-size: 13px; display: block; line-height: 1.2; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    #bench-stage .bench-readout .hot b { color: var(--amber); }
+
+    #bench-mode, #zoom-mode { width: 100%; }
+    #bench-mode button, #zoom-mode button { flex: 1; font-size: 12px; padding: 7px 6px; }
+    .ct-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .ct-blab { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); min-width: 52px; }
+    .ct-chip { min-height: 36px; padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--line-strong);
+      background: transparent; color: var(--fg-soft); font-weight: 600; font-size: 12px; cursor: pointer; }
+    .ct-chip[aria-pressed="true"] { background: var(--fg); color: var(--ink-950); border-color: var(--fg); }
+    .ct-chip.ct-trap[aria-pressed="true"] { background: var(--crimson); color: var(--fg); border-color: var(--crimson); }
+    .ct-chip:disabled { opacity: .4; cursor: not-allowed; }
+    .ct-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .ct-actions .vt-btn { flex: 1; min-width: 110px; }
+    .ct-slider { display: flex; align-items: center; gap: 10px; width: 100%; font-family: var(--font-mono); font-size: 12px; color: var(--fg-soft); }
+    .ct-slider input { flex: 1; }
+    .stage-hint { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-soft); width: 100%; }
+
+    /* results table (compact phone rows) */
+    #results-table td .rc-sub { display: block; font-size: 11px; color: var(--paper-muted); margin-top: 2px; }
+    #results-table tr.fresh { background: rgba(var(--amber-rgb), .12); }
+    .sheet-note { font-family: var(--font-mono); font-size: 12px; color: var(--paper-muted); margin-top: 8px; }
+    @media (max-width: 640px) {
+      #results-table, #results-table tbody, #results-table thead { display: block; width: 100%; }
+      #results-table thead { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+      #results-table thead tr, #results-table tbody tr { display: grid; grid-template-columns: 1.35fr 1fr .75fr 1fr .75fr; padding: 6px 8px; gap: 4px; }
+      #results-table thead tr { background: rgba(var(--paper-ink-rgb), .03); }
+      #results-table tbody tr { border-bottom: 1px solid var(--paper-line); }
+      #results-table th, #results-table td { display: block; padding: 0; border: 0; font-size: 12px; }
+      #results-table th { font-size: 10px; }
+      #results-table td::before { content: none; }
+    }
+
+    /* ratio explorer */
+    .pos-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    @media (min-width: 560px) { .pos-track { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    .pos-pin { border: 1.5px solid rgba(var(--paper-ink-rgb), .18); background: var(--paper-card); color: var(--paper-ink);
+      border-radius: calc(12px * var(--corner, 1)); min-height: 46px; padding: 6px 6px; font-weight: 700; font-size: 12px;
+      line-height: 1.25; cursor: pointer; font-family: var(--font-mono); }
+    .pos-pin[aria-pressed="true"] { background: var(--paper-ink); color: var(--paper); border-color: var(--paper-ink); }
+    .pos-info { margin-top: 12px; background: var(--paper-card); border: 1px solid var(--paper-line); border-radius: var(--radius);
+      padding: 14px 16px; font-size: 14.5px; min-height: 92px; line-height: 1.55; }
+    .pos-info b { color: var(--crimson); }
+
+    /* zoom counters & caption */
+    #zoom-stage .counters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 0; }
+    #zoom-stage .counter { font-family: var(--font-mono); font-size: 11px; color: var(--fg-soft); display: flex; align-items: center; gap: 5px; }
+    #zoom-stage .counter b { color: var(--fg); font-size: 12.5px; }
+    #zoom-stage .counter i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--muted)); display: inline-block; }
+    .ct-zoom-cap { padding: 6px 12px 0; font-size: 12.5px; color: var(--fg-soft); line-height: 1.4; }
+
+    /* bridge */
+    .ct-bridge-card { background: var(--ink-900); color: var(--fg); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 24px); margin-top: 16px; }
+    .ct-bq { margin-top: 14px; }
+    .ct-bq:first-child { margin-top: 0; }
+    .ct-bq h4 { margin: 0 0 8px; color: var(--fg); font-size: 15px; line-height: 1.4; }
+    .ct-bq .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ct-bq .opts button { min-height: 42px; padding: 8px 13px; border-radius: calc(12px * var(--corner, 1));
+      border: 1.5px solid var(--line-strong); background: transparent; color: var(--fg-soft); font-weight: 600;
+      font-size: 13px; cursor: pointer; text-align: left; }
+    .ct-bq .opts button.correct { box-shadow: 0 0 0 2px var(--ok); color: var(--fg); }
+    .ct-bq .opts button.incorrect { box-shadow: 0 0 0 2px var(--crimson); }
+    .ct-bq .opts button[disabled] { opacity: .88; cursor: default; }
+    .ct-bq .why { margin: 8px 0 0; font-size: 13px; color: var(--fg-soft); display: none; }
+    .ct-bq .why.on { display: block; }
+    .vt-verdict { margin-top: 16px; display: none; padding: 14px 16px; border-radius: var(--radius);
+      background: rgba(var(--ok-rgb), .14); border: 1px solid var(--ok); color: var(--fg); line-height: 1.5; }
+    .vt-verdict.on { display: block; }
+
+    /* footer pager */
+    .ct-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--paper-line); }
+    .ct-pager-prev { color: var(--paper-ink); border-color: rgba(var(--paper-ink-rgb), .25); }
+  </style>
+  <script>document.documentElement.classList.remove('no-js');</script>
+  <link rel="stylesheet" href="../../assets/css/theme.css">
+</head>
+<body class="lesson-page" data-lesson="l06">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav l-nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="l-back" href="../../index.html"><span aria-hidden="true">←</span> Unit Overview</a>
+      <span class="l-crumb">Lesson 6 of 7 · <b>Intersecting Chords &amp; Secants</b></span>
+      <nav class="ct-nav-pills" aria-label="Switch lesson">
+        <a href="../lesson-01/index.html">L1</a>
+        <a href="../lesson-02/index.html">L2</a>
+        <a href="../lesson-03/index.html">L3</a>
+        <a href="../lesson-04/index.html">L4</a>
+        <a href="../lesson-05/index.html">L5</a>
+        <a href="index.html" class="active" aria-current="page">L6</a>
+        <a href="../lesson-07/index.html">L7</a>
+      </nav>
+      <span class="offline-pill" title="Everything on this page is stored on your device"><i></i>Offline<span class="txt-long">&nbsp;· en-NG</span></span>
+    </div>
+  </header>
+
+  <section class="l-hero" id="top">
+    <div class="wrap l-hero-grid">
+      <div>
+        <span class="eyebrow reveal">Lesson 06 · Interactive 2D area-product lab + UTME speed drill · 80 minutes</span>
+        <h1 class="display reveal" data-hook>Intersecting Chords, Tangent–Secant &amp; <em>Arc–Chord Links</em></h1>
+        <p class="question reveal">How can Uncle Musa calculate the exact lengths of buried floor trenches and an external tangent pipe—without breaking open the concrete slab?</p>
+        <ul class="objectives reveal" id="objectives" aria-label="Learning objectives">
+          <li><b>01</b><span>Prove by similar triangles (△AXC ~ △DXB) and apply the <strong>Internal Intersecting Chords Theorem</strong>: AX · XB = CX · XD.</span></li>
+          <li><b>02</b><span>Prove by similar triangles (△PTE ~ △PFT) and apply <strong>Tangent–Secant</strong> (PT² = PE · PF) and <strong>Secant–Secant</strong> (PE · PF = PG · PH)—always measuring to the <strong>far rim</strong> (PF = PE + EF).</span></li>
+          <li><b>03</b><span>Solve JAMB-style <strong>quadratic chord-split</strong> problems when total chord length CD is given.</span></li>
+          <li><b>04</b><span>Connect Euclidean chords to mensuration: arc length <strong>s = (θ ÷ 360°) × 2πr</strong> and chord length <strong>c = 2r sin(θ ÷ 2)</strong>.</span></li>
+          <li><b>05</b><span>Distinguish internal vs external intersection products rapidly under UTME time pressure.</span></li>
+        </ul>
+        <div class="l-meta reveal" id="lesson-meta">
+          <span class="chip" style="--c:var(--amber)"><i></i>Wonder</span>
+          <span class="chip" style="--c:var(--pink)"><i></i>Investigate</span>
+          <span class="chip" style="--c:var(--violet)"><i></i>Make sense</span>
+          <span class="chip" style="--c:var(--teal)"><i></i>Apply</span>
+          <span class="chip" style="--c:var(--lime)"><i></i>Reflect</span>
+        </div>
+        <div class="ct-timeline reveal" id="timetable" aria-label="Lesson timetable">
+          <span><b>0–5</b> Do Now</span><span><b>5–14</b> Wonder</span><span><b>14–45</b> Investigate</span><span><b>45–50</b> Movement break</span><span><b>50–65</b> Make sense</span><span><b>65–75</b> Apply</span><span><b>75–80</b> Reflect</span>
+        </div>
+        <div class="hero-cta reveal">
+          <button class="btn btn-tour" type="button" data-tour><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>Start with your narrator</button>
+          <a class="btn btn-ghost" href="#donow">Read on my own</a>
+        </div>
+      </div>
+      <div class="ct-hero-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 320 240" role="img">
+          <circle cx="115" cy="118" r="76" fill="none" stroke="rgba(var(--paper-rgb),.28)" stroke-width="2"/>
+          <line x1="48" y1="84" x2="184" y2="146" stroke="var(--teal)" stroke-width="3"/>
+          <line x1="78" y1="184" x2="156" y2="54" stroke="var(--amber)" stroke-width="3"/>
+          <circle cx="112" cy="113" r="5" fill="var(--sky)"/>
+          <line x1="278" y1="118" x2="142" y2="47" stroke="var(--teal)" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <line x1="278" y1="118" x2="46" y2="148" stroke="var(--amber)" stroke-width="2.5"/>
+          <circle cx="278" cy="118" r="5" fill="var(--amber)"/>
+          <text x="115" y="218" fill="var(--teal)" font-family="var(--font-mono)" font-size="13" text-anchor="middle">AX · XB = CX · XD</text>
+          <text x="234" y="34" fill="var(--amber)" font-family="var(--font-mono)" font-size="13" text-anchor="middle">PT² = PE · PF</text>
+          <text x="234" y="218" fill="var(--fg-soft)" font-family="var(--font-mono)" font-size="11.5" text-anchor="middle">PF = PE + EF</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="l-layout">
+    <nav class="l-rail" aria-label="Lesson parts">
+      <ol>
+        <li><a href="#donow">Do Now</a></li>
+        <li><a href="#story">The story</a></li>
+        <li><a href="#wonder">Wonder Wall</a></li>
+        <li><a href="#sort">Formula sort</a></li>
+        <li><a href="#practical">Area-product lab</a></li>
+        <li><a href="#concepts">Make sense</a></li>
+        <li><a href="#zoom">Proof zoom</a></li>
+        <li><a href="#examples">Worked examples</a></li>
+        <li><a href="#bridge">The bridge</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#reflect">Reflect</a></li>
+        <li><a href="#assignment">Assignment</a></li>
+      </ol>
+      <div class="rail-progress"><i></i></div>
+      <small>0 parts visited</small>
+    </nav>
+
+    <main class="l-main" id="main">
+      <!-- 0. DO NOW -->
+      <section class="l-sec" id="donow">
+        <span class="phase" style="--pc:var(--teal)"><b>0</b>Do Now · 5 min</span>
+        <h2>Before we start: <em>warm up your toolkit</em></h2>
+        <p class="intro">Four retrieval cards linking similar triangles, same-segment angles, alternate segment, and chord Pythagoras. Answer each in your head <strong>before</strong> you reveal it.</p>
+        <div class="donow" id="donow-list"></div>
+        <div class="quiz-score">
+          <span data-donow-score></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-donow-reset>Try again</button>
+        </div>
+      </section>
+
+      <!-- 1. STORY -->
+      <section class="l-sec" id="story">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · The case · 9 min</span>
+        <h2>Buried conduits at the <em>Oke-Ado circular stage</em></h2>
+        <p class="intro">Two straight underground conduits cross beneath the cured concrete floor at junction X, and an external secant duct runs from power box P. Bola rushes two answers—and falls into two classic UTME traps.</p>
+        <div class="stage story-stage" id="story-stage">
+          <div class="stage-canvas">
+            <canvas id="story-canvas" aria-label="Animated 3D story at Oke-Ado Youth Centre courtyard and Geometry Studio: Uncle Musa pointing to buried floor conduits and external power box P, Bola guessing wrong lengths, Kemi spotting both traps, and Engr. Olatunji launching the 2D Area-Product Lab."></canvas>
+            <div class="stage-label"><i></i>3D story · Oke-Ado Stage, Ibadan</div>
+            <div class="story-bubble" aria-live="polite"></div>
+            <div class="story-caption"></div>
+            <div class="stage-fallback"><p>The 3D story could not start on this device. Read the full dialogue below instead.</p></div>
+          </div>
+          <div class="stage-bar">
+            <button class="vt-btn" type="button" data-story-prev aria-label="Previous scene">◀</button>
+            <button class="vt-btn zobo" type="button" data-story-play>▶ Play story</button>
+            <button class="vt-btn" type="button" data-story-next aria-label="Next scene">▶</button>
+            <div class="story-dots" aria-label="Scenes"></div>
+            <span class="stage-hint story-count">Scene 1 of 5</span>
+          </div>
+        </div>
+        <details class="reveal-box" id="story-text">
+          <summary>Read the story as text <small>full dialogue transcript</small></summary>
+          <div class="reveal-body">
+            <p><strong>Scene 1 · Uncle Musa:</strong> pointing to chalk lines over the cured concrete stage floor where two straight underground conduits AB and CD cross at junction box X, while a manhole covers end D. <em>“We know AX = 6 m, XB = 4 m, and CX = 3 m. My crew refuses to jackhammer the whole floor just to find XD.”</em></p>
+            <p><strong>Scene 2 · Uncle Musa:</strong> walking outside the rim to power box P. <em>“And outside the stage, secant duct PEF enters the rim at E (PE = 4 m) and runs 5 m inside to F. How long is a straight tangent pipe PT from P?”</em></p>
+            <p><strong>Scene 3 · Bola:</strong> scribbling on his clipboard. <em>“Easy! 6 + 4 = 10, so 3 + XD = 10 gives XD = 7 m! And for the outside pipe, PT² = 4 × 5 = 20, so PT is about 4.47 m!”</em></p>
+            <p><strong>Scene 4 · Kemi:</strong> shaking her head. <em>“Two classic traps in ten seconds, Bola! Inside a circle, chord pieces multiply—they don't add! And outside, PT² uses the <strong>whole</strong> distance PF = 4 + 5 = 9 m, not just the 5 m inside!”</em></p>
+            <p><strong>Scene 5 · Engr. Olatunji (Geometry Studio):</strong> launching the 2D Area-Product Lab. <em>“Wait till you see the two shaded rectangles lock to the exact same area—every time X moves!”</em></p>
+          </div>
+        </details>
+      </section>
+
+      <!-- 2. WONDER WALL -->
+      <section class="l-sec" id="wonder">
+        <span class="phase" style="--pc:var(--amber)"><b>1</b>Wonder · Your predictions</span>
+        <h2>The <em>Wonder Wall</em></h2>
+        <p class="intro">When two chords cross inside a circle, why do their two sub-segments <strong>multiply</strong> to give equal products (AX · XB = CX · XD) rather than adding—and why does an outside tangent use the <strong>whole</strong> secant PF?</p>
+        <div data-wall="wonder" id="wall-wonder">
+          <form class="wall-form">
+            <input type="text" maxlength="160" placeholder="I think chord segments multiply because…" aria-label="Add your prediction or question">
+            <button class="btn btn-ink btn-sm" type="submit">Pin to the wall</button>
+          </form>
+          <div class="seed-qs" aria-label="Example predictions">
+            <button type="button">Wait—adding 6 + 4 and 3 + 7 seemed sensible! Why multiply? — Bola</button>
+            <button type="button">Similar triangles give ratios like AX/DX = CX/BX, and cross-multiplying turns division into products! — Kemi</button>
+            <button type="button">Is PT² = PE × EF wrong because △PTE is similar to the big triangle △PFT, whose side is the WHOLE PF? — Tolu</button>
+            <button type="button">What happens when one chord passes through the centre O? Does the same rule work? — Ayo</button>
+          </div>
+          <div class="wall" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3A. SORT -->
+      <section class="l-sec" id="sort">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · Activity 1</span>
+        <h2>Which length <em>formula fits?</em></h2>
+        <p class="intro">Match each geometric diagram clue to its exact length law. Drag each card into a bin, or tap a card then tap a bin.</p>
+        <div class="sort" id="ct-sort">
+          <div class="sort-tray" id="sort-tray" aria-label="Cards to sort"></div>
+          <div class="bins">
+            <div class="bin" data-bin="internal-chords" style="--bc:var(--teal)" tabindex="0" role="button" aria-label="Internal Chords bin">
+              <h4><i></i>Internal Chords</h4><small>AX · XB = CX · XD</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="external-secant" style="--bc:var(--amber)" tabindex="0" role="button" aria-label="External Tangent-Secant and Secant-Secant bin">
+              <h4><i></i>Tangent–Secant / Secant–Secant</h4><small>outer × WHOLE length!</small><div class="drop"></div>
+            </div>
+            <div class="bin" data-bin="mensuration-chord" style="--bc:var(--sky)" tabindex="0" role="button" aria-label="Arc and Chord Mensuration Link bin">
+              <h4><i></i>Arc &amp; Chord Mensuration</h4><small>s = (θ/360)2πr · c = 2r sin(θ/2)</small><div class="drop"></div>
+            </div>
+          </div>
+          <div class="sort-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" type="button" id="sort-check">Check my sorting</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="sort-reset">Shuffle &amp; reset</button>
+            </div>
+            <span class="sort-score" id="sort-score" aria-live="polite"></span>
+          </div>
+          <div class="sort-feedback" id="sort-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 3B. PRACTICAL BENCH -->
+      <section class="l-sec" id="practical">
+        <span class="phase" style="--pc:var(--pink)"><b>2</b>Investigate · 2D Area-Product Lab · 25 min</span>
+        <h2>The 2D Area-Product Lab: <em>watch areas lock</em></h2>
+        <p class="intro">Drag junction X inside the circle or external point P outside the rim. Every displayed length and shaded area rectangle updates live from coordinates.</p>
+
+        <div class="methods" id="method-cards">
+          <div class="method now" id="m1"><b>01</b><h4>Drag junction X inside</h4><p>Watch teal AX·XB and amber CX·XD lock areas.</p></div>
+          <div class="method" id="m2"><b>02</b><h4>Load Stage Conduits preset</h4><p>Confirm AX=6, XB=4, CX=3 gives XD=8.0 m.</p></div>
+          <div class="method" id="m3"><b>03</b><h4>Switch to External mode</h4><p>Match square PT² against rectangle PE × whole PF.</p></div>
+          <div class="method" id="m4"><b>04</b><h4>Expose the PE·EF trap</h4><p>Toggle Show Trap to see PE·EF fall short.</p></div>
+        </div>
+
+        <div class="stage" id="bench-stage">
+          <div class="stage-canvas">
+            <canvas id="bench-canvas" aria-label="Interactive 2D Paper.js Circle Theorems lab showing intersecting chords AB and CD at X with paired shaded area rectangles AX·XB and CX·XD, plus External Tangent-Secant and Secant-Secant modes with trap PE·EF overlay."></canvas>
+            <div class="stage-label"><i></i>2D Area-Product Lab · drag X or P</div>
+            <div class="stage-fallback"><p>The 2D Paper.js canvas could not start on this device. Use the presets, table, and worked examples below.</p></div>
+          </div>
+          <div class="bench-readout" id="bench-readout" aria-live="polite"></div>
+          <div class="stage-bar">
+            <div class="seg" role="group" aria-label="Lab mode" id="bench-mode">
+              <button type="button" data-submode="internal" aria-pressed="true">Internal Chords</button>
+              <button type="button" data-submode="tangent-secant" aria-pressed="false">Tangent–Secant</button>
+              <button type="button" data-submode="secant-secant" aria-pressed="false">Secant–Secant</button>
+            </div>
+          </div>
+          <div class="stage-bar ct-chips" id="bench-presets" role="group" aria-label="Blueprint presets">
+            <span class="ct-blab">Presets</span>
+            <button class="ct-chip" type="button" data-preset="oke-ado" aria-pressed="true">Conduits 6·4 / 3·8</button>
+            <button class="ct-chip" type="button" data-preset="quadratic" aria-pressed="false">Split 3·12 / 4·9</button>
+            <button class="ct-chip" type="button" data-preset="tangent-secant" aria-pressed="false">Duct 4·5 → 6</button>
+            <button class="ct-chip" type="button" data-preset="secant-secant" aria-pressed="false">Secants 4·9 / 3·12</button>
+          </div>
+          <div class="stage-bar ct-actions">
+            <button class="ct-chip ct-trap" type="button" id="bench-trap" aria-pressed="false" disabled>Show Trap (PE·EF)</button>
+            <button class="vt-btn zobo" type="button" id="bench-record">Record Case</button>
+            <button class="vt-btn" type="button" id="bench-reset">Reset</button>
+            <span class="stage-hint" id="bench-hint">Drag X or P, then tap Record Case (test Internal + External)</span>
+          </div>
+        </div>
+
+        <h3>Record your cases</h3>
+        <p>Record at least one <strong>Internal</strong> case and one <strong>External</strong> case to verify both equal-product laws.</p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="results-table">
+            <thead>
+              <tr>
+                <th>Mode &amp; Trial</th>
+                <th>Seg 1 / Seg 2</th>
+                <th>Prod 1</th>
+                <th>Seg 3 / Seg 4</th>
+                <th>Prod 2</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="sheet-note" id="results-line">Cases recorded: 0</p>
+
+        <details class="reveal-box" id="expected">
+          <summary>Expected results &amp; diagram precautions <small>open after recording your cases</small></summary>
+          <div class="reveal-body">
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Preset</th>
+                    <th>Pair 1</th>
+                    <th>Product 1</th>
+                    <th>Pair 2</th>
+                    <th>Product 2</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Internal 1 (Stage conduits)</td><td>AX = 6.0 m, XB = 4.0 m</td><td>24.0 m²</td><td>CX = 3.0 m, XD = 8.0 m</td><td>24.0 m²</td></tr>
+                  <tr><td>Internal 2 (Quadratic split)</td><td>PX = 3.0 cm, XQ = 12.0 cm</td><td>36.0 cm²</td><td>RX = 4.0 cm, XS = 9.0 cm</td><td>36.0 cm²</td></tr>
+                  <tr><td>External 1 (Stage duct)</td><td>PE = 4.0 m, PF = 9.0 m</td><td>36.0 m²</td><td>PT = 6.0 m, PT = 6.0 m</td><td>36.0 m²</td></tr>
+                  <tr><td>External 2 (Secant–Secant)</td><td>PE = 4.0 m, PF = 9.0 m</td><td>36.0 m²</td><td>PG = 3.0 m, PH = 12.0 m</td><td>36.0 m²</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Diagram Reading Precautions (past tense):</strong> Every sub-segment was measured strictly from the <strong>intersection point</strong> (X or P) to the circumference; for external secants, the inner chord segment EF was added to the outer segment PE to form the total secant PF before multiplying; units were checked across every product.</p>
+            <p><strong>Common Errors &amp; Consequences:</strong> Using PE · EF instead of PE · PF made PT come out <strong>too short</strong> (√20 ≈ 4.47 m instead of 6 m); adding chord segments (AX + XB = CX + XD) instead of multiplying gave completely false lengths; picking the larger or smaller root blindly in quadratic chord-split items reversed CX and XD.</p>
+          </div>
+        </details>
+
+        <h3>Practical analysis questions</h3>
+        <div class="aq" data-answer="l06-prac-q">
+          <div class="aq-top"><h4>Answer these five questions, then unlock the model answers to compare.</h4></div>
+          <ol class="sub">
+            <li>When X moves closer to A (shrinking AX while lengthening XB), why do the two shaded rectangles keep matching areas?</li>
+            <li>In external tangent–secant mode, explain why PT² equals PE · PF rather than PE · EF.</li>
+            <li>What happens to PT² = PE · PF when the secant passes straight through centre O (so PE = d − r and PF = d + r)? Link to Lesson 04!</li>
+            <li>Suppose two chords meet inside a circle at X, and CD happens to be bisected perpendicularly by diameter AB at X. Write the simplified formula for CX².</li>
+            <li>In a mensuration question giving r = 14 cm and central angle θ = 90°, why is chord length 2r sin 45° shorter than arc length (90° ÷ 360°) × 2πr?</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Write your answers here (at least a short attempt unlocks the model answers)…" aria-label="Practical analysis answers"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answers <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <ol>
+                <li>Joining AC and BD keeps △AXC ~ △DXB (AAA) for every position of X inside the circle, so AX/DX = CX/BX always holds, locking the cross-products AX · XB = CX · XD to equal areas.</li>
+                <li>By the alternate segment theorem, ∠PTE = ∠PFT and ∠P is common, so △PTE ~ △PFT. The side of the larger triangle corresponding to PT is the <strong>whole</strong> secant PF = PE + EF, never just the inner chord EF.</li>
+                <li>Substituting PE = d − r and PF = d + r gives PT² = (d − r)(d + r) = d² − r², which is exactly Pythagoras' theorem in right-angled △OTP (Lesson 04, where OP = d is the hypotenuse).</li>
+                <li>Because diameter AB bisects CD perpendicularly, CX = XD, so AX · XB = CX · XD simplifies to <strong>CX² = AX · XB</strong>.</li>
+                <li>The straight chord is the shortest direct path between the two rim points (about 19.8 cm), whereas the circular arc curves outward around the rim (22 cm).</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 4. CONCEPTS -->
+      <section class="l-sec" id="concepts">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Phase 3 · Make sense · 15 min</span>
+        <h2>Similar triangles lock <em>chord &amp; secant products</em></h2>
+        <p class="intro">Every length formula in this lesson comes directly from AAA similar triangles—and links cleanly to circle mensuration.</p>
+
+        <div class="callout big reveal" id="movement-break">
+          <p><strong>Active Movement Break (45 min mark · 5 min — “Human Area Swap”):</strong> Stand up! With a partner, act out 6 × 4 = 3 × 8 by marching 6 steps forward &amp; 4 right, then 3 steps forward &amp; 8 right—same area! Next, one student holds a string showing outer PE while a partner adds inner EF so the whole class chants <em>“Outer times WHOLE!”</em> before squatting. Repeat twice, then sit.</p>
+        </div>
+
+        <div class="callout big reveal" id="thm-4a">
+          <p><strong>Theorem 4A — Internal Intersecting Chords:</strong> When two chords AB and CD intersect inside a circle at X, the products of their segments are equal: <strong>AX · XB = CX · XD</strong>.</p>
+          <p><em>Proof (Similar Triangles):</em> Join AC and BD. In △AXC and △DXB: (1) ∠CAX = ∠BDX (<em>angles in the same segment</em>, standing on chord BC); (2) ∠AXC = ∠DXB (<em>vertically opposite angles</em>); (3) third angles ∠ACX = ∠DBX. Hence △AXC ~ △DXB (<strong>AAA</strong>), so AX/DX = CX/BX ⇒ <strong>AX · XB = CX · XD</strong>. <em>Proved.</em></p>
+        </div>
+
+        <div class="callout big reveal" id="thm-4b">
+          <p><strong>Theorem 4B — Tangent–Secant &amp; Secant–Secant:</strong> From an external point P, if tangent PT touches the circle at T and secant PEF cuts it at E and F, then <strong>PT² = PE · PF</strong> (where <strong>PF = PE + EF</strong>). Likewise for two secants PEF and PGH: <strong>PE · PF = PG · PH</strong>.</p>
+          <p><em>Proof (Similar Triangles):</em> Join TE and TF. In △PTE and △PFT: (1) ∠P is common; (2) ∠PTE = ∠PFT (<em>angle in alternate segment</em>, standing on chord TE). Hence △PTE ~ △PFT (<strong>AAA</strong>), so PT/PF = PE/PT ⇒ <strong>PT² = PE · PF</strong>. <em>Proved.</em></p>
+        </div>
+
+        <h3>Mensuration Cross-Link (JAMB)</h3>
+        <p>For central angle θ and radius r, minor arc length is <strong>s = (θ ÷ 360°) × 2πr</strong> and straight chord length is <strong>c = 2r sin(θ ÷ 2)</strong>—obtained by dropping the perpendicular bisector OM from O to chord AB so right-angled △OMA has angle θ ÷ 2 at O and half-chord AM = r sin(θ ÷ 2).</p>
+
+        <div id="eq-strip">
+          <div class="eq" data-hook data-note="For chords crossing inside a circle, multiply the two pieces of each chord from X.">AX × XB = CX × XD</div>
+          <div class="eq" data-note="PF is the WHOLE secant PE + EF from external point P to the far circumference point F.">PT² = PE × PF</div>
+          <div class="eq" data-note="Two external secants from P satisfy the same outer × whole product.">PE × PF = PG × PH</div>
+          <div class="eq" data-note="Chord length from radius r and central angle θ (with arc s = (θ ÷ 360°) × 2πr).">c = 2 × r × sin(θ ÷ 2)</div>
+        </div>
+
+        <h3>Compare the four circle-length laws</h3>
+        <div class="tbl-wrap" id="props-table">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Junction</th>
+                <th>Segments Multiplied</th>
+                <th>Similar / Right △</th>
+                <th>Key UTME Trap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Internal Chords</strong></td><td>Inside at X</td><td>AX · XB = CX · XD</td><td>△AXC ~ △DXB (AAA)</td><td>Adding pieces (AX + XB) instead of multiplying</td></tr>
+              <tr><td><strong>Tangent–Secant</strong></td><td>Outside at P</td><td>PT² = PE · PF</td><td>△PTE ~ △PFT (AAA)</td><td>Using PE · EF instead of whole PF = PE + EF</td></tr>
+              <tr><td><strong>Secant–Secant</strong></td><td>Outside at P</td><td>PE · PF = PG · PH</td><td>Both equal PT²</td><td>Stopping at whole PH when asked for inner chord GH</td></tr>
+              <tr><td><strong>Arc &amp; Chord Link</strong></td><td>Centre O</td><td>c = 2r sin(θ ÷ 2)</td><td>Right △OMA (OM ⊥ AB)</td><td>Using sin θ instead of sin(θ ÷ 2), or confusing arc with chord</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="pos-h">Interactive JAMB Ratio Explorer</h3>
+        <p>Tap any of the 5 classic UTME setups below to inspect the matching similar-triangle ratio and solved lengths.</p>
+        <div id="pos-explorer">
+          <div class="pos-track" id="pos-track"></div>
+          <div class="pos-info" id="pos-info" aria-live="polite">Tap a setup above to inspect its similar-triangle ratios and solved values.</div>
+        </div>
+      </section>
+
+      <!-- 5. 2D PROOF ZOOM -->
+      <section class="l-sec" id="zoom">
+        <span class="phase" style="--pc:var(--violet)"><b>3</b>Make sense · 2D Proof Zoom</span>
+        <h2>Similar triangles <em>pulled side by side</em></h2>
+        <p class="intro">Step through the AAA similarity proofs for Internal Chords and Tangent–Secant, or switch to Arc–Chord to see how θ ÷ 2 controls chord length.</p>
+        <div class="stage" id="zoom-stage">
+          <div class="stage-canvas">
+            <canvas id="zoom-canvas" aria-label="2D Paper.js Similar-Triangles Proof Zoom: step-by-step AAA similarity for internal intersecting chords, external tangent-secant, and arc-chord triangle with live ratio counters."></canvas>
+            <div class="stage-label"><i></i>2D Proof Zoom · AAA Similarity &amp; Arc–Chord</div>
+            <div class="stage-fallback"><p>The 2D proof zoom could not start on this device.</p></div>
+          </div>
+          <div class="counters" id="zoom-counters" aria-live="polite"></div>
+          <p class="ct-zoom-cap" id="zoom-caption" aria-live="polite"></p>
+          <div class="stage-bar">
+            <div class="seg" role="group" aria-label="Proof mode" id="zoom-mode">
+              <button type="button" data-submode="internal" aria-pressed="true">Internal (△AXC~△DXB)</button>
+              <button type="button" data-submode="tangent-secant" aria-pressed="false">Tan–Sec (△PTE~△PFT)</button>
+              <button type="button" data-submode="arc-chord" aria-pressed="false">Arc–Chord</button>
+            </div>
+          </div>
+          <div class="stage-bar ct-chips" id="zoom-steps" role="group" aria-label="Proof step">
+            <span class="ct-blab">Step</span>
+            <button class="ct-chip" type="button" data-step="1" aria-pressed="true">1 · Angles</button>
+            <button class="ct-chip" type="button" data-step="2" aria-pressed="false">2 · AAA Match</button>
+            <button class="ct-chip" type="button" data-step="3" aria-pressed="false">3 · Cross-Product</button>
+            <button class="vt-btn" type="button" id="zoom-reset">Reset</button>
+          </div>
+          <div class="stage-bar" id="zoom-theta-wrap" style="display:none">
+            <label class="ct-slider">Central θ
+              <input type="range" id="zoom-theta" min="30" max="150" step="15" value="60" aria-label="Central angle theta in degrees">
+              <b id="zoom-theta-val">60°</b>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. WORKED EXAMPLES -->
+      <section class="l-sec" id="examples">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Worked examples · 10 min</span>
+        <h2>Worked examples, <em>step by step</em></h2>
+        <p class="intro">Try each JAMB/WAEC problem on paper first, then check every line of working.</p>
+
+        <article class="example" id="ex1">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 1</span><h4>Buried Stage Conduits (Internal Chords)</h4></div>
+          <div class="example-body">
+            <p class="q">Conduits AB and CD cross at X inside the Oke-Ado stage. Given AX = 6 m, XB = 4 m, and CX = 3 m, calculate XD and total conduit length CD.</p>
+            <ol class="steps-sol">
+              <li>Apply the internal intersecting chords rule (AX · XB = CX · XD), so 3 × XD = 6 × 4: <code>d = (6 × 4) ÷ 3 = 24 ÷ 3 = 8 m</code>.</li>
+              <li>Add the two pieces to find total conduit CD: <code>c = 3 m + 8 m = 11 m</code>.</li>
+            </ol>
+            <div class="answer-line">XD = 8 m · CD = 11 m</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex2">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 2</span><h4>Quadratic Chord Split (JAMB Classic)</h4></div>
+          <div class="example-body">
+            <p class="q">Chords PQ and RS intersect inside a circle at X. Given PX = 3 cm, XQ = 12 cm, and total length RS = 13 cm with RX &lt; XS, find RX and XS.</p>
+            <ol class="steps-sol">
+              <li>Set RX = x cm, so XS = (13 − x) cm. By intersecting chords, x(13 − x) = 3 × 12: <code>p = 3 × 12 = 36</code>.</li>
+              <li>Rearrange into a quadratic: x² − 13x + 36 = 0, which factorises to (x − 4)(x − 9) = 0, giving x = 4 or x = 9.</li>
+              <li>Since RX &lt; XS, take the smaller root RX = 4 cm and check XS: <code>s = 13 cm − 4 cm = 9 cm</code> (and <code>4 × 9 = 36</code>).</li>
+            </ol>
+            <div class="answer-line">RX = 4 cm · XS = 9 cm</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex3">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 3</span><h4>External Tangent–Secant &amp; Secant–Secant</h4></div>
+          <div class="example-body">
+            <p class="q">From power junction P outside the rim, tangent duct PT touches at T and secant duct PEF cuts the rim at E and F with PE = 4 m and EF = 5 m. (a) Find PT. (b) A second secant PGH from P has outer segment PG = 3 m; find inner chord GH.</p>
+            <ol class="steps-sol">
+              <li>Find whole secant PF first (<em>outer + inner</em>): <code>f = 4 m + 5 m = 9 m</code>.</li>
+              <li>Apply PT² = PE · PF: <code>t = √(4 × 9) = √36 = 6 m</code>.</li>
+              <li>For secant PGH, PG · PH = PE · PF = 36, giving whole secant PH: <code>h = (4 × 9) ÷ 3 = 36 ÷ 3 = 12 m</code>.</li>
+              <li>Subtract outer segment PG to find inner chord GH: <code>g = 12 m − 3 m = 9 m</code>.</li>
+            </ol>
+            <div class="answer-line">PT = 6 m · GH = 9 m</div>
+          </div>
+        </article>
+
+        <article class="example" id="ex4">
+          <div class="example-head"><span class="tag-ex">EXAMPLE 4</span><h4>Arc Length &amp; Chord Length Mensuration Link</h4></div>
+          <div class="example-body">
+            <p class="q">On a circular water basin of radius r = 21 cm, two water jets subtend a central angle of 60°. Taking π = 22/7, calculate (a) the minor arc length and (b) the chord length.</p>
+            <ol class="steps-sol">
+              <li>First compute full circumference: <code>C = 2 × ((22 ÷ 7) × 21 cm) = 2 × 66 cm = 132 cm</code>.</li>
+              <li>Minor arc length s: <code>s = (60° ÷ 360°) × 132 cm = (1 ÷ 6) × 132 cm = 22 cm</code>.</li>
+              <li>Half the central angle: <code>h = 60° ÷ 2 = 30°</code>, then straight chord length c: <code>c = (2 × 21 cm) × sin(30°) = 42 cm × sin(30°) = 42 cm × 0.5 = 21 cm</code>. (At 60°, △OAB is equilateral so chord = r = 21 cm.)</li>
+            </ol>
+            <div class="answer-line">Arc = 22 cm · Chord = 21 cm</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. BRIDGE -->
+      <section class="l-sec" id="bridge">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Solving the Anchor Mystery</span>
+        <h2>Back to Oke-Ado: <em>settle Bola's two errors</em></h2>
+        <p class="intro">Use what you verified in the Area-Product Lab to sign off Uncle Musa's buried conduit and external pipe lengths without breaking the concrete.</p>
+        <div class="ct-bridge-card" id="bridge-card">
+          <div id="bridge-steps"></div>
+          <div class="vt-verdict" id="bridge-verdict" aria-live="polite"></div>
+        </div>
+        <div class="callout big reveal" id="big-idea" data-hook>
+          <p><strong>The big idea of Lesson 6:</strong> For crossing chords, multiply the two pieces from the junction (<strong>AX · XB = CX · XD</strong>); for external tangents and secants, always multiply the outer part by the <strong>whole</strong> distance to the far rim (<strong>PT² = PE · PF</strong>).</p>
+        </div>
+      </section>
+
+      <!-- 8. QUIZ -->
+      <section class="l-sec" id="quiz">
+        <span class="phase" style="--pc:var(--teal)"><b>4</b>Apply · Check yourself</span>
+        <h2>Quick quiz: <em>WAEC, NECO &amp; JAMB</em></h2>
+        <p class="intro">12 Lesson 6 questions plus 2 spaced-retrieval questions from Lesson 5. Choose an option for instant feedback and full working.</p>
+        <div class="quiz" id="quiz-list"></div>
+        <div class="quiz-score">
+          <span data-quiz-score>Score <b>0 / 14</b></span>
+          <button class="btn btn-ghost btn-sm" type="button" data-quiz-reset>Retry quiz</button>
+        </div>
+      </section>
+
+      <!-- 9. REFLECT -->
+      <section class="l-sec" id="reflect">
+        <span class="phase" style="--pc:var(--lime)"><b>5</b>Reflect · 10 min</span>
+        <h2>How did <em>you</em> do?</h2>
+        <p class="intro">Rate your confidence from 1 to 4 on each goal of Lesson 6.</p>
+        <div class="rate-key"><span><b>1</b> Not yet</span><span><b>2</b> With help</span><span><b>3</b> On my own</span><span><b>4</b> I could teach it</span></div>
+        <div class="rate-list" id="rate-list">
+          <div class="rate" data-rate="r1"><p>I can prove AX · XB = CX · XD and PT² = PE · PF using similar triangles.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r2"><p>I can solve internal intersecting-chord problems, including quadratic splits when total chord length is given.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r3"><p>I never fall for the PE · EF trap—I always add PE + EF to get the whole secant PF.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r4"><p>I can chain secant–secant and tangent–secant lengths from one external point.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+          <div class="rate" data-rate="r5"><p>I can compute both arc length (θ ÷ 360°) × 2πr and chord length 2r sin(θ ÷ 2) accurately.</p><div class="rate-btns"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div></div>
+        </div>
+
+        <h3>Exit ticket</h3>
+        <div class="aq" data-answer="l06-exit">
+          <div class="aq-top"><h4>From external point P, tangent PA = 12 cm touches a circle and secant PBC cuts it at B and C with PB = 8 cm. Calculate chord length BC.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="Show whole secant PC first, then inner chord BC…" aria-label="Exit ticket answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Model answer <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <p>Whole secant PC: <code>w = 12² ÷ 8 = 144 ÷ 8 = 18 cm</code> <b>(1 mark)</b>.<br>Inner chord BC: <code>c = 18 cm − 8 cm = 10 cm</code> <b>(1 mark)</b>.</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Blank-page recall</h3>
+        <div class="callout tip reveal" id="recall-box">
+          <p>Close your notes and write down everything you remember, then tick each key idea: <strong>AX · XB = CX · XD</strong> · △AXC ~ △DXB · <strong>PT² = PE · PF</strong> (whole secant!) · <strong>PE · PF = PG · PH</strong> · quadratic chord split · arc (θ ÷ 360°) × 2πr &amp; chord 2r sin(θ ÷ 2).</p>
+        </div>
+      </section>
+
+      <!-- 10. ASSIGNMENT -->
+      <section class="l-sec" id="assignment">
+        <span class="phase" style="--pc:var(--crimson)"><b>5</b>Assignment · 40 min home</span>
+        <h2>Assignment: <em>Intersecting Chords, Secants &amp; Mensuration</em></h2>
+        <p class="intro">Complete Part A (practical home check) and Part B (30-mark WAEC/JAMB written paper). Type your attempt in each box to unlock its model solution and mark scheme.</p>
+        <div class="assign-head no-print"><button class="btn btn-ink btn-sm" type="button" data-print>Print or save as PDF</button></div>
+
+        <h3>Part A · Practical Home Investigation</h3>
+        <div class="aq" data-answer="l06-part-a">
+          <div class="aq-top"><h4>Bowl-rim intersecting chords &amp; external secants check (bowl diameter ≈ 18–22 cm, plain paper, pencil, 30 cm ruler).</h4><span class="marks">Practical task</span></div>
+          <ol class="sub">
+            <li>Trace round the bowl on plain paper.</li>
+            <li>Draw two crossing chords AB and CD meeting at an arbitrary interior point X (avoiding the exact middle). Measure AX, XB, CX, and XD to the nearest 0.1 cm, and compute AX × XB and CX × XD.</li>
+            <li>Repeat with a second pair of crossing chords EF and GH meeting at another interior point Y.</li>
+            <li>Pick an external point P roughly 6 cm outside the circle, draw two secants PEF and PGH cutting the rim twice, and compare PE × PF against PG × PH—and against the wrong product PE × EF.</li>
+          </ol>
+          <textarea class="l-textarea" placeholder="Record your measurements, products, and one source of experimental error…" aria-label="Part A home investigation answer"></textarea>
+          <details class="reveal-box solution">
+            <summary>Sample table &amp; guide <small>unlocks after you try</small></summary>
+            <div class="reveal-body">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Mode &amp; Trial</th><th>Part 1 (cm)</th><th>Part 2 (cm)</th><th>Prod 1 (cm²)</th><th>Part 3 (cm)</th><th>Part 4 (cm)</th><th>Prod 2 (cm²)</th></tr></thead>
+                  <tbody>
+                    <tr><td>Internal X (AB, CD)</td><td>AX = 5.0</td><td>XB = 12.0</td><td>60.0</td><td>CX = 6.0</td><td>XD = 10.0</td><td>60.0</td></tr>
+                    <tr><td>Internal Y (EF, GH)</td><td>EY = 4.0</td><td>YF = 14.0</td><td>56.0</td><td>GY = 7.0</td><td>YH = 8.0</td><td>56.0</td></tr>
+                    <tr><td>External P (secants)</td><td>PE = 5.0</td><td>PF = 18.0</td><td>90.0</td><td>PG = 6.0</td><td>PH = 15.0</td><td>90.0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>What a good answer shows:</strong> The two internal area products match closely (typically within 1–2 cm² from millimetre rounding), showing that chord pieces multiply rather than add (5 + 12 = 17 ≠ 6 + 10 = 16); outside at P, PE × PF matches PG × PH whereas PE × EF (5.0 × 13.0 = 65.0 cm²) is much too small. Link this to Uncle Musa's buried floor conduits and external secant pipe on the Oke-Ado stage, and note one error (e.g., reading a chord end slightly inside the thick pencil line made both products differ by ~2 cm²).</p>
+            </div>
+          </details>
+        </div>
+
+        <h3>Part B · Written Paper (30 marks)</h3>
+
+        <div class="aq" data-answer="l06-b1">
+          <div class="aq-top"><h4>b1 · Intersecting Chords vs Whole-Secant Rule. (a) Write the length equations for (i) two chords AB and CD intersecting internally at X, and (ii) a tangent PT and secant PEF meeting externally at P. (b) Explain why computing PT² = PE × EF is wrong when PE = 4 m and EF = 5 m.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a)(i) … (a)(ii) … (b) …" aria-label="b1 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) (i) AX · XB = CX · XD <b>(1)</b>; (ii) PT² = PE · PF, where PF = PE + EF <b>(1)</b>.<br>(b) EF (5 m) is only the inner chord segment inside the circle; the rule requires multiplying the outer segment PE (4 m) by the <strong>whole</strong> distance PF (9 m) from P to the far circumference point F <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> In (a)(ii) writing PT² = PE · PF without defining PF (or clearly showing PF as whole secant) loses the second mark if ambiguous.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b2">
+          <div class="aq-top"><h4>b2 · Proof of Internal Intersecting Chords. Two chords AB and CD intersect inside a circle at X. Prove by similar triangles that AX · XB = CX · XD.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="Construction: … Proof: …" aria-label="b2 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p><strong>Construction:</strong> Join AC and BD <b>(1)</b>.<br><strong>Proof:</strong> In △AXC and △DXB, ∠CAX = ∠BDX (<em>angles in the same segment</em> on chord BC) <b>(1)</b>, and ∠AXC = ∠DXB (<em>vertically opposite angles</em>), so the third angles match and △AXC ~ △DXB (<strong>AAA</strong>) <b>(1)</b>. Corresponding sides are proportional: AX/DX = CX/BX; cross-multiplying gives AX · XB = CX · XD. <em>Proved.</em> <b>(1)</b></p>
+            <p><em>Mark scheme note:</em> Naming the specific equal angles with bracketed reasons and matching corresponding sides in the ratio is required for full marks.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b3">
+          <div class="aq-top"><h4>b3 · Proof of Tangent–Secant Rule &amp; Quadratic Split. (a) From external point P, tangent PT touches a circle at T and secant PEF cuts it at E and F. Prove that PT² = PE · PF. (b) Chords PQ and RS intersect inside a circle at X. Given PX = 6 cm, XQ = 12 cm, total chord RS = 17 cm, and RX &lt; XS, calculate RX and XS.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) Join TE and TF… (b) Let RX = x…" aria-label="b3 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Join TE and TF. In △PTE and △PFT: ∠P is common <b>(1)</b>, and ∠PTE = ∠PFT (<em>angle in alternate segment</em> on chord TE), so △PTE ~ △PFT (<strong>AAA</strong>) <b>(1)</b>. Therefore PT/PF = PE/PT, giving PT² = PE · PF. <em>Proved.</em> <b>(1)</b><br>(b) Let RX = x and XS = 17 − x. By intersecting chords, x(17 − x) = 6 × 12 = 72, giving x² − 17x + 72 = 0 and (x − 8)(x − 9) = 0 <b>(1)</b>. Since RX &lt; XS, RX = 8 cm and XS: <code>s = 17 cm − 8 cm = 9 cm</code> <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> In (a) citing <em>angle in alternate segment</em> is mandatory. In (b) swapping RX and XS violates RX &lt; XS and loses the last mark.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b4">
+          <div class="aq-top"><h4>b4 · Chained Tangent–Secant &amp; Secant–Secant Calculation. From external point P, tangent PT = 12 cm touches a circle at T. Secant PAB has outer segment PA = 8 cm, and secant PCD has inner chord CD = 10 cm (with C between P and D). Calculate: (a) whole secant PB and inner chord AB; (b) outer segment PC.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) PB = …, AB = … (b) PC = …" aria-label="b4 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) By PT² = PA · PB, whole secant PB is: <code>b = 12² ÷ 8 = 144 ÷ 8 = 18 cm</code> <b>(1)</b>. Subtract outer segment PA to find chord AB: <code>c = 18 cm − 8 cm = 10 cm</code> <b>(1)</b>.<br>(b) Let PC = x, so PD = x + 10. Using PC · PD = PT² gives x(x + 10) = 144, or x² + 10x − 144 = 0 <b>(1)</b>. Factorising gives (x + 18)(x − 8) = 0; since length is positive, PC = 8 cm (check: <code>8 × (8 + 10) = 8 × 18 = 144</code>) <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> Rejecting the negative root x = −18 explicitly or choosing positive length earns the final mark. Error carried forward from (a) applies if PT² was computed wrongly.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b5">
+          <div class="aq-top"><h4>b5 · Arc Length, Chord Length &amp; Centre Distance. On a circular stage model of radius r = 21 cm, two rim pegs A and B subtend central angle θ = 120° at O. Taking π = 22/7, calculate: (a) minor arc length AB; (b) straight chord length AB using c = 2r sin(θ/2) (to 1 d.p.); (c) perpendicular distance from O to chord AB.</h4><span class="marks">5 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) Arc = … (b) Chord = … (c) OM = …" aria-label="b5 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Circumference: <code>C = 2 × ((22 ÷ 7) × 21 cm) = 2 × 66 cm = 132 cm</code> <b>(1)</b>. Minor arc length: <code>s = (120° ÷ 360°) × 132 cm = (1 ÷ 3) × 132 cm = 44 cm</code> <b>(1)</b>.<br>(b) Half-angle: <code>h = 120° ÷ 2 = 60°</code>; chord length: <code>c = (2 × 21 cm) × sin(60°) = 42 cm × sin(60°) = 42 cm × 0.8660 = 36.4 cm</code> <b>(2)</b>.<br>(c) In right-angled △OMA (∠AOM = 60°), distance OM is: <code>d = 21 cm × cos(60°) = 21 cm × 0.5 = 10.5 cm</code> <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> In (b) 1 mark is for halving 120° to 60° and substituting into 2r sin(θ/2), and 1 mark is for 36.4 cm (accept 21√3 cm). Units (cm) are required.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b6">
+          <div class="aq-top"><h4>b6 · Verification Table on a 10.0 cm Circle. Complete the missing entries: (i) Internal chords AX = 4.0 cm, XB = 9.0 cm, CX = 3.0 cm → find AX · XB and XD; (ii) External tangent–secant PE = 5.0 cm, EF = 15.0 cm → find whole PF and PT.</h4><span class="marks">4 marks</span></div>
+          <textarea class="l-textarea" placeholder="(i) AX·XB = …, XD = … (ii) PF = …, PT = …" aria-label="b6 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(i) Internal product: <code>p = 4.0 × 9.0 = 36.0</code> cm² <b>(1)</b>; XD: <code>d = 36.0 ÷ 3.0 = 12.0 cm</code> <b>(1)</b>.<br>(ii) External whole secant PF: <code>f = 5.0 cm + 15.0 cm = 20.0 cm</code> <b>(1)</b>; tangent PT: <code>t = √(5.0 × 20.0) = √100 = 10.0 cm</code> <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> Using EF = 15.0 cm instead of PF = 20.0 cm gives PT ≈ 8.66 cm and loses both external marks.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b7">
+          <div class="aq-top"><h4>b7 · Measurement Precautions &amp; Error Direction. (a) State two precautions taken when checking intersecting-chord and tangent–secant lengths experimentally on paper. (b) When PE = 4.0 cm and EF = 5.0 cm, a student forgets to add PE to EF and calculates PT = √(PE · EF). State whether the calculated PT is too high or too low and by how much.</h4><span class="marks">3 marks</span></div>
+          <textarea class="l-textarea" placeholder="(a) Two past-tense precautions… (b) Too high or too low, and by how much…" aria-label="b7 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>(a) Any two, in the <strong>past tense</strong>: every sub-segment was measured directly from the intersection point (X or P) to the circumference <b>(1)</b>; the inner chord EF was added to outer segment PE to obtain whole secant PF before multiplying <b>(1)</b> (also accept: ruler zero marks were aligned cleanly with the centre of the crossing pencil lines).<br>(b) Wrong value: <code>w = √(4 × 5) = √20 = 4.47 cm</code>, which is <strong>too low</strong> compared with the true 6.00 cm by <code>e = 6.00 cm − 4.47 cm = 1.53 cm</code> <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> Present-tense commands in (a) earn zero. In (b) both the direction (“too low”) and numerical evidence (≈ 4.47 cm vs 6.00 cm) are required.</p>
+          </div></details>
+        </div>
+
+        <div class="aq" data-answer="l06-b8">
+          <div class="aq-top"><h4>b8 · The Bridge: Oke-Ado Buried Conduits &amp; Secant Duct. Uncle Musa cannot dig up the cured Oke-Ado concrete floor where conduits AB and CD cross at X (AX = 6 m, XB = 4 m, CX = 3 m), nor uncover secant duct PEF (PE = 4 m, EF = 5 m). Calculate XD and tangent duct PT, explaining why Bola's values (XD = 7 m and PT ≈ 4.47 m) are wrong.</h4><span class="marks">2 marks</span></div>
+          <textarea class="l-textarea" placeholder="XD = … PT = … Why Bola is wrong…" aria-label="b8 answer"></textarea>
+          <details class="reveal-box solution"><summary>Solution &amp; mark scheme <small>unlocks after you try</small></summary><div class="reveal-body">
+            <p>Inside the stage, intersecting segments multiply rather than add (disproving Bola's 6 + 4 = 3 + 7): <code>d = (6 × 4) ÷ 3 = 24 ÷ 3 = 8 m</code> for XD <b>(1)</b>.<br>Outside the stage, whole secant PF is <code>f = 4 m + 5 m = 9 m</code>, so tangent PT is <code>t = √(4 × 9) = √36 = 6 m</code> (exposing Bola's 4 × 5 = 20 mistake) <b>(1)</b>.</p>
+            <p><em>Mark scheme note:</em> Both calculations and explicit refutations of Bola's two errors are required for full marks.</p>
+          </div></details>
+        </div>
+
+        <details class="reveal-box" id="teacher-notes">
+          <summary>Teacher notes <small>80-min timetable, differentiation &amp; competences</small></summary>
+          <div class="reveal-body">
+            <p><strong>Timetable (80 min):</strong> 0–5 Do Now · 5–14 Wonder (Story + Wonder Wall) · 14–45 Investigate (Sort + 2D Area-Product Lab) · <strong>45–50 Active Movement Break</strong> (“Human Area Swap” &amp; “Outer times WHOLE!”) · 50–65 Make Sense (Proofs + 2D Proof Zoom) · 65–75 Apply (Worked Examples + Bridge + Quiz) · 75–80 Reflect &amp; Exit Ticket.</p>
+            <p><strong>Support / Stretch:</strong> Support learners by highlighting the <em>whole</em> secant PF in red before writing PT² = PE · PF. Stretch faster learners by deriving PT² = PE · PF as a limiting case of intersecting chords, or solving c = 2r sin(θ/2) backwards for θ.</p>
+            <p><strong>Transversal Competences:</strong> <strong>L1</strong> (testing algebraic and area invariants), <strong>L4</strong> (linking geometric lengths, area rectangles, and trigonometry), <strong>L6</strong> (non-destructive civil surveying), <strong>L7</strong> (avoiding wasteful concrete demolition).</p>
+          </div>
+        </details>
+
+        <div class="ct-pager">
+          <a class="btn btn-ghost ct-pager-prev" href="../lesson-05/index.html">← Lesson 5: Alternate Segment Theorem</a>
+          <a class="btn btn-tour" href="../lesson-07/index.html">Next: Lesson 7 — “Which-Theorem-Applies” Solver →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/js/three.min.js"></script>
+  <script src="../../assets/js/paper-core.min.js"></script>
+  <script src="../../assets/js/scene-kit.js"></script>
+  <script src="../../assets/js/circle-stage-props.js"></script>
+  <script src="../../assets/js/circle-theorems-2d.js"></script>
+  <script src="../../assets/js/retrieval-bank.js"></script>
+  <script src="data.js"></script>
+  <script src="../../assets/js/lesson-kit.js"></script>
+  <script src="../../assets/js/sort-dnd.js"></script>
+  <script src="../../assets/js/story-scene.js"></script>
+  <script src="story.js"></script>
+  <script src="bench.js"></script>
+  <script src="zoom.js"></script>
+  <script src="lesson.js"></script>
+  <script src="narration.js"></script>
+  <script src="../../assets/js/narrator.js"></script>
+  <script src="../../assets/katex/katex.min.js"></script>
+  <script src="math.js"></script>
+  <script src="../../assets/js/study-math.js"></script>
+</body>
+</html>

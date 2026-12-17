@@ -60,6 +60,20 @@
   color: var(--teal, var(--teal));
 }
 
+.sp-sign {
+  font-family: var(--font-math, serif);
+  font-style: normal;
+  font-weight: 600;
+  margin-right: -0.16em;
+  padding: 0 0 0 0.1em;
+  color: var(--teal, var(--teal));
+}
+.eq.light .sp-sign,
+.m-step-eq.light .sp-sign,
+.qexp .sp-sign,
+.dn-a .sp-sign,
+.reveal-body .sp-sign { color: var(--ok); }
+
 .eq.light .sp-op,
 .m-step-eq.light .sp-op,
 .qexp .sp-op,

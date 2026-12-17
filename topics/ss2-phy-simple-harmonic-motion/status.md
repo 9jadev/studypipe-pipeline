@@ -1,5 +1,5 @@
 # ss2-phy-simple-harmonic-motion
-state: AWAITING-REVIEW
+state: DONE   # human approved 2026-11-12
 theme: editorial-ink
 videos: lesson-02,lesson-03,lesson-07   # confirmed 2026-11-11 (was auto)
 video-cap: 3
@@ -37,3 +37,4 @@ video-cap: 3
 - 2026-11-11: "let's restart this ss2-phy-simple-harmonic-motion from ground up" — full rerun from step 1.
 - 2026-11-11: approved 02-lesson.md, 03-questions.md and video picks lesson-02/03/07 ("continue" at the approval gate).
 - 2026-11-12: approved the 3 video direction scripts (lesson-02, 03, 07) ("all approved").
+- 2026-11-12: human approved the unit ("Simple harmonic motion is good").
